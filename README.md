@@ -1,40 +1,342 @@
-# JobCopilot AI v5
+# JobCopilot AI
 
-Agentic Job Intelligence Platform for Germany and Europe.
+### Multi-Agent Job Discovery, Matching & Career Intelligence Platform
 
-Upload a CV, discover fresh jobs, rank them by fit, inspect gaps, generate structured cover letters, rewrite resume bullets, create LinkedIn outreach, and track applications.
+## Overview
 
-## Main stack
+JobCopilot AI is a production-style multi-agent AI platform designed to help job seekers discover relevant opportunities, analyze job-market demand, identify skill gaps, optimize resumes, and generate tailored application materials.
 
-- Streamlit UI
-- FastAPI backend
-- LangGraph-compatible agent workflow
-- SQLite local tracker
-- `BAAI/bge-small-en-v1.5` embeddings
-- `cross-encoder/ms-marco-MiniLM-L-6-v2` reranking
-- Adzuna, Jooble, Arbeitnow, Remotive, Berlin Startup Jobs, optional Google CSE
+Unlike traditional ATS scanners that rely on keyword matching, JobCopilot combines semantic search, embedding models, cross-encoder reranking, and specialized AI agents to understand both candidate profiles and job descriptions.
 
-## Windows setup
+The platform focuses on European job markets and supports intelligent job discovery, resume optimization, career intelligence, and application automation.
 
-```powershell
-cd jobcopilot_ai
-py -3.11 -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install -r requirements.txt
+---
+
+# Key Features
+
+## Resume Intelligence Agent
+
+Parses uploaded resumes and extracts:
+
+* Skills
+* Experience
+* Education
+* Certifications
+* Projects
+* Career trajectory
+
+Automatically identifies likely career paths:
+
+* AI Engineer
+* ML Engineer
+* LLM Engineer
+* Data Scientist
+* Data Engineer
+* Analytics Engineer
+* Business Analyst
+
+---
+
+## Job Discovery Agent
+
+Aggregates recent opportunities from multiple sources.
+
+Current sources:
+
+* Arbeitnow
+* Remotive
+* Berlin Startup Jobs
+
+Optional integrations:
+
+* Adzuna
+* Jooble
+
+Supports:
+
+* Germany
+* Austria
+* Switzerland
+* Netherlands
+* Europe Remote
+
+Freshness filters:
+
+* Last 24 Hours
+* Last 48 Hours
+* Last 72 Hours
+* Last 7 Days
+
+---
+
+## Job Parsing Agent
+
+Transforms raw job descriptions into structured profiles.
+
+Extracts:
+
+* Required Skills
+* Preferred Skills
+* Experience Requirements
+* Education Requirements
+* Seniority Level
+* Location Information
+
+---
+
+## Hybrid Matching Agent
+
+Uses modern NLP models instead of keyword matching.
+
+### Embedding Model
+
+BAAI/bge-small-en-v1.5
+
+### Cross Encoder
+
+cross-encoder/ms-marco-MiniLM-L-6-v2
+
+Final ranking combines:
+
+* Skill Match
+* Experience Match
+* Role Similarity
+* Education Alignment
+* Semantic Similarity
+
+to generate an overall fit score.
+
+---
+
+## Career Intelligence Agent
+
+Provides:
+
+* Career fit analysis
+* Missing skills
+* Competitive strengths
+* Resume positioning recommendations
+
+---
+
+## Market Trend Agent
+
+Analyzes discovered jobs and identifies:
+
+* Most requested skills
+* Popular technologies
+* Hiring trends
+* Experience distributions
+* High-demand locations
+
+---
+
+## Resume Optimization Agent
+
+Generates structured resume improvements.
+
+For every recommendation:
+
+Current Resume Content
+
+↓
+
+Suggested Improvement
+
+↓
+
+Reason For Change
+
+The system never invents experience and only rewrites existing information.
+
+---
+
+## Cover Letter Agent
+
+Generates structured cover letters using:
+
+1. Education Background
+2. Professional Experience
+3. Job Requirement Alignment
+4. Company Motivation
+5. Closing Statement
+
+---
+
+## LinkedIn Outreach Agent
+
+Creates:
+
+* Recruiter Outreach Message
+* Hiring Manager Message
+* Follow-Up Message
+
+for professional networking.
+
+---
+
+## Application Tracker Agent
+
+Tracks application status:
+
+* Saved
+* Applied
+* Interview
+* Rejected
+* Offer
+
+---
+
+## Daily Discovery Agent
+
+Periodically searches for new opportunities and highlights newly matched jobs.
+
+---
+
+# System Architecture
+
+Resume Upload
+↓
+Resume Intelligence Agent
+↓
+Job Discovery Agent
+↓
+Job Parsing Agent
+↓
+Hybrid Matching Agent
+↓
+Career Intelligence Agent
+↓
+Market Trend Agent
+↓
+Resume Optimization Agent
+↓
+Cover Letter Agent
+↓
+LinkedIn Outreach Agent
+↓
+Application Tracker Agent
+
+---
+
+# Technology Stack
+
+## Frontend
+
+* Streamlit
+
+## Backend
+
+* FastAPI
+
+## Agent Orchestration
+
+* LangGraph
+
+## AI Models
+
+* BAAI/bge-small-en-v1.5
+* cross-encoder/ms-marco-MiniLM-L-6-v2
+
+## NLP Libraries
+
+* Sentence Transformers
+* Transformers
+
+## Storage
+
+* SQLite
+* JSON
+
+## Language
+
+* Python
+
+---
+
+# Local Setup
+
+## Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/jobcopilot-ai.git
+cd jobcopilot-ai
 ```
 
-Download local models for better accuracy:
+---
+
+## Create Virtual Environment
+
+### Windows
 
 ```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+---
+
+## Download Local Models
+
+```bash
 python -m scripts.download_models
 ```
 
-Run Streamlit:
+---
+
+## Configure Environment Variables
+
+Create:
+
+```text
+.env
+```
+
+Optional API Keys:
+
+```env
+ADZUNA_APP_ID=
+ADZUNA_APP_KEY=
+
+JOOBLE_API_KEY=
+```
+
+The application works without these keys using public job sources.
+
+---
+
+# Running the Application
+
+## Streamlit Frontend
+
+### PowerShell
 
 ```powershell
 $env:PYTHONPATH="."
-python -m streamlit run app\ui\streamlit_app.py
+python -m streamlit run app/ui/streamlit_app.py
+```
+
+### Git Bash
+
+```bash
+export PYTHONPATH=.
+python -m streamlit run app/ui/streamlit_app.py
 ```
 
 Open:
@@ -43,72 +345,77 @@ Open:
 http://localhost:8501
 ```
 
-## API keys
+---
 
-The app works without paid keys, but coverage improves with APIs.
-
-Create `.env` from `.env.example`:
-
-```powershell
-copy .env.example .env
-```
-
-Optional keys:
-
-```env
-ADZUNA_APP_ID=
-ADZUNA_APP_KEY=
-JOOBLE_API_KEY=
-GOOGLE_CSE_API_KEY=
-GOOGLE_CSE_ID=
-```
-
-Google CSE is optional. If your Google project returns `403: This project does not have access to Custom Search JSON API`, leave it empty and use Adzuna + Jooble + public sources.
-
-## What max jobs means
-
-`Max jobs to rank/display` does not mean the system scrapes thousands of jobs. v5 fetches a limited candidate pool from enabled sources, deduplicates results, filters by freshness where available, parses the job descriptions, reranks with local models, and displays the top results.
-
-## Tests
-
-```powershell
-$env:PYTHONPATH="."
-pytest -q
-```
-
-Verified package state:
-
-```text
-pytest: passed
-compile check: passed
-```
-
-## Production readiness
-
-This is a production-style local MVP suitable for demos, GitHub, and interview discussion. For public startup launch, add login, GDPR consent, encrypted CV storage, user accounts, cloud deployment, monitoring, rate limits, paid source APIs, and billing.
-
-## v5.2 quality update
-
-This version improves production-quality behavior in the areas discovered during UI testing:
-
-- Stronger Resume Intelligence Agent: email/name/role detection, AI/LLM/Data/BA career inference, experience-band detection, and richer skill taxonomy.
-- Improved hybrid matching: interpretable score using skills, role alignment, experience, cross-encoder reranking, embedding similarity, and education fit.
-- Better Career Intelligence Agent: career-track readiness, strategic skill gaps, source mix, and stronger AI/data/cloud skill prioritization.
-- Improved Market Trend Agent: top skills, skill categories, companies, locations, source mix, experience mix, and remote share.
-- Structured application writing: cover letters follow opening → education → recent experience → JD skill match → company motivation → closing.
-- Resume optimization now returns current bullet/section → suggested rewrite → reason.
-- LinkedIn outreach now includes recruiter message, hiring-manager message, and follow-up message.
-- Streamlit UI includes the v5.1 nested-expander fix and displays career-track readiness.
-
-Validation performed:
+## FastAPI Backend (Optional)
 
 ```bash
-python -m compileall -q app tests
-pytest -q
+uvicorn app.main:app --reload --port 8000
 ```
 
-Expected result:
+Open:
 
 ```text
-2 passed
+http://localhost:8000/docs
 ```
+
+---
+
+# Example Workflow
+
+1. Upload Resume
+2. Select Country
+3. Select Experience Level
+4. Select Freshness Filter
+5. Discover Jobs
+6. Analyze Fit Scores
+7. Review Skill Gaps
+8. Generate Resume Improvements
+9. Generate Cover Letter
+10. Generate LinkedIn Outreach Messages
+
+---
+
+# Supported Experience Levels
+
+* 0–2 Years
+* 2–3 Years
+* 3–5 Years
+* 5–8 Years
+* 8+ Years
+
+---
+
+# Future Roadmap
+
+Planned enhancements:
+
+* Adzuna Integration
+* Jooble Integration
+* Salary Intelligence Agent
+* ATS Simulation Engine
+* Recruiter CRM
+* Email Automation
+* Cloud Deployment
+* Multi-Language Support
+* SerpAPI Integration
+* Apify Integration
+
+---
+
+# Project Highlights
+
+* Multi-Agent Architecture
+* Semantic Job Matching
+* Career Intelligence Analytics
+* Local AI Inference
+* Resume Optimization
+* Cover Letter Automation
+* LinkedIn Outreach Generation
+* Market Trend Analysis
+
+---
+
+# Disclaimer
+
+JobCopilot AI provides decision-support recommendations and should not replace professional career advice. Generated application materials should always be reviewed before submission.
