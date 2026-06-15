@@ -1,0 +1,18 @@
+Yash Parmar
+Data Analyst / Business Analyst
+Email: yash@example.com
+
+Skills: Python, SQL, Tableau, Power BI, Excel, Jira, Agile, Machine Learning, Pandas, Business Analysis, Requirements Gathering, RAG, LangChain, Chroma
+
+Experience
+Business Analyst, Tata Consultancy Services
+Improved migration delivery speed by 30% through requirement analysis, dashboard tracking, stakeholder coordination, and Jira-based issue management.
+Built Tableau and Power BI dashboards for operational reporting, KPI monitoring, and business decision support.
+Automated reporting workflows using Python, Excel, and SQL to reduce manual processing time.
+
+Projects
+RAG Research Assistant using LangChain, ChromaDB, Qwen, FastAPI, and Streamlit.
+Power BI procurement dashboard analyzing supplier risk, compliance, delivery delays, and cost trends.
+
+Education
+MS Business Analytics
