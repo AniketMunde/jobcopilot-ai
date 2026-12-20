@@ -7,13 +7,14 @@ from datetime import datetime, timedelta, timezone
 
 from app.connectors.base import JobConnector
 from app.models.schemas import JobPosting
+from app.utils.datetime_utils import is_fresh
+import requests
 
 
 class BerlinStartupJobsConnector(JobConnector):
     """Public Berlin Startup Jobs connector.
 
-    It uses public RSS/search pages. If the site layout changes, it fails gracefully and simply
-    returns an empty list, so the product does not break.
+    Uses public RSS feeds with bounded HTTP timeouts. Errors propagate to source diagnostics.
     """
 
     name = "berlin_startup_jobs"
@@ -32,9 +33,13 @@ class BerlinStartupJobsConnector(JobConnector):
             try:
                 import feedparser
                 from bs4 import BeautifulSoup
-                feed = feedparser.parse(url)
+                response = requests.get(url, timeout=20)
+                response.raise_for_status()
+                feed = feedparser.parse(response.content)
+                if feed.bozo:
+                    raise ValueError("Malformed source feed")
             except Exception:
-                continue
+                raise
             for e in feed.entries:
                 title = getattr(e, "title", "") or ""
                 link = getattr(e, "link", "") or ""
@@ -47,6 +52,8 @@ class BerlinStartupJobsConnector(JobConnector):
                     posted = datetime(*e.published_parsed[:6], tzinfo=timezone.utc)
                     if posted < cutoff:
                         continue
+                if not is_fresh(posted, freshness_hours):
+                    continue
                 key = hashlib.sha256((title + link).encode()).hexdigest()[:16]
                 if key in seen:
                     continue
@@ -75,4 +82,4 @@ class BerlinStartupJobsConnector(JobConnector):
             return title.rsplit(" at ", 1)[-1].strip()
         if ":" in title:
             return title.split(":", 1)[0].strip()
-        return "Berlin Startup"
+        return "Unknown"

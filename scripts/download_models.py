@@ -1,12 +1,14 @@
 from __future__ import annotations
-from sentence_transformers import CrossEncoder, SentenceTransformer
-
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
-RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+from app.core.config import get_settings
 
 if __name__ == "__main__":
-    print(f"Downloading/loading embedding model: {EMBEDDING_MODEL}")
-    SentenceTransformer(EMBEDDING_MODEL, device="cpu")
-    print(f"Downloading/loading reranker model: {RERANKER_MODEL}")
-    CrossEncoder(RERANKER_MODEL, device="cpu")
+    try:
+        from sentence_transformers import CrossEncoder, SentenceTransformer
+    except ImportError:
+        raise SystemExit("Install requirements-models.txt before downloading models.") from None
+    settings = get_settings()
+    print(f"Downloading/loading embedding model: {settings.embedding_model_name}")
+    SentenceTransformer(settings.embedding_model_name, device="cpu")
+    print(f"Downloading/loading reranker model: {settings.reranker_model_name}")
+    CrossEncoder(settings.reranker_model_name, device="cpu")
     print("Models ready in local Hugging Face cache.")

@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-import re
 from rapidfuzz import fuzz
 
 from app.models.schemas import JobPosting, JobRequirements, MatchResult, ResumeProfile
 from app.services.model_service import get_model_service
-from app.services.skill_library import normalize_skill as _normalize, skill_category
+from app.services.skill_library import normalize_skill as _normalize
 
 ROLE_GROUPS = {
     "ai": {"ai engineer", "applied ai", "llm", "machine learning", "ml engineer", "data scientist", "nlp", "genai", "generative ai"},
@@ -139,8 +138,9 @@ def score_job(profile: ResumeProfile, job: JobPosting, req: JobRequirements) -> 
     raw_fit = (0.35 * skill_score) + (0.25 * role_score) + (0.15 * exp_score) + (0.15 * rerank) + (0.06 * semantic) + (0.04 * edu_score)
     fit = _calibrate_fit(raw_fit, profile, job, matched + weak, semantic, rerank)
     explanation = (
-        f"Fit is {fit}%. Score uses 35% skills, 25% role alignment, 15% experience, 15% cross-encoder reranking, "
+        f"Fit is {fit} (heuristic index, not a probability). Base score uses 35% skills, 25% role alignment, 15% experience, 15% cross-encoder reranking, "
         f"6% embedding similarity, and 4% education. Model signals: semantic {semantic:.1f}, reranker {rerank:.1f}, role {role_score:.1f}. "
+        f"Title bonuses, category floors and weak-signal caps apply after this blend; see docs/SCORING.md. "
         f"Matched skills: {', '.join(matched[:10]) or 'limited explicit overlap'}. "
         f"Weak/partial skills: {', '.join(weak[:6]) or 'none'}. "
         f"Main gaps: {', '.join(missing[:8]) or 'no major explicit gaps detected'}. "

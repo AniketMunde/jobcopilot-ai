@@ -1,16 +1,12 @@
 from __future__ import annotations
 
-import os
 from functools import lru_cache
-from typing import Iterable
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "BAAI/bge-small-en-v1.5")
-RERANKER_MODEL_NAME = os.getenv("RERANKER_MODEL_NAME", "cross-encoder/ms-marco-MiniLM-L-6-v2")
-USE_LOCAL_MODELS = os.getenv("USE_LOCAL_MODELS", "true").lower() in {"1", "true", "yes", "y"}
+from app.core.config import get_settings
 
 
 class LocalModelService:
@@ -27,17 +23,21 @@ class LocalModelService:
     def __init__(self) -> None:
         self.embedding_model = None
         self.reranker = None
-        self.embedding_model_name = EMBEDDING_MODEL_NAME
-        self.reranker_model_name = RERANKER_MODEL_NAME
-        if USE_LOCAL_MODELS:
+        settings = get_settings()
+        self.embedding_model_name = settings.embedding_model_name
+        self.reranker_model_name = settings.reranker_model_name
+        self.status = "disabled" if not settings.use_local_models else "cache_unavailable"
+        if settings.use_local_models:
             try:
                 from sentence_transformers import CrossEncoder, SentenceTransformer
 
-                self.embedding_model = SentenceTransformer(EMBEDDING_MODEL_NAME, device="cpu")
-                self.reranker = CrossEncoder(RERANKER_MODEL_NAME, device="cpu")
-            except Exception:
+                self.embedding_model = SentenceTransformer(self.embedding_model_name, device="cpu", local_files_only=True)
+                self.reranker = CrossEncoder(self.reranker_model_name, device="cpu", local_files_only=True)
+                self.status = "loaded"
+            except Exception as exc:
                 self.embedding_model = None
                 self.reranker = None
+                self.status = "package_missing" if isinstance(exc, ModuleNotFoundError) else "load_failed"
 
     @property
     def models_loaded(self) -> bool:
@@ -54,7 +54,12 @@ class LocalModelService:
             )
             return np.asarray(vectors, dtype=np.float32)
         vect = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=5000)
-        return vect.fit_transform(safe_texts).toarray().astype(np.float32)
+        try:
+            return vect.fit_transform(safe_texts).toarray().astype(np.float32)
+        except ValueError as exc:
+            if "empty vocabulary" not in str(exc):
+                raise
+            return np.zeros((len(safe_texts), 1), dtype=np.float32)
 
     def cosine_scores(self, query: str, docs: list[str]) -> list[float]:
         if not docs:
@@ -65,7 +70,12 @@ class LocalModelService:
             d = vectors[1:]
             return [float(x * 100) for x in cosine_similarity(q, d)[0]]
         vect = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=5000)
-        mat = vect.fit_transform([query] + docs)
+        try:
+            mat = vect.fit_transform([query] + docs)
+        except ValueError as exc:
+            if "empty vocabulary" not in str(exc):
+                raise
+            return [0.0] * len(docs)
         return [float(x * 100) for x in cosine_similarity(mat[0], mat[1:])[0]]
 
     def rerank_scores(self, query: str, docs: list[str]) -> list[float]:

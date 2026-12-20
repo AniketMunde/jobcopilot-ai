@@ -5,3 +5,10 @@ __pycache__/
 app/data/*.db
 app/data/uploads/
 .DS_Store
+
+.idea/
+.pytest_cache/
+.ruff_cache/
+app/data/daily_reports/
+
+.venv-audit/

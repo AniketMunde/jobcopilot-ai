@@ -1,5 +1,4 @@
 from __future__ import annotations
-from collections import Counter
 from app.agents.state import AgentState
 
 
@@ -9,7 +8,7 @@ def gap_analysis_agent(state: AgentState) -> AgentState:
     selected = None
     if selected_id:
         selected = next((m for m in matches if m.job.id == selected_id), None)
-    if selected is None and matches:
+    if selected is None and not selected_id and matches:
         selected = matches[0]
     state["selected_match"] = selected
     if not selected:

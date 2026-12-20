@@ -20,5 +20,6 @@ class AgentState(TypedDict, total=False):
     tracker_summary: dict[str, Any]
     daily_report: dict[str, Any]
     market_trends: dict[str, Any]
+    source_diagnostics: list[dict[str, Any]]
     model_status: dict[str, Any]
     errors: list[str]

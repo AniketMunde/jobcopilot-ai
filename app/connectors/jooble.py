@@ -37,10 +37,10 @@ class JoobleConnector(JobConnector):
                 resp.raise_for_status()
                 jobs = resp.json().get("jobs", [])
             except Exception:
-                continue
+                raise
 
             for item in jobs:
-                posted = parse_datetime(item.get("updated") or item.get("date"))
+                posted = parse_datetime(item.get("date"))
                 if not is_fresh(posted, freshness_hours):
                     continue
                 title = item.get("title", "") or ""
@@ -51,8 +51,8 @@ class JoobleConnector(JobConnector):
                     id=jid,
                     title=title,
                     company=company,
-                    location=item.get("location", loc) or loc,
-                    country=loc,
+                    location=item.get("location", "") or "",
+                    country="",
                     url=link,
                     source=self.name,
                     description=clean(item.get("snippet")),

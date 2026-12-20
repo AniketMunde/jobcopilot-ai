@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from app.models.schemas import JobPosting, JobRequirements
 
 BANDS = {
@@ -19,7 +21,6 @@ SENIOR_WORDS = {"senior", "lead", "principal", "staff", "manager", "head of", "d
 
 def infer_year_band(job: JobPosting, req: JobRequirements | None = None) -> str:
     req = req or JobRequirements()
-    text = f"{job.title} {job.description}".lower()
     years = req.years_required
     if years is not None:
         if years < 2:
@@ -31,11 +32,11 @@ def infer_year_band(job: JobPosting, req: JobRequirements | None = None) -> str:
         if years < 8:
             return "5-8 years"
         return "8+ years"
-    if any(w in text for w in SENIOR_WORDS):
+    if any(re.search(r"\b" + re.escape(w) + r"\b", job.title.lower()) for w in SENIOR_WORDS):
         return "5-8 years"
-    if any(w in text for w in MID_WORDS):
+    if any(re.search(r"\b" + re.escape(w) + r"\b", job.title.lower()) for w in MID_WORDS):
         return "3-5 years"
-    if any(w in text for w in JUNIOR_WORDS):
+    if any(re.search(r"\b" + re.escape(w) + r"\b", job.title.lower()) for w in JUNIOR_WORDS):
         return "0-2 years"
     return "Unknown"
 
@@ -46,4 +47,6 @@ def allowed_by_experience_filter(job: JobPosting, req: JobRequirements | None, e
     band = infer_year_band(job, req)
     if band == "Unknown":
         return True  # do not hide jobs when source lacks years; show but label as unknown
+    if experience_filter == "5+ years":
+        return band in {"5-8 years", "8+ years"}
     return band == experience_filter

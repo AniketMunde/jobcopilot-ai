@@ -5,6 +5,7 @@ import requests
 from app.connectors.base import JobConnector
 from app.models.schemas import JobPosting
 from app.utils.datetime_utils import parse_datetime, is_fresh
+from app.utils.job_filters import matches_query, matches_location
 
 
 class RemotiveConnector(JobConnector):
@@ -13,11 +14,11 @@ class RemotiveConnector(JobConnector):
 
     def search(self, query: str, locations: list[str], freshness_hours: int, max_results: int) -> list[JobPosting]:
         try:
-            resp = requests.get(self.endpoint, params={"search": query}, timeout=20)
+            resp = requests.get(self.endpoint, timeout=20)
             resp.raise_for_status()
             data = resp.json().get("jobs", [])
         except Exception:
-            return []
+            raise
 
         out: list[JobPosting] = []
         for item in data:
@@ -26,17 +27,15 @@ class RemotiveConnector(JobConnector):
                 continue
 
             loc = item.get("candidate_required_location", "Remote") or "Remote"
-            eu_ok = any(x.lower() in loc.lower() for x in ["europe", "germany", "worldwide", "remote", "anywhere"])
-            if not eu_ok:
+            if not matches_query(query, item.get("title", ""), item.get("description", "")) or not matches_location(locations, loc, "", True):
                 continue
-
             jid = hashlib.sha256((item.get("title", "") + item.get("company_name", "") + item.get("url", "")).encode()).hexdigest()[:16]
             out.append(JobPosting(
                 id=jid,
                 title=item.get("title", ""),
                 company=item.get("company_name", ""),
                 location=loc,
-                country="Remote Europe",
+                country="",
                 url=item.get("url", ""),
                 source=self.name,
                 description=item.get("description", ""),

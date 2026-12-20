@@ -64,7 +64,7 @@ class AdzunaConnector(JobConnector):
                 resp.raise_for_status()
                 results = resp.json().get("results", [])
             except Exception:
-                continue
+                raise
 
             for item in results:
                 posted = parse_datetime(item.get("created"))

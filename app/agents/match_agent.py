@@ -17,7 +17,7 @@ def matching_agent(state: AgentState) -> AgentState:
         if not allowed_by_experience_filter(job, req, exp_filter):
             continue
         match = score_job(profile, job, req)
-        match.job.country = (match.job.country or "") + (f" | Experience: {infer_year_band(job, req)}" if infer_year_band(job, req) != "Unknown" else "")
+        match.job = match.job.model_copy(update={"experience_label": infer_year_band(job, req)})
         matches.append(match)
     state["matches"] = sorted(matches, key=lambda x: x.fit_score, reverse=True)
     svc = get_model_service()
@@ -25,5 +25,6 @@ def matching_agent(state: AgentState) -> AgentState:
         "embedding_model": svc.embedding_model_name,
         "reranker_model": svc.reranker_model_name,
         "models_loaded": svc.models_loaded,
+        "status": svc.status,
     }
     return state
