@@ -7,6 +7,7 @@ permissions:
 jobs:
   checks:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ['3.10', '3.12']
@@ -22,9 +23,18 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - run: python -m pip install -r requirements-dev.txt
-      - run: python -m scripts.check
-      - run: python -m scripts.smoke_local
+      - name: Install and verify in an isolated environment
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            TASK_PYTHON=".venv/Scripts/python.exe"
+          else
+            TASK_PYTHON=".venv/bin/python"
+          fi
+          "$TASK_PYTHON" -m pip install -r requirements-dev.txt
+          "$TASK_PYTHON" -m scripts.check
+          "$TASK_PYTHON" -m scripts.smoke_local
   dependency-report:
     runs-on: ubuntu-latest
     steps:
@@ -32,12 +42,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements-dev.txt
       # Known baseline debt is recorded in PHASE1_BASELINE.md. This report is explicitly advisory.
       - name: Report known dependency advisories
         id: audit
         continue-on-error: true
-        run: python -m pip_audit --format=json --output dependency-audit.json --progress-spinner off
+        run: .venv/bin/python -m pip_audit --format=json --output dependency-audit.json --progress-spinner off
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -151,6 +151,8 @@ Focused fixes include FastAPI/Starlette, Requests, Streamlit, python-multipart, 
 
 CI runs checks/smoke on Windows and Linux with Python 3.10/3.12. Its dependency report is a separate, explicitly **nonblocking advisory job** that uploads JSON; it does not hide findings or turn advisory results into a safety pass. Hosted CI results must be checked on the pull request; local results alone do not verify hosted runs.
 
+The first hosted [push run](https://github.com/AniketMunde/jobcopilot-ai/actions/runs/50638746817) passed both Linux check/smoke jobs. Windows 3.12 failed at pip check because installing into the runner's shared Python downgraded packaging to 24.2 (required by the legacy graph stack), conflicting with preinstalled pipx 1.21.3 requiring packaging>=26.3. The matrix then cancelled Windows 3.10. CI was corrected to create isolated virtual environments for every job, retain pip check and disable matrix fail-fast so independent results remain observable. This was an environment-isolation defect, not resolved by suppressing a test or removing a component.
+
 ## Verified / fixed / unverified / deferred boundary
 
 **VERIFIED:** Original 2-test baseline, broken API import, unknown-date freshness defect, 5+ filter defect, score floors, shared unauthenticated tracker design, upload retention by code inspection, graph builder collisions, fresh dependency incompatibility, and final local/offline behavior described above.
