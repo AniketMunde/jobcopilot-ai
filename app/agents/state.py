@@ -8,6 +8,10 @@ class AgentState(TypedDict, total=False):
     freshness_hours: int
     max_jobs: int
     experience_filter: str
+    discovery: Any
+    discovery_statistics: dict[str, Any]
+    provider_coverage: list[dict[str, Any]]
+    discovery_run_id: str
     resume_profile: Any
     jobs: list[Any]
     parsed_jobs: list[tuple[Any, Any]]

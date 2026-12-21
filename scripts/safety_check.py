@@ -12,7 +12,7 @@ def main() -> int:
         path = Path(value)
         if value == ".env" or value.endswith((".db", ".sqlite", ".sqlite3")) or value.startswith("app/data/uploads/"):
             problems.append(value + ": private runtime data tracked")
-        if path.is_file() and path.suffix in {".py", ".md", ".txt", ".yml", ".toml", ".example"}:
+        if path.is_file() and path.suffix in {".py", ".md", ".txt", ".yml", ".yaml", ".json", ".toml", ".example"}:
             if secret.search(path.read_text(encoding="utf-8")):
                 problems.append(value + ": possible credential")
     for problem in problems:

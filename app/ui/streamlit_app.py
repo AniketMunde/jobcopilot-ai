@@ -12,6 +12,8 @@ from app.services.uploads import extract_cv, UploadError, MAX_CV_BYTES
 from app.models.schemas import PipelineRequest
 from app.core.database import init_db, SessionLocal
 from app.services.tracker import save_application, list_applications
+from app.discovery.models import DiscoveryOptions
+from app.discovery.registry import load_registry
 
 st.set_page_config(page_title="JobCopilot AI", page_icon="🧭", layout="wide")
 init_db()
@@ -27,10 +29,26 @@ with st.sidebar:
     st.header("Search Settings")
     query = st.text_input("Target roles / keywords", "data analyst OR data engineer OR business analyst")
     locations = st.multiselect("Locations", ["Germany", "Austria", "Netherlands", "Switzerland", "Europe Remote"], default=["Germany", "Europe Remote"])
-    freshness = st.selectbox("Freshness", [24, 48, 72, 168], index=0, format_func=lambda x: f"Last {x} hours")
+    freshness = st.selectbox("Time window", [24, 48, 72, 168], index=0, format_func=lambda x: f"{x} hours")
+    freshness_modes = {"Available listings (dates may be unknown)": "available",
+                       "Verified original publication": "verified_publication",
+                       "Last source publication (may be a repost)": "last_published",
+                       "New to this catalog": "new_to_system"}
+    freshness_label = st.selectbox("Freshness mode", list(freshness_modes))
+    registry = load_registry()
+    employer_names = {employer.id: employer.name + ("" if employer.enabled else " — disabled/restricted") for employer in registry}
+    employer_ids = st.multiselect("Target employers", list(employer_names), format_func=employer_names.get,
+                                 help="Leave empty to query enabled boards. Selecting a restricted employer does not authorize retrieval.")
+    official_only = st.checkbox("Official company sources only", value=True)
+    include_aggregators = st.checkbox("Include Arbeitnow and Remotive", value=False, disabled=official_only)
+    with st.expander("Additional discovery filters"):
+        skills = st.text_input("Required skills (comma separated)", "")
+        employment_types = st.multiselect("Employment types", ["Full-time", "Part-time", "Internship", "Contract", "Temporary"])
+        workplace_types = st.multiselect("Workplace", ["remote", "hybrid", "onsite"])
+        retrieval_limit = st.slider("Candidate retrieval budget", 100, 2000, 500, 100)
     experience_filter = st.selectbox("Experience level", ["Any", "0-2 years", "2-3 years", "3-5 years", "5-8 years", "8+ years"], index=0)
     max_jobs = st.slider("Max jobs to rank/display", 10, 100, 40, 10)
-    st.caption("v5 is quota-safe: it fetches a limited candidate pool, deduplicates, reranks with local models, then displays top matches. Add Adzuna/Jooble keys later for stronger coverage.")
+    st.caption(f"{sum(employer.enabled for employer in registry)} enabled employer boards; {len(registry)} investigated. Ashby aggregation is restricted pending partner access. Use OR between role phrases, AND for requirements. The time window applies to dated/new-to-catalog modes.")
 
 uploaded = st.file_uploader("Upload your CV", type=["pdf", "docx", "txt", "md"], key=f"cv_upload_{st.session_state.get('upload_generation', 0)}")
 manual_text = st.text_area("Or paste CV text", height=180, placeholder="Paste resume text here...", key="manual_cv", max_chars=100_000)
@@ -47,10 +65,15 @@ if st.button("Find matched jobs", type="primary"):
                 raise UploadError("CV exceeds the 5 MiB limit.", 413)
             cv_text = extract_cv(uploaded.getvalue(), uploaded.name, uploaded.type)
         req = PipelineRequest(cv_text=cv_text, query=query, locations=locations,
-                              freshness_hours=freshness, max_jobs=max_jobs, experience_filter=experience_filter)
+                              freshness_hours=freshness, max_jobs=max_jobs, experience_filter=experience_filter,
+                              discovery=DiscoveryOptions(employer_ids=employer_ids, official_only=official_only,
+                                  include_aggregators=include_aggregators, freshness_mode=freshness_modes[freshness_label],
+                                  required_skills=[skill.strip() for skill in skills.split(",") if skill.strip()],
+                                  employment_types=employment_types, workplace_types=workplace_types,
+                                  retrieval_limit=retrieval_limit))
         with st.spinner("Parsing CV, searching sources and ranking jobs..."):
             st.session_state.state = run_pipeline(req.cv_text, req.query, req.locations,
-                req.freshness_hours, req.max_jobs, req.experience_filter)
+                req.freshness_hours, req.max_jobs, req.experience_filter, req.discovery)
     except UploadError as exc:
         st.error(str(exc))
     except ValueError:
@@ -69,8 +92,20 @@ if state:
     c4.metric("Experience", profile.experience_band or "Unknown")
 
     model_status = state.get("model_status", {})
+    statistics = state.get("discovery_statistics", {})
+    if statistics:
+        counters = st.columns(5)
+        for column, (label, key) in zip(counters, [("Retrieved", "retrieved"), ("Parsed", "parsed"),
+                ("Filtered out", "filtered"), ("Deduplicated", "deduplicated"), ("New to catalog", "new_to_system")]):
+            column.metric(label, statistics.get(key, 0))
+        if statistics.get("partial"):
+            st.warning("Some sources were incomplete or unavailable. Healthy results are retained; missing jobs are not closed by failures.")
+        if not matches:
+            st.info("No results matched these filters. Unknown dates cannot pass verified-publication mode. Inspect source status or broaden the query/time/location filters.")
     with st.expander("Source diagnostics", expanded=True):
         st.dataframe(pd.DataFrame(state.get("source_diagnostics", [])), hide_index=True)
+        if state.get("provider_coverage"):
+            st.dataframe(pd.DataFrame(state["provider_coverage"]), hide_index=True)
     if model_status:
         st.caption(f"Models: {model_status.get('embedding_model')} + {model_status.get('reranker_model')} | loaded={model_status.get('models_loaded')}")
         if not model_status.get("models_loaded"):
@@ -132,7 +167,7 @@ if state:
         rows = []
         for m in matches:
             rows.append({
-                "Fit %": m.fit_score,
+                "Fit index": m.fit_score,
                 "Title": m.job.title,
                 "Company": m.job.company,
                 "Location": m.job.location,
@@ -141,11 +176,16 @@ if state:
                 "Missing": ", ".join(m.missing_skills[:5]),
                 "Open Job": m.job.url,
                 "Experience": m.job.experience_label,
-                "Posted (UTC)": m.job.posted_at,
+                "Original publication (UTC)": m.job.original_published_at or m.job.posted_at,
+                "Official employer": m.job.employer_verified,
+                "Last source publication": m.job.last_published_at,
+                "First seen in catalog": m.job.first_seen_at,
+                "Last checked": m.job.last_verified_at,
+                "Listing status": m.job.listing_status,
                 "Job ID": m.job.id,
             })
         df = pd.DataFrame(rows)
-        st.subheader("Ranked fresh jobs")
+        st.subheader("Ranked jobs")
         st.dataframe(
             df,
             width="stretch",
@@ -158,7 +198,12 @@ if state:
 
         st.subheader(f"Deep Match Analysis: {match.job.title} at {match.job.company}")
         if match.job.url:
-            st.link_button("Open original job posting", match.job.url)
+            st.link_button("Official application" if match.job.employer_verified else "Open source listing", match.job.application_url or match.job.url)
+        for observation in match.job.source_observations:
+            if observation.get("provider") in {"remotive", "arbeitnow"} and observation.get("listing_url"):
+                st.link_button("Source: " + observation["provider"], observation["listing_url"])
+        if match.job.source == "remotive" or any(o.get("provider") == "remotive" for o in match.job.source_observations):
+            st.caption("Remotive source feed is delayed by 24 hours; follow its source listing for current details.")
         a, b, c = st.columns(3)
         a.metric("Overall Fit", f"{match.fit_score:.0f}/100")
         b.metric("Skill Score", f"{match.skill_score:.0f}%")
@@ -210,7 +255,7 @@ if records:
     st.dataframe(pd.DataFrame([{
         "Created": r.created_at,
         "Status": r.status,
-        "Fit %": r.fit_score,
+        "Fit index": r.fit_score,
         "Title": r.title,
         "Company": r.company,
         "Location": r.location,

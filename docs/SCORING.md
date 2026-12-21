@@ -1,6 +1,6 @@
 # Scoring baseline and limitations
 
-Phase 1 changes explanations, deterministic fallback behavior and tests. It does **not** retune the weights, thresholds, title bonuses, category floors or score cap in scoring.py.
+Phase 2 preserves this Phase 1 scoring baseline without changing calibration. Phase 1 changes explanations, deterministic fallback behavior and tests. It does **not** retune the weights, thresholds, title bonuses, category floors or score cap in scoring.py.
 
 ## Actual formula
 

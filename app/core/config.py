@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -23,6 +24,8 @@ class Settings(BaseSettings):
     google_cse_id: str | None = None
     jooble_api_key: str | None = None
     enable_sample_jobs: bool = False
+    company_registry_path: str = str(Path(__file__).resolve().parents[2] / "config/company_registry.json")
+    discovery_cache_dir: str = "app/data/source_cache"
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     @property

@@ -1,5 +1,5 @@
 from __future__ import annotations
-from fastapi import FastAPI, UploadFile, File, Form, Depends, HTTPException, Request
+from fastapi import FastAPI, UploadFile, File, Form, Depends, HTTPException, Request, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -12,6 +12,14 @@ from app.core.database import init_db, SessionLocal
 from app.agents.workflow import run_pipeline, run_application_pipeline
 from app.services.tracker import save_application, list_applications
 from app.models.schemas import PipelineRequest
+from app.discovery.catalog import Catalog
+from app.discovery.registry import load_registry
+from app.discovery.engine import discover_jobs
+from app.discovery.models import DiscoveryOptions
+from pydantic import BaseModel, Field, ConfigDict
+from app.services.resume_parser import parse_resume_text
+from app.services.job_parser import extract_requirements
+from app.services.scoring import score_job
 
 settings = get_settings()
 @asynccontextmanager
@@ -42,7 +50,7 @@ def health():
 
 @app.post("/analyze-text")
 def analyze_text(req: PipelineRequest):
-    state = run_pipeline(req.cv_text, req.query, req.locations, req.freshness_hours, req.max_jobs, req.experience_filter)
+    state = run_pipeline(req.cv_text, req.query, req.locations, req.freshness_hours, req.max_jobs, req.experience_filter, req.discovery)
     return state
 
 @app.post("/analyze-file")
@@ -53,6 +61,7 @@ async def analyze_file(
     freshness_hours: int = Form(24),
     max_jobs: int = Form(50),
     experience_filter: str = Form("Any"),
+    discovery_json: str = Form("{}"),
 ):
     try:
         # Validate form and JSON requests through the same schema.
@@ -60,7 +69,8 @@ async def analyze_file(
         cv_text = await run_in_threadpool(extract_cv, data, file.filename or "", file.content_type)
         req = PipelineRequest(cv_text=cv_text, query=query,
             locations=[x.strip() for x in locations.split(",") if x.strip()],
-            freshness_hours=freshness_hours, max_jobs=max_jobs, experience_filter=experience_filter)
+            freshness_hours=freshness_hours, max_jobs=max_jobs, experience_filter=experience_filter,
+            discovery=DiscoveryOptions.model_validate_json(discovery_json))
         return await run_in_threadpool(analyze_text, req)
     except UploadError as exc:
         raise HTTPException(exc.status_code, str(exc)) from None
@@ -72,7 +82,7 @@ async def analyze_file(
 
 @app.post("/drafts/{job_id}")
 def create_drafts(job_id: str, req: PipelineRequest):
-    state = run_pipeline(req.cv_text, req.query, req.locations, req.freshness_hours, req.max_jobs, req.experience_filter)
+    state = selected_job_state(job_id, req)
     if not any(m.job.id == job_id for m in state.get("matches", [])):
         raise HTTPException(404, "job_id not found in current results")
     state = run_application_pipeline(state, job_id)
@@ -80,7 +90,7 @@ def create_drafts(job_id: str, req: PipelineRequest):
 
 @app.post("/save/{job_id}")
 def save_job(job_id: str, req: PipelineRequest, db: Session = Depends(get_db)):
-    state = run_pipeline(req.cv_text, req.query, req.locations, req.freshness_hours, req.max_jobs, req.experience_filter)
+    state = selected_job_state(job_id, req)
     match = next((m for m in state.get("matches", []) if m.job.id == job_id), None)
     if match is None:
         raise HTTPException(404, "job_id not found in current results")
@@ -90,3 +100,60 @@ def save_job(job_id: str, req: PipelineRequest, db: Session = Depends(get_db)):
 @app.get("/applications")
 def applications(db: Session = Depends(get_db)):
     return list_applications(db)
+
+
+def selected_job_state(job_id: str, req: PipelineRequest):
+    if job_id.startswith("job_"):
+        job = Catalog().get(job_id)
+        if job is None:
+            raise HTTPException(404, "job_id not found in local catalog")
+        profile = parse_resume_text(req.cv_text)
+        match = score_job(profile, job, extract_requirements(job))
+        return {"resume_profile": profile, "matches": [match], "errors": []}
+    # Compatibility for pre-catalog identifiers. New stable IDs never trigger discovery here.
+    return run_pipeline(req.cv_text, req.query, req.locations, req.freshness_hours,
+                        req.max_jobs, req.experience_filter, req.discovery)
+
+
+class DiscoveryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(default="*", min_length=1, max_length=500)
+    locations: list[str] = Field(default_factory=list, max_length=10)
+    freshness_hours: int = Field(default=24, ge=1, le=8760)
+    max_jobs: int = Field(default=50, ge=1, le=100)
+    options: DiscoveryOptions = Field(default_factory=DiscoveryOptions)
+
+
+@app.post("/discover")
+def discover(req: DiscoveryRequest):
+    if any(not location.strip() or len(location) > 100 for location in req.locations):
+        raise HTTPException(422, "Invalid location")
+    try:
+        result = discover_jobs(req.query, req.locations, req.freshness_hours, req.max_jobs, req.options)
+    except ValueError:
+        raise HTTPException(422, "Invalid query or registry selection") from None
+    return {"jobs": list(result), "source_diagnostics": result.diagnostics,
+            "statistics": result.statistics, "run_id": result.run_id, "provider_coverage": result.coverage}
+
+
+@app.get("/catalog/employers")
+def employers():
+    return load_registry()
+
+
+@app.get("/catalog/jobs")
+def catalog_jobs(limit: int = Query(50, ge=1, le=100), employer_id: str | None = None):
+    return Catalog().list_jobs(limit, employer_id)
+
+
+@app.get("/catalog/jobs/{job_id}")
+def catalog_job(job_id: str):
+    job = Catalog().get(job_id)
+    if job is None:
+        raise HTTPException(404, "job_id not found in local catalog")
+    return job
+
+
+@app.get("/catalog/runs")
+def catalog_runs(limit: int = Query(10, ge=1, le=50)):
+    return Catalog().latest_runs(limit)

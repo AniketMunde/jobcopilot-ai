@@ -1,4 +1,4 @@
-name: Phase 1 offline checks
+name: Offline regression and safety checks
 on:
   push:
   pull_request:

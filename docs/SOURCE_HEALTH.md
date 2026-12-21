@@ -1,66 +1,57 @@
 # Source connector health contract
 
-`search_jobs(...)` returns a list-compatible `SearchResults` with a `.diagnostics` list scoped to that call. The job-search agent copies diagnostics into `state["source_diagnostics"]`; both API analysis responses and the Streamlit diagnostics table expose them. No global mutable health state is used.
+Employer-first `discover_jobs` returns a list-compatible `DiscoveryResults` with diagnostics, statistics, run ID and provider coverage. The analysis agent copies these into state; `/discover`, analysis responses and Streamlit expose them. Source snapshots are persisted in SQLite per run. No global mutable health result is reused across requests.
 
-Each enabled registry source produces one diagnostic, even if the global display limit has already been reached.
+## Employer-first statuses
+
+Status describes retrieval/policy, independently of local query acceptance. A successful board can have zero locally accepted jobs; that is not a request failure. Every selected board has a diagnostic, including quotas/deadlines/policy restrictions. Default runs additionally explain restricted Ashby/Berlin and absent optional credentials.
+
+| Status | Meaning / example reason |
+|---|---|
+| `successful` | Complete valid snapshot with listed vacancies; `public_board_snapshot` |
+| `empty` | Complete valid empty board; `valid_empty_board` |
+| `skipped` | No credentials or exhausted request/record scheduling opportunity; safe reason explains |
+| `disabled` | Explicitly disabled employer or configured legacy integration not enabled in this mode |
+| `restricted` | Policy not approved, robots denied/unverified, HTTP 401/403 or redirect not followed |
+| `configuration_error` | Incomplete required credential configuration |
+| `timeout` | Socket/global network deadline; healthy other sources retained |
+| `partial` | Healthy records retained but schema/page/record/request limit or later request failed |
+| `rate_limited` | HTTP 429 or persisted provider cooldown; retry-after retained |
+| `unavailable` | Connection failure or board 404/410, not individual job closure |
+| `failed` | Invalid JSON/schema/server or unexpected sanitized source error |
+
+If a later failure follows healthy records, status can be `partial` with the precise failure reason (including 429/deadline). A restricted endpoint is never bypassed. Unknown raw exception/provider bodies are not exposed; diagnostics contain safe codes, not credentials/CV text.
+
+## Fields and counters
 
 | Field | Meaning |
 |---|---|
-| source | Registry connector name |
-| status | One of the six states below |
-| reason | Safe machine-readable reason; never raw provider text/exception URL |
-| received | Jobs returned by connector after its internal filtering |
-| accepted | Unique jobs accepted by the final aggregator, before global max_jobs truncation |
-| rejected | Returned jobs rejected by freshness/location/query/link checks |
-| duplicates | Returned jobs excluded as duplicates |
-| elapsed_ms | Observed per-source execution duration, not a latency guarantee |
+| source/provider/employer_id | Stable connector/board identity; feed employer_id may be null |
+| status/reason | Explicit state and safe machine-readable cause |
+| received | Raw items received in decoded pages, before parsing/filtering (not all provider vacancies) |
+| accepted | Canonical candidates passing local filters before global display cap; can overlap another source |
+| rejected | Malformed records plus canonical candidates rejected by local filters; not a raw accounting identity |
+| duplicates | Repeated/cross-source observations merged by this ingest |
+| complete | Safe complete snapshot, independent of user query; false for malformed/capped/paginated partials |
+| from_cache/fetched_at | Any-page cache flag and oldest snapshot fetch time; mixed cached snapshots cannot support absence |
+| requests/cache_hits | Actual source-client network attempts including robots/retries, and valid response-cache hits |
+| elapsed_ms | Source fetch/parse duration; not an end-to-end guarantee |
+| retry_after_seconds | Observed provider/backoff delay where relevant |
 
-## States
+Run statistics distinguish `retrieved` raw items, `parsed` valid jobs, `filtered` rejected canonical candidates, `deduplicated` parsed observations minus unique canonical jobs, `new_to_system` inserted records, `changed` content changes, `unique_filtered` accepted unique candidates and `displayed` final count. New/changed counts describe ingestion before query filtering. Filter counts are after identity resolution, so these numbers are intentionally not one additive funnel. Duplicate removals are counted once. Analysis updates displayed after ranking; `/discover` caps its returned listings directly.
 
-| Status | Meaning | Example reason |
-|---|---|---|
-| successful | At least one job accepted from this source | matching_jobs |
-| empty | No accepted jobs, with no request error | no_matching_jobs / filtered_or_duplicate_jobs |
-| skipped | Required credentials entirely absent | credentials_not_configured |
-| timeout | Requests connect/read timeout | request_timeout |
-| configuration_error | Partial required credentials, or HTTP 401/403 | incomplete_credentials / http_403 |
-| failed | Other HTTP, connection, payload/parse or unexpected source error | http_429 / source_error |
+`partial` is true for failed/incomplete selected sources, including an enabled board whose robots/policy check could not be verified. Expected default-policy exclusions for non-enabled Ashby/Berlin do not make an otherwise complete enabled-board run partial. Provider coverage reports investigated identities with that provider, enabled boards, complete successful/empty sources and actual network attempts; it does not imply market coverage or recall.
 
-Sources raise errors rather than converting them to empty lists. Missing credentials remain backward-compatible empty returns when a connector is called directly; the aggregator is responsible for configuration diagnostics. Application/UI paths use the aggregator.
+## Safe removal, filters and policy
 
-Multi-request connector searches currently fail as a unit: an error on a later country/feed/page may discard earlier results for that source. This is observable as failure, not a successful partial result. Per-request partial-result health, retry/backoff, pagination completeness and a global search deadline are deferred.
+Only complete successful/empty uncached preferred-source snapshots can supply absence evidence. Failed/partial/cached sources cannot close missing jobs. A secondary unverified feed cannot refresh an official listing's status or verification date. Default absence marks possibly stale; optional closure needs two complete snapshots spanning 24 hours. [Timestamp semantics](sources/TIMESTAMP_SEMANTICS.md) defines original publication, last publication, modification and discovery independently.
 
-An empty result does not prove a provider has no jobs. Connector-level date filtering may already have removed records, and provider coverage/quota can be limited. Received/rejected counters do not count raw provider records removed inside connectors.
+Local search uses explicit OR alternatives of AND phrases; whole skill boundaries and a small alias set are supported. Location matching requires explicit source text/structured codes, and remote eligibility remains conservative. Safe HTTP(S) display URL validation excludes credentials/local numeric hosts; official links additionally require the reviewed employer domain or matching provider board. DNS/reputation, work authorization and application acceptance are not verified. Deduplication preserves distinct requisitions and city/workplace variants; approximate titles alone never establish identity.
 
-## Freshness and metadata
+Public transport is bounded and GET-only, with robots checks, allowlisted HTTPS endpoints, no redirects and response-size caps. Cache and 429 cooldown persist across runs; no-store/no-cache/private are honored. Remotive/Arbeitnow minimum refresh intervals survive a process restart even when response caching is forbidden. No CV/query text enters employer-first requests. See [policy/access matrix](sources/SOURCE_CAPABILITY_MATRIX.md).
 
-Only publication dates satisfying `now - freshness_hours <= posted_at <= now` are verified fresh. Unknown/invalid values remain None; future timestamps fail. Numeric seconds/milliseconds and timezone-normalized ISO/RFC dates are supported. Invalid/out-of-range dates do not crash the source.
+## Explicit legacy compatibility
 
-Verified fresh describes this app's date-evidence predicate, not independent confirmation of the provider's metadata. Naive source timestamps are interpreted as UTC.
+`discovery.mode="legacy"` on analysis retains the six Phase 1 connectors and `SearchResults` health schema: successful/empty/skipped/timeout/configuration_error/failed. Those counters reflect connector-level filtering; local legacy query uses keyword-any with operators ignored; verified `posted_at` freshness is mandatory. Later-page failures can discard earlier source data. Legacy transport does not gain Phase 2 concurrency/cache/deadline/policy approval. `/discover` supports employer-first only and rejects legacy mode. Credentials do not silently select legacy paths.
 
-Google CSE search recency is not publication evidence: results retain None dates and unknown location rather than copying the requested search location. They normally yield no accepted verified-fresh results. Jooble's `updated` is not used as a posting date. This reduces coverage intentionally without fabricating timestamps.
-
-Country/source metadata is not used to store experience labels. Experience is an explicit `experience_label` on copied match jobs. Source is set to the actual connector name in final results.
-
-## Query, location, URLs and deduplication
-
-The final local query filter splits terms, ignores AND/OR case-insensitively and accepts any whole keyword match. It is not a Boolean parser; provider query semantics differ. Remotive fetches its bounded feed once and filters locally rather than sending an unsupported Boolean string.
-
-Selected locations require explicit text evidence. Europe Remote requires remote plus Europe/worldwide/anywhere evidence; a generic Remote value does not prove Europe eligibility. Country-only filters may drop city-only records without country evidence. Work authorization/time zone/hybrid eligibility is not verified.
-
-Only absolute HTTP(S) URLs without credentials, control characters, local/private numeric hosts or invalid ports are displayed. Domains are not DNS-resolved, checked for reputation or guaranteed to remain public. Invalid links become empty and are rejected by the aggregator.
-
-URL comparison lowercases scheme/host, preserves path case and identity query values, removes fragments and common tracking parameters. Same URL or same normalized title/company/location is treated as duplicate. Distinct openings with identical metadata may still be collapsed; different locations are preserved unless the same URL is repeated.
-
-## Sources and access
-
-| Source | Access | Limitations |
-|---|---|---|
-| Arbeitnow | Public API, one request, 20 s timeout | Feed sample; country may be absent |
-| Remotive | Public API, one request, 20 s timeout | Remote eligibility comes from source text |
-| Berlin Startup Jobs | Three configured public RSS feeds, each 20 s timeout | Parsed feeds; title-derived company is approximate/Unknown |
-| Adzuna | APP_ID + APP_KEY; supported country API calls, 25 s timeout each | Bounded first page; unsupported locations may fall back to DE before final filtering |
-| Jooble | API key, selected-location calls, 25 s timeout each | Publication date may be missing; updated-only jobs fail freshness |
-| Google CSE | API key + search engine ID, 20 s timeout per page | Snippets, not verified dates/location or full descriptions |
-
-These are existing API/feed integrations, not new ATS integrations. Live availability, quota, credentials and current permission/terms for a particular user's access were not verified in Phase 1. There is no access-control bypass, direct LinkedIn/Indeed scraping or automatic external submission. The sample connector is explicitly test/demo-only and the production search path does not include it.
+Historical Phase 1 behavior/evidence is preserved in [its audit](audits/PHASE1_BASELINE.md). No direct LinkedIn/Indeed scraper, access-control bypass, submission or messaging endpoint is used.

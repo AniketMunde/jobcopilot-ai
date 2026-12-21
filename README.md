@@ -1,95 +1,113 @@
 # JobCopilot AI
 
-Local, single-user CV analysis and job ranking with Streamlit, FastAPI, SQLite and optional CPU transformer models. This is a prototype with measured limitations; it is not production ready.
+Local single-user job discovery, CV analysis and ranking using Streamlit, FastAPI, SQLite and optional CPU transformer models. This is a prototype with measured limitations, not production ready.
 
-## What runs
+## Working implementation
 
-- Rule-based CV and job-description parsing: skills, approximate experience, education and role hints.
-- Public API/feed connectors: Arbeitnow, Remotive and Berlin Startup Jobs. Adzuna, Jooble and Google CSE require user-supplied credentials.
-- Keyword/location filtering, verified-date freshness filtering, deduplication and per-source diagnostics.
-- Heuristic ranking using skills, role, experience, education and TF-IDF; cached BGE embeddings and MiniLM cross-encoder scoring are optional.
-- Current-result skill summaries and career suggestions. These are sample summaries, not representative market research or validated career readiness measures.
-- Template cover letters, outreach text and conservative CV suggestions for human review. Nothing is submitted externally.
-- A local SQLite tracker that saves and lists jobs. There is no status-editing UI, authentication, user isolation or background scheduler.
+- Employer-first discovery through documented Greenhouse and Lever public GET interfaces, without paid keys. A reviewed JSON registry contains 48 investigated employers, five enabled boards (four Greenhouse, one Lever). Both providers were live validated; Ashby has an offline parser but live aggregation is restricted by its partner guidance.
+- Persistent catalog with stable IDs, source observations, versions, discovery runs and conservative stale/closure evidence. Existing application tracker data is preserved.
+- Bounded concurrent retrieval, robots/policy checks, page/record/request budgets, retry/429 handling, HTTP-aware cache and structured diagnostics. Optional Arbeitnow/Remotive feeds are off by default and retain source attribution.
+- Explicit phrase OR / AND search, German/English aliases, required skills, employment/workplace filters, evidence-based locations and separate publication/repost/new-to-catalog modes.
+- Rule-based CV/job parsing and heuristic TF-IDF ranking. Optional cached BGE embeddings/MiniLM cross-encoder run locally on CPU; real inference and ranking quality remain unverified.
+- Template cover letters/outreach text and conservative CV suggestions for human review, plus a local saved-application list. Nothing is submitted or sent externally.
 
-Streamlit calls the Python services directly. Running FastAPI is optional. The normal workflow is a sequential chain of named agent functions. A separately tested LangGraph builder exists; the app does not invoke it automatically.
+Streamlit calls Python services directly; FastAPI is optional. The normal workflow is a sequential chain of named functions. A separately tested LangGraph builder exists, but is not the normal execution path. There is no background scheduler, authentication, user isolation or implemented external LLM writing backend.
 
-## Windows setup
+## Windows setup and local startup
 
-Run these commands from the repository root. Python 3.10 and 3.12 were tested on Windows; use Python 3.12 for a new environment.
+Run from the repository root. Python 3.10/3.12 are covered by regression checks; prefer 3.12 for a new lightweight environment.
 
-~~~powershell
+```powershell
 py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv/Scripts/Activate.ps1
 python -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 python -m scripts.check
-~~~
-
-The main requirements install the working TF-IDF path without PyTorch/model weights. Direct dependencies are pinned. The captured Windows Python 3.12 dependency snapshot is in `requirements-lock-windows-py312.txt`; install that file to reproduce the audited lightweight environment. It is not a cross-platform, hashed lockfile. CI also tests dependency resolution from `requirements-dev.txt`.
-
-Run either or both:
-
-~~~powershell
+python -m scripts.init_db
 python -m streamlit run app/ui/streamlit_app.py --server.address 127.0.0.1
+# Optional API in a second terminal:
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
-~~~
+```
 
-Open Streamlit at http://127.0.0.1:8501 or the API docs at http://127.0.0.1:8000/docs. The batch launchers use the same local-only defaults.
+Open http://127.0.0.1:8501 or http://127.0.0.1:8000/docs. Checked-in launchers retain loopback defaults. Do not expose these servers through public interfaces, tunnels, port forwarding or a reverse proxy: peer/Host/Origin checks are not authentication or tenant isolation.
 
-Do not expose either server using public interfaces, tunnels, port forwarding or a reverse proxy. The API checks the actual peer, Host and Origin; proxy headers must remain disabled. These guards are not login or tenant isolation.
+Main dependencies run TF-IDF without PyTorch/model weights. Direct versions are pinned; `requirements-lock-windows-py312.txt` captures the audited lightweight Windows environment, not a hashed cross-platform lock. Known advisory debt remains; see [Phase 1](docs/audits/PHASE1_BASELINE.md) and [Phase 2 exposure review](docs/audits/PHASE2_OFFICIAL_DISCOVERY.md).
 
-## Optional local models
+## Discovery settings
 
-The optional ML versions capture the existing environment and retain known advisory debt; review [the audit](docs/audits/PHASE1_BASELINE.md) before installing them.
+In the sidebar, select employers (empty means enabled boards), source scope, freshness mode, locations and optional filters. `available` includes unknown publication dates and is the default. Verified original publication excludes unknown dates; last publication can include reposts; new to catalog means first local discovery, not a newly published job. A time window applies to the selected dated mode. A country filter may reject city-only records when country evidence is missing. A company's home country never proves eligibility.
 
-~~~powershell
-python -m pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements-models.txt
-python -m scripts.download_models
-~~~
+Query examples: `data engineer OR data analyst`, `research scientist AND Python`, `working student`, `PhD`, or `*` for broad retrieval. Unquoted adjacent words form a phrase. AND binds within OR alternatives; parentheses and NOT are not supported. Required skills use whole boundaries (C++ is preserved; R does not match Director). Aliases are a small documented vocabulary, not multilingual understanding.
 
-The download command requires internet and explicitly downloads the configured embedding/reranker models into the user's Hugging Face cache. Runtime loading uses `local_files_only=True` and CPU. Set `USE_LOCAL_MODELS=false` in `.env` to choose TF-IDF. Missing packages or failed model loads are visible in `model_status` and the UI. The real transformer inference path and its RAM use/accuracy were not verified in this audit.
+Candidate retrieval budget (default 500) is separate from the final ranked/displayed count. Budgets are shared fairly across sources; truncated snapshots are partial and may miss relevant later postings. Filters precede final display truncation; the candidate pool is then ranked with the existing formula. Provider/date/source indicators and diagnostics explain partial and empty results. Catalog presence is not a guarantee of vacancy availability.
 
-## Workflow and privacy
+Use [config/company_registry.json](config/company_registry.json), or `COMPANY_REGISTRY_PATH`, for reviewed employer settings. `DISCOVERY_CACHE_DIR` changes the public-response cache location. Never enable a guessed board ID. See [employer evidence](docs/sources/EMPLOYER_REGISTRY.md), [policy matrix](docs/sources/SOURCE_CAPABILITY_MATRIX.md), [health contract](docs/SOURCE_HEALTH.md) and [timestamp semantics](docs/sources/TIMESTAMP_SEMANTICS.md).
 
-Upload PDF/DOCX/UTF-8 TXT/MD (maximum 5 MiB), or paste up to 100,000 characters. Binary CVs use a randomly named temporary directory; successful and failed extraction both remove it. Client filenames are never used as storage paths. Empty/scanned/encrypted/invalid documents return a safe error. DOCX expanded content is bounded to 20 MiB. This is not a malware scanner or parser sandbox.
+The six previous connectors remain available through explicit analysis option `discovery.mode="legacy"`. They retain Phase 1 semantics, not the new retrieval/policy guarantees. Adzuna/Jooble/Google credentials do not silently enable them in employer-first mode. Berlin RSS aggregation permission is unverified. Google Custom Search is closed to new customers and has a documented upcoming discontinuation; no new default depends on it.
 
-CV text stays in the current Streamlit session or is returned to the local API caller. Use **Clear CV and analysis** to clear the active UI input/results, or close the session. SQLite saves job details, score, status, notes and timestamps; it does not save the CV. Neither SQLite nor model caches are encrypted. Ignored legacy uploads from older versions are not automatically deleted: review `app/data/uploads/` locally and remove personal files yourself.
+## SQLite migration and existing data
 
-Only search terms/locations and configured source credentials go to job sources; CV text is not part of connector requests. Avoid putting private details in search terms. The optional LLM settings are placeholders, not an implemented external writing backend.
+Stop local servers before maintenance. Back up your configured SQLite file locally first (with the processes stopped), preserving its privacy. `DATABASE_URL` still defaults to `sqlite:///app/data/jobcopilot.db`.
+
+```powershell
+# With the application stopped, choose an unused local backup name:
+Copy-Item -LiteralPath app/data/jobcopilot.db -Destination app/data/jobcopilot-before-phase2.db
+python -m scripts.init_db
+```
+
+Skip the copy for a new installation with no database. Adjust the path for a custom DATABASE_URL and do not overwrite an existing backup. Startup also runs the same idempotent additive migration. It creates catalog tables/schema version 1 without altering or deleting the existing `applications` table. Unknown future catalog versions are rejected. There is no downgrade/drop command; use the backup with the older application if rollback is needed. Tests verify existing tracker rows survive repeated migration. Development tests/live evaluation use separate temporary/evaluation databases; owner data was not migrated during the audit.
 
 ## API
 
 | Route | Behavior |
 |---|---|
-| `GET /health` | Liveness; does not test sources or models |
-| `POST /analyze-text` | Validates PipelineRequest and returns analysis, source diagnostics and model status |
-| `POST /analyze-file` | Same search constraints; multipart CV with safe extraction |
-| `POST /drafts/{job_id}` | Reruns the supplied search and drafts for that ID; 404 if absent |
-| `POST /save/{job_id}` | Reruns search and saves that ID; 404 if absent |
-| `GET /applications` | Lists this installation's shared local tracker |
+| `GET /health` | Liveness only, not source/model readiness |
+| `POST /discover` | CV-free employer-first discovery; query/locations/hours/max_jobs and `options` |
+| `GET /catalog/employers` | Registry evidence/status, including disabled records |
+| `GET /catalog/jobs`, `/catalog/jobs/{id}` | Persisted canonical listings; list limit up to 100 |
+| `GET /catalog/runs` | Run statistics; limit up to 50 |
+| `POST /analyze-text` | CV analysis and ranking with nested `discovery` options |
+| `POST /analyze-file` | Same flow; optional multipart `discovery_json` |
+| `POST /drafts/{job_id}`, `/save/{job_id}` | New `job_` canonical IDs read the catalog without another live search; CV locally parsed/scored |
+| `GET /applications` | Shared local saved-application tracker |
 
-Draft/save API calls can lose an ID when live results change; they have no server-side search session. Streamlit operates on its current result snapshot. Repeated saves can create duplicate tracker rows. There is no auto-application or external submission.
+Example CV-free request:
 
-## Search and scoring limits
+```json
+{"query":"research scientist AND Python","locations":["Germany"],"max_jobs":20,"options":{"employer_ids":["anthropic"],"freshness_mode":"available"}}
+```
 
-Unknown/invalid/future publication dates fail the verified-fresh filter; no posting timestamp is invented. Google CSE results lack verified publication/location metadata and will normally be filtered out. Jooble update time is not treated as publication time. Empty results may therefore be legitimate; inspect diagnostics.
+Use canonical IDs returned by discovery, not secondary source IDs. Missing catalog IDs return 404. Pre-catalog IDs retain the old search-again compatibility path. Persisted jobs can be stale/closed: review their status and official page before acting. Repeated saves can create duplicate tracker rows. There is no external submission or messaging.
 
-Local query matching is case-insensitive keyword-any matching with AND/OR tokens ignored, not a Boolean query language. Location matching requires explicit location/country evidence, or explicit worldwide/Europe remote eligibility. Missing country data and city-only locations may reduce recall. Sources are sampled with bounded calls, not exhaustively crawled.
+## CV privacy and local models
 
-Fit is a heuristic index, not a hiring probability. The base weights are 35% skills, 25% role, 15% experience, 15% reranker, 6% semantic and 4% education, followed by existing bonuses, category floors and caps. The floors can inflate weak matches. Phase 1 preserves them for a measured baseline: see [scoring limitations](docs/SCORING.md).
+PDF/DOCX/UTF-8 TXT/MD uploads are limited to 5 MiB; pasted text to 100,000 characters. Random temporary binary files/directories are cleaned on successful and failed parsing; filenames never become storage paths. DOCX expanded content is bounded to 20 MiB. Empty/scanned/encrypted/invalid documents return safe errors. This is not a malware scanner/parser sandbox.
 
-## Verification
+CV text stays in the active Streamlit session or is returned to the local API caller. Clear CV and analysis resets active UI input/results. The catalog accepts job data/registry metadata only; no CV/query text is persisted there. Tracker stores job/score/status/notes/timestamps, not CVs. Neither SQLite nor caches are encrypted. Ignored legacy uploads are not deleted automatically; inspect personal files locally yourself. Employer-first source requests contain board IDs/page parameters, not CVs or local search terms. Explicit legacy mode can transmit search terms/locations and configured source credentials.
 
-~~~powershell
+Optional models retain known advisory debt; review the audit before installing:
+
+```powershell
+python -m pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-models.txt
+python -m scripts.download_models
+```
+
+Downloading is explicit. Runtime loading uses local files only and CPU. Set `USE_LOCAL_MODELS=false` for TF-IDF. Missing dependencies/load failures are visible in model status/UI. Transformer latency, RAM and accuracy were not validated.
+
+## Verification and limitations
+
+```powershell
 python -m scripts.check
 python -m scripts.smoke_local
+# Explicit opt-in; bounded public GETs, no CV/model/submission:
+python -m scripts.validate_live --live --links 12
+# Advisory dependency report (known findings may give nonzero exit):
 python -m pip_audit --progress-spinner off
-~~~
+```
 
-`scripts.check` runs compilation, lint, dependency consistency, tracked-file safety checks and offline tests. Tests block live HTTP/external sockets, use fixed connector responses and clock, and isolate SQLite from user data. AppTest exercises the Streamlit workflow; TestClient exercises API routes. The separate smoke command starts real local servers and checks their health.
+Checks compile/import, lint, dependency consistency, tracked-file safety and deterministic offline tests. Tests isolate SQLite, block external HTTP/sockets, fix clocks and mock services. API TestClient and Streamlit AppTest exercise workflow functionality; real-server smoke probes health only. CI runs Windows/Linux Python 3.10/3.12 without keys/model downloads; dependency advisories are reported separately and are explicitly nonblocking.
 
-Exact observed commands, results, intermediate failures, advisory findings and unresolved work are in [PHASE1_BASELINE.md](docs/audits/PHASE1_BASELINE.md). GitHub Actions runs offline checks on Windows/Linux with Python 3.10/3.12; its advisory dependency report is explicitly nonblocking because known dependency debt remains. A CI configuration is not evidence that hosted runs passed.
+[Phase 2 evidence](docs/audits/PHASE2_OFFICIAL_DISCOVERY.md) records exact outcomes; [live evaluation](docs/evaluation/PHASE2_LIVE_VALIDATION.md) separates real and synthetic observations. Actual live runs retrieved 942?966 unique listings; repeat sample links 12/12 passed HTTP/title checks, without verifying application acceptance. Full-board traced CPU/latency remains substantial. Five enabled boards do not represent all requested employers or the European market; Ashby live support is not claimed.
 
-See [architecture](docs/ARCHITECTURE.md), [source health contract](docs/SOURCE_HEALTH.md) and [local deployment notes](docs/PRODUCTION_NOTES.md). ATS/source expansions, scoring recalibration, authentication and public deployment are deferred.
+Scoring is unchanged: 35% skills, 25% role, 15% experience, 15% reranker, 6% semantic and 4% education, then existing bonuses/floors/caps. Floors can inflate weak matches. Fit is an index, not hiring probability. See [scoring limitations](docs/SCORING.md) and [architecture](docs/ARCHITECTURE.md). No ranking-quality metric, production readiness, public multiuser deployment or automatic applications are claimed.
