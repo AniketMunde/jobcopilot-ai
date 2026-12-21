@@ -11,9 +11,9 @@ Education: MS Business Analytics.
 
 if __name__ == "__main__":
     state = run_pipeline(CV, "data analyst OR business analyst OR data engineer", ["Germany", "Europe Remote"], 168, 10)
-    print("Profile skills:", state["profile"].skills)
+    print("Profile skills:", state["resume_profile"].skills)
     for i, m in enumerate(state["matches"][:5], 1):
         print(f"{i}. {m.fit_score}% | {m.job.title} | {m.job.company} | missing={m.missing_skills[:4]}")
     if state["matches"]:
         state = run_application_pipeline(state, state["matches"][0].job.id)
-        print("\nCover letter preview:\n", state["drafts"].cover_letter[:600])
+        print("\nCover letter preview:\n", state["application_drafts"].cover_letter[:600])

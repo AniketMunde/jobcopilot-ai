@@ -1,0 +1,65 @@
+{
+  "arbeitnow": {
+    "data": [
+      {
+        "title": "Python Engineer",
+        "company_name": "Fixture Employer",
+        "location": "Berlin, Germany",
+        "url": "https://jobs.example.org/python",
+        "created_at": 1797768000,
+        "description": "Required Python SQL",
+        "remote": false
+      }
+    ]
+  },
+  "remotive": {
+    "jobs": [
+      {
+        "title": "Python Engineer",
+        "company_name": "Fixture Employer",
+        "candidate_required_location": "Europe",
+        "url": "https://jobs.example.org/remote",
+        "publication_date": "2026-12-20T12:00:00Z",
+        "description": "Required Python SQL"
+      }
+    ]
+  },
+  "adzuna": {
+    "results": [
+      {
+        "title": "Python Engineer",
+        "company": {
+          "display_name": "Fixture Employer"
+        },
+        "location": {
+          "display_name": "Berlin, Germany"
+        },
+        "redirect_url": "https://jobs.example.org/adzuna",
+        "created": "2026-12-20T12:00:00Z",
+        "description": "Required Python SQL"
+      }
+    ]
+  },
+  "jooble": {
+    "jobs": [
+      {
+        "title": "Python Engineer",
+        "company": "Fixture Employer",
+        "location": "Berlin, Germany",
+        "link": "https://jobs.example.org/jooble",
+        "date": "2026-12-20T12:00:00Z",
+        "updated": "2026-12-20T12:00:00Z",
+        "snippet": "Required Python SQL"
+      }
+    ]
+  },
+  "google_cse": {
+    "items": [
+      {
+        "title": "Python Engineer - Fixture Employer",
+        "link": "https://jobs.example.org/cse",
+        "snippet": "Python job, remote Europe"
+      }
+    ]
+  }
+}

@@ -1,77 +1,9 @@
-# Real-Time Job Source Strategy
+# Existing job sources
 
-This project now supports a layered production-safe connector strategy.
+The registry contains Arbeitnow, Remotive, Berlin Startup Jobs public feeds, and optional credentialed Adzuna, Jooble and Google CSE APIs. There are no Phase 2 ATS integrations or direct LinkedIn/Indeed scrapers.
 
-## Enabled without API keys
+Configure optional credentials in root .env using .env.example. Absent credentials are skipped and partial credentials or 401/403 responses are reported as configuration errors. Source failures are visible in the API state and Streamlit diagnostics table.
 
-- `arbeitnow`: Germany-focused public API
-- `remotive`: remote jobs public API
+Verified freshness requires a known publication timestamp. Google CSE normally lacks one; Jooble updated time is not a publication timestamp. Missing country/date evidence can reduce recall. Source/API search coverage, pagination and quota are limited; no live source-quality or availability claim was verified during this audit.
 
-These are real live sources, but their coverage is limited. They are useful for local demos and development.
-
-## Production recommended sources
-
-### 1. Adzuna API
-Best first paid/free-key integration for Europe job search.
-
-Add to `.env`:
-
-```env
-ADZUNA_APP_ID=your_id
-ADZUNA_APP_KEY=your_key
-```
-
-Supported in this project:
-
-- Germany
-- Austria
-- Netherlands
-- Switzerland
-- France
-- Spain
-- Italy
-- UK
-- date sorted results
-- salary fields when available
-
-### 2. Jooble API
-Good wide job-board aggregation option.
-
-Add to `.env`:
-
-```env
-JOOBLE_API_KEY=your_key
-```
-
-### 3. Google Programmable Search / Google CSE
-Use this for web search over LinkedIn, Indeed, StepStone, Xing, Welcome to the Jungle, etc.
-
-Add to `.env`:
-
-```env
-GOOGLE_CSE_API_KEY=your_google_api_key
-GOOGLE_CSE_ID=your_programmable_search_engine_id
-```
-
-This does not scrape LinkedIn/Indeed directly. It retrieves Google search results through Google's API.
-
-## Why direct LinkedIn/Indeed scraping is not included
-
-Directly scraping LinkedIn or Indeed is fragile and can violate platform rules. A production app should use:
-
-- official APIs if available
-- licensed job data providers
-- SerpAPI / BrightData / Apify actors
-- Google Programmable Search
-- user-authorized browser automation only where legally allowed
-
-## Freshness filter
-
-The app supports:
-
-- 24 hours
-- 48 hours
-- 72 hours
-- 7 days
-
-For sources with exact post dates, jobs are filtered precisely. For Google CSE results, Google `dateRestrict` is used, but exact posting timestamps are not always available in search snippets.
+See [the source health contract](SOURCE_HEALTH.md) for all statuses, counters, timeout behavior, filters and per-source limitations. Use approved API/feed access according to the provider's current terms and your credentials. No access restriction bypass is implemented.

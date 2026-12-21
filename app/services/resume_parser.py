@@ -31,8 +31,8 @@ def extract_text_from_file(path: str | Path) -> str:
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        doc = fitz.open(path)
-        return "\n".join(page.get_text() for page in doc)
+        with fitz.open(path) as doc:
+            return "\n".join(page.get_text() for page in doc)
     if suffix == ".docx":
         doc = Document(path)
         return "\n".join(p.text for p in doc.paragraphs)

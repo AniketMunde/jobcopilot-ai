@@ -1,0 +1,6 @@
+# Optional CPU model stack from the observed baseline; advisory debt is documented.
+# Install CPU torch using the command in README before this file.
+-r requirements.txt
+sentence-transformers==3.3.1
+transformers==4.57.6
+torch==2.12.0

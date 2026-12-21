@@ -7,7 +7,10 @@ class Settings(BaseSettings):
     default_countries: str = "Germany,Austria,Netherlands,Switzerland,Remote Europe"
     freshness_hours: int = 24
     max_jobs_per_source: int = 30
-    enable_langgraph: bool = True
+    enable_langgraph: bool = False
+    use_local_models: bool = True
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+    reranker_model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     enable_optional_llm: bool = False
     openai_api_key: str | None = None
     ollama_base_url: str = "http://localhost:11434"

@@ -1,3 +1,5 @@
+> Historical version notes. These claims are not Phase 1 audit evidence and may be superseded. See [the current audit](audits/PHASE1_BASELINE.md), [architecture](ARCHITECTURE.md) and [scoring limitations](SCORING.md).
+
 # JobCopilot AI v5 Release Notes
 
 ## What changed in v5

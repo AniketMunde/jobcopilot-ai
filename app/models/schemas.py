@@ -1,6 +1,6 @@
 from __future__ import annotations
 from datetime import datetime
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, field_validator
 
 class ResumeProfile(BaseModel):
     raw_text: str
@@ -30,6 +30,14 @@ class JobPosting(BaseModel):
     posted_at: datetime | None = None
     remote: bool = False
     salary: str | None = None
+    experience_label: str = "Unknown"
+
+    @field_validator("url")
+    @classmethod
+    def safe_url(cls, value: str) -> str:
+        from app.utils.job_filters import validated_url
+        return validated_url(value)
+
 
 class JobRequirements(BaseModel):
     required_skills: list[str] = Field(default_factory=list)
@@ -64,9 +72,31 @@ class ApplicationDrafts(BaseModel):
     resume_suggestions: list[ResumeSuggestion]
 
 class PipelineRequest(BaseModel):
-    cv_text: str
-    query: str = "data analyst OR data engineer OR business analyst"
+    cv_text: str = Field(min_length=1, max_length=100_000)
+    query: str = Field(default="data analyst OR data engineer OR business analyst", min_length=1, max_length=500)
     locations: list[str] = Field(default_factory=lambda: ["Germany", "Europe Remote"])
-    freshness_hours: int = 24
-    max_jobs: int = 50
+    freshness_hours: int = Field(default=24, ge=1, le=8760)
+    max_jobs: int = Field(default=50, ge=1, le=100)
     experience_filter: str = "Any"
+
+    @field_validator("cv_text", "query")
+    @classmethod
+    def nonblank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Must not be blank")
+        return value
+
+    @field_validator("locations")
+    @classmethod
+    def valid_locations(cls, value: list[str]) -> list[str]:
+        if not value or len(value) > 10 or any(not v.strip() or len(v) > 100 for v in value):
+            raise ValueError("Choose 1 to 10 locations")
+        return [v.strip() for v in value]
+
+    @field_validator("experience_filter")
+    @classmethod
+    def valid_experience(cls, value: str) -> str:
+        from app.services.experience_filter import BANDS
+        if value not in BANDS:
+            raise ValueError("Unknown experience filter")
+        return value

@@ -8,4 +8,5 @@ def job_search_agent(state: AgentState) -> AgentState:
         freshness_hours=state.get("freshness_hours", 24),
         max_jobs=state.get("max_jobs", 50),
     )
+    state["source_diagnostics"] = getattr(state["jobs"], "diagnostics", [])
     return state

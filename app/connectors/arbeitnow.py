@@ -5,6 +5,7 @@ import requests
 from app.connectors.base import JobConnector
 from app.models.schemas import JobPosting
 from app.utils.datetime_utils import parse_datetime, is_fresh
+from app.utils.job_filters import matches_query, matches_location
 
 
 class ArbeitnowConnector(JobConnector):
@@ -17,9 +18,8 @@ class ArbeitnowConnector(JobConnector):
             resp.raise_for_status()
             data = resp.json().get("data", [])
         except Exception:
-            return []
+            raise
 
-        terms = [t.strip().lower() for t in query.replace("OR", " ").replace("AND", " ").split() if len(t.strip()) > 2]
         out: list[JobPosting] = []
         for item in data:
             posted = parse_datetime(item.get("created_at"))
@@ -28,23 +28,16 @@ class ArbeitnowConnector(JobConnector):
 
             title = item.get("title", "") or ""
             desc = item.get("description", "") or ""
-            hay = f"{title} {desc}".lower()
-            if terms and not any(t in hay for t in terms):
+            location = item.get("location", "") or ""
+            if not matches_query(query, title, desc) or not matches_location(locations, location, "", bool(item.get("remote"))):
                 continue
-
-            location = item.get("location", "Germany") or "Germany"
-            if locations and not any(loc.lower().replace(" remote", "") in location.lower() or loc.lower() in "europe remote" for loc in locations):
-                # Arbeitnow is mainly Germany; keep Germany even when selected location says Germany.
-                if "germany" not in [x.lower() for x in locations]:
-                    continue
-
             jid = hashlib.sha256((title + item.get("company_name", "") + item.get("url", "")).encode()).hexdigest()[:16]
             out.append(JobPosting(
                 id=jid,
                 title=title,
                 company=item.get("company_name", ""),
                 location=location,
-                country="Germany",
+                country="",
                 url=item.get("url", ""),
                 source=self.name,
                 description=desc,

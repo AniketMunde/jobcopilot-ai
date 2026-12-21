@@ -2,13 +2,14 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(ROOT.parent))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 import streamlit as st
 from app.agents.workflow import run_pipeline, run_application_pipeline
-from app.services.resume_parser import extract_text_from_file
+from app.services.uploads import extract_cv, UploadError, MAX_CV_BYTES
+from app.models.schemas import PipelineRequest
 from app.core.database import init_db, SessionLocal
 from app.services.tracker import save_application, list_applications
 
@@ -16,7 +17,11 @@ st.set_page_config(page_title="JobCopilot AI", page_icon="🧭", layout="wide")
 init_db()
 
 st.title("🧭 JobCopilot AI")
-st.caption("Agentic Job Intelligence Platform for Germany and Europe")
+st.caption("Local single-user job search and ranking. Scores are heuristic indices, not hiring probabilities.")
+if st.button("Clear CV and analysis"):
+    st.session_state.state = None
+    st.session_state.manual_cv = ""
+    st.session_state.upload_generation = st.session_state.get("upload_generation", 0) + 1
 
 with st.sidebar:
     st.header("Search Settings")
@@ -27,25 +32,31 @@ with st.sidebar:
     max_jobs = st.slider("Max jobs to rank/display", 10, 100, 40, 10)
     st.caption("v5 is quota-safe: it fetches a limited candidate pool, deduplicates, reranks with local models, then displays top matches. Add Adzuna/Jooble keys later for stronger coverage.")
 
-uploaded = st.file_uploader("Upload your CV", type=["pdf", "docx", "txt", "md"])
-manual_text = st.text_area("Or paste CV text", height=180, placeholder="Paste resume text here...")
+uploaded = st.file_uploader("Upload your CV", type=["pdf", "docx", "txt", "md"], key=f"cv_upload_{st.session_state.get('upload_generation', 0)}")
+manual_text = st.text_area("Or paste CV text", height=180, placeholder="Paste resume text here...", key="manual_cv", max_chars=100_000)
 
 if "state" not in st.session_state:
     st.session_state.state = None
 
 if st.button("Find matched jobs", type="primary"):
-    cv_text = manual_text
-    if uploaded is not None:
-        tmp_dir = Path("app/data/uploads")
-        tmp_dir.mkdir(parents=True, exist_ok=True)
-        tmp_path = tmp_dir / uploaded.name
-        tmp_path.write_bytes(uploaded.getvalue())
-        cv_text = extract_text_from_file(tmp_path)
-    if not cv_text.strip():
-        st.error("Please upload or paste a CV first.")
-    else:
-        with st.spinner("Running 10-agent workflow: resume intelligence, job discovery, parsing, model matching, career intelligence, tracker, and daily discovery..."):
-            st.session_state.state = run_pipeline(cv_text, query, locations, freshness, max_jobs, experience_filter)
+    st.session_state.state = None
+    try:
+        cv_text = manual_text
+        if uploaded is not None:
+            if uploaded.size > MAX_CV_BYTES:
+                raise UploadError("CV exceeds the 5 MiB limit.", 413)
+            cv_text = extract_cv(uploaded.getvalue(), uploaded.name, uploaded.type)
+        req = PipelineRequest(cv_text=cv_text, query=query, locations=locations,
+                              freshness_hours=freshness, max_jobs=max_jobs, experience_filter=experience_filter)
+        with st.spinner("Parsing CV, searching sources and ranking jobs..."):
+            st.session_state.state = run_pipeline(req.cv_text, req.query, req.locations,
+                req.freshness_hours, req.max_jobs, req.experience_filter)
+    except UploadError as exc:
+        st.error(str(exc))
+    except ValueError:
+        st.error("Enter CV text and valid search settings.")
+    except Exception:
+        st.error("Processing failed. Check source diagnostics and local model setup.")
 
 state = st.session_state.state
 if state:
@@ -54,14 +65,16 @@ if state:
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Skills detected", len(profile.skills))
     c2.metric("Jobs found", len(state.get("jobs", [])))
-    c3.metric("Best fit", f"{matches[0].fit_score:.0f}%" if matches else "0%")
+    c3.metric("Best fit", f"{matches[0].fit_score:.0f}/100" if matches else "No matches")
     c4.metric("Experience", profile.experience_band or "Unknown")
 
     model_status = state.get("model_status", {})
+    with st.expander("Source diagnostics", expanded=True):
+        st.dataframe(pd.DataFrame(state.get("source_diagnostics", [])), hide_index=True)
     if model_status:
         st.caption(f"Models: {model_status.get('embedding_model')} + {model_status.get('reranker_model')} | loaded={model_status.get('models_loaded')}")
         if not model_status.get("models_loaded"):
-            st.warning("Local transformer models are not loaded yet. The app is using TF-IDF fallback. Run `python -m scripts.download_models` after installing requirements for better accuracy.")
+            st.warning(f"Transformer status: {model_status.get('status')}. Using TF-IDF. Install optional model requirements and run `python -m scripts.download_models` to enable transformer scoring; accuracy is unvalidated.")
 
     career = state.get("career_intelligence", {})
     if career:
@@ -71,12 +84,12 @@ if state:
             col_a, col_b = st.columns(2)
             with col_a:
                 st.markdown("**Top market skills from current jobs**")
-                st.dataframe(pd.DataFrame(career.get("top_market_skills", [])), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(career.get("top_market_skills", [])), width="stretch", hide_index=True)
             with col_b:
                 st.markdown("**Strategic missing skills**")
-                st.dataframe(pd.DataFrame(career.get("strategic_missing_skills", [])), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(career.get("strategic_missing_skills", [])), width="stretch", hide_index=True)
             st.markdown("**Career track readiness**")
-            st.dataframe(pd.DataFrame(career.get("career_track_readiness", [])), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(career.get("career_track_readiness", [])), width="stretch", hide_index=True)
             st.markdown("**Source mix / score distribution**")
             st.json({"source_mix": career.get("source_mix", {}), "score_distribution": career.get("score_distribution", {})})
 
@@ -90,12 +103,12 @@ if state:
             col_m1, col_m2 = st.columns(2)
             with col_m1:
                 st.markdown("**Top skills requested in fetched jobs**")
-                st.dataframe(pd.DataFrame(market.get("top_skills", [])), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(market.get("top_skills", [])), width="stretch", hide_index=True)
                 st.markdown("**Top locations**")
-                st.dataframe(pd.DataFrame(market.get("top_locations", [])), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(market.get("top_locations", [])), width="stretch", hide_index=True)
             with col_m2:
                 st.markdown("**Top companies / source mix**")
-                st.dataframe(pd.DataFrame(market.get("top_companies", [])), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(market.get("top_companies", [])), width="stretch", hide_index=True)
                 st.json({"source_mix": market.get("source_mix", {}), "experience_mix": market.get("experience_mix", {})})
             st.info(market.get("recommendation", ""))
 
@@ -127,14 +140,15 @@ if state:
                 "Matched": ", ".join(m.matched_skills[:5]),
                 "Missing": ", ".join(m.missing_skills[:5]),
                 "Open Job": m.job.url,
-                "Experience": m.job.country.split("Experience: ")[-1] if "Experience:" in m.job.country else "Unknown",
+                "Experience": m.job.experience_label,
+                "Posted (UTC)": m.job.posted_at,
                 "Job ID": m.job.id,
             })
         df = pd.DataFrame(rows)
         st.subheader("Ranked fresh jobs")
         st.dataframe(
             df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={"Open Job": st.column_config.LinkColumn("Open Job", display_text="Open")},
         )
@@ -144,9 +158,9 @@ if state:
 
         st.subheader(f"Deep Match Analysis: {match.job.title} at {match.job.company}")
         if match.job.url:
-            st.markdown(f"[Open original job posting]({match.job.url})")
+            st.link_button("Open original job posting", match.job.url)
         a, b, c = st.columns(3)
-        a.metric("Overall Fit", f"{match.fit_score:.0f}%")
+        a.metric("Overall Fit", f"{match.fit_score:.0f}/100")
         b.metric("Skill Score", f"{match.skill_score:.0f}%")
         c.metric("Semantic Score", f"{match.semantic_score:.0f}%")
         st.write(match.explanation)
@@ -162,22 +176,23 @@ if state:
         if st.button("Generate tailored suggestions and drafts"):
             with st.spinner("Running resume optimization and application agents..."):
                 updated = run_application_pipeline(state, selected)
-                drafts = updated.get("application_drafts")
-                if drafts:
-                    st.subheader("Resume Optimization Suggestions")
-                    for s in drafts.resume_suggestions:
-                        with st.container(border=True):
-                            st.markdown(f"**{s.section}** — {s.confidence} confidence")
-                            st.markdown("Current")
-                            st.code(s.current_text)
-                            st.markdown("Suggested")
-                            st.code(s.suggested_text)
-                            st.caption(s.reason)
-                    st.subheader("Structured Cover Letter Draft")
-                    st.caption("Format: opening → education → recent experience → JD skill match → company motivation → closing.")
-                    st.text_area("Cover letter", drafts.cover_letter, height=420)
-                    st.subheader("LinkedIn Outreach + Follow-up")
-                    st.text_area("LinkedIn message", drafts.linkedin_message, height=180)
+                st.session_state.state = updated
+        drafts = st.session_state.state.get("application_drafts") if st.session_state.state.get("selected_job_id") == selected else None
+        if drafts:
+            st.subheader("Resume Optimization Suggestions")
+            for s in drafts.resume_suggestions:
+                with st.container(border=True):
+                    st.markdown(f"**{s.section}** — {s.confidence} confidence")
+                    st.markdown("Current")
+                    st.code(s.current_text)
+                    st.markdown("Suggested")
+                    st.code(s.suggested_text)
+                    st.caption(s.reason)
+            st.subheader("Structured Cover Letter Draft")
+            st.caption("Format: opening → education → recent experience → JD skill match → company motivation → closing.")
+            st.text_area("Cover letter", drafts.cover_letter, height=420, key=f"cover_{selected}")
+            st.subheader("LinkedIn Outreach + Follow-up")
+            st.text_area("LinkedIn message", drafts.linkedin_message, height=180, key=f"outreach_{selected}")
 
         if st.button("Save selected job to tracker"):
             db = SessionLocal()
@@ -200,6 +215,6 @@ if records:
         "Company": r.company,
         "Location": r.location,
         "Open Job": r.url,
-    } for r in records]), use_container_width=True, hide_index=True, column_config={"Open Job": st.column_config.LinkColumn("Open Job", display_text="Open")})
+    } for r in records]), width="stretch", hide_index=True, column_config={"Open Job": st.column_config.LinkColumn("Open Job", display_text="Open")})
 else:
     st.info("No saved applications yet.")

@@ -38,12 +38,7 @@ def _education_sentence(profile: ResumeProfile) -> str:
     edu = "; ".join(profile.education[:2])
     if edu:
         return edu
-    raw = profile.raw_text.lower()
-    if "master" in raw or "msc" in raw or "m.sc" in raw:
-        return "my master’s-level academic background with strong analytical and technical coursework"
-    if "bachelor" in raw or "engineering" in raw:
-        return "my academic background in engineering, analytics, and structured problem solving"
-    return "my academic background in analytical thinking, technical problem solving, and structured communication"
+    return "[add education details supported by your CV]"
 
 
 def _extract_recent_experience(profile: ResumeProfile) -> list[str]:
@@ -80,35 +75,19 @@ def _company_motivation(match: MatchResult) -> str:
 
 
 def _target_summary(profile: ResumeProfile, match: MatchResult) -> str:
-    skills = match.matched_skills[:8] + match.weak_skills[:3]
-    skills_txt = _safe_join(skills, "Python, SQL, analytics, AI tooling, and stakeholder communication", 8)
-    years = f"{profile.experience_years:g}+ years of experience" if profile.experience_years else "hands-on experience"
-    roles = _safe_join(profile.target_roles, match.job.title or "the target role", 3)
-    return (
-        f"{roles} candidate with {years}, combining {skills_txt}. "
-        f"Experienced in converting technical or business requirements into reliable deliverables, measurable improvements, and stakeholder-ready outputs."
-    )
+    skills = _safe_join(match.matched_skills, "[add skills evidenced in your CV]", 8)
+    years = f"{profile.experience_years:g} years of experience" if profile.experience_years is not None else "[add verified experience]"
+    return f"Candidate for {match.job.title} with {years}. Evidenced skills: {skills}."
 
 
 def _rewrite_bullet(line: str, match: MatchResult) -> str:
-    line = _clean_line(line)
-    skill_phrase = _safe_join(match.matched_skills[:4] + match.weak_skills[:2], "Python, SQL, AI/data tooling, and stakeholder communication", 5)
-    if not line:
-        return ""
-    if _starts_with_action(line):
-        base = line.rstrip(".")
-    else:
-        base = f"Delivered role-relevant outcomes by {line[0].lower() + line[1:]}".rstrip(".")
-    if not any(s.lower() in base.lower() for s in match.matched_skills[:6]):
-        base = f"{base} using {skill_phrase}"
-    if not _has_metric(base):
-        base = f"{base}, with impact tracked through quality, speed, adoption, reliability, or stakeholder outcomes"
-    return base[:340].rstrip(".") + "."
+    # A skill elsewhere in the CV does not prove it was used in this specific project.
+    # Preserve the claim until the user supplies evidence for a more targeted rewrite.
+    return _clean_line(line).rstrip(".") + "."
 
 
 def _section_rewrite(profile: ResumeProfile, match: MatchResult) -> str:
-    matched = _safe_join(match.matched_skills, "Python, SQL, AI/data tooling, analytics, and stakeholder communication", 8)
-    roles = _safe_join(profile.target_roles, match.job.title or "target role", 3)
+    matched = _safe_join(match.matched_skills, "[add skills evidenced in your CV]", 8)
     return (
         "Professional Summary\n"
         f"{_target_summary(profile, match)}\n\n"
@@ -122,7 +101,7 @@ def _section_rewrite(profile: ResumeProfile, match: MatchResult) -> str:
 def generate_resume_suggestions(profile: ResumeProfile, match: MatchResult) -> list[ResumeSuggestion]:
     suggestions: list[ResumeSuggestion] = [ResumeSuggestion(
         section="Professional Summary — full section rewrite",
-        current_text="Current resume summary is missing, generic, or not clearly targeted to this selected job.",
+        current_text=profile.raw_text[:500] or "No CV summary provided.",
         suggested_text=_section_rewrite(profile, match),
         reason="Places the strongest truthful role, skill, and delivery signals at the top of the resume before recruiters reach the experience section.",
         confidence="high",
@@ -172,19 +151,19 @@ def generate_cover_letter(profile: ResumeProfile, match: MatchResult) -> str:
     role = match.job.title or "the advertised role"
     education = _education_sentence(profile)
     recent_items = _extract_recent_experience(profile)
-    recent = "; ".join(recent_items[:3]) if recent_items else "practical AI, analytics, and technical project work relevant to the role"
-    matched = _safe_join(match.matched_skills, "Python, SQL, AI/data tooling, analytics, and stakeholder communication", 8)
+    recent = "; ".join(recent_items[:3]) if recent_items else "[add recent experience supported by your CV]"
+    matched = _safe_join(match.matched_skills, "[add skills evidenced in your CV]", 8)
     responsibilities = "; ".join(match.requirements.responsibilities[:2]) or "the responsibilities described in the job posting"
-    achievements = "; ".join(profile.achievements[:2]) or "building technical outputs, improving processes, and communicating results clearly"
+    achievements = "; ".join(profile.achievements[:2]) or "[add a verified achievement from your CV]"
     motivation = _company_motivation(match)
 
     return f"""Dear Hiring Team,
 
-I am writing to apply for the {role} position at {company}. I am interested in this opportunity because it aligns with my background in technical problem solving, applied data/AI work, and delivery-focused execution.
+I am writing to apply for the {role} position at {company}. I am interested in this opportunity and would like to discuss the evidence below.
 
 From an education perspective, {education} has helped me build a strong foundation in analytical reasoning, structured communication, and technical implementation. This foundation is relevant for the role because it involves {responsibilities}.
 
-In my recent experience, I have worked on {recent}. These experiences helped me strengthen the ability to translate requirements into practical outputs, work with technical tools, and communicate results in a way that supports decision-making and delivery.
+In my recent experience, I have worked on {recent}. [Review how this experience connects to the advertised responsibilities.]
 
 The strongest match between my profile and this job is in {matched}. These skills connect directly to the role because they support analysis, implementation, documentation, collaboration, and reliable execution. My achievement evidence includes {achievements}.
 
@@ -198,7 +177,7 @@ Sincerely,
 
 
 def generate_linkedin_message(profile: ResumeProfile, match: MatchResult) -> str:
-    skills = _safe_join(match.matched_skills, "AI/data tools, analytics, and stakeholder communication", 5)
+    skills = _safe_join(match.matched_skills, "[add skills evidenced in your CV]", 5)
     name = profile.name or "Candidate"
     role = match.job.title or "the open role"
     company = match.job.company or "your company"
@@ -206,7 +185,7 @@ def generate_linkedin_message(profile: ResumeProfile, match: MatchResult) -> str
 Hi [Name], I came across the {role} position at {company} and wanted to reach out. My background aligns with the role through {skills}, and I would be glad to share how my recent project and experience work could support your team. Thank you for considering my profile.
 
 Slightly detailed hiring manager message:
-Hi [Name], I noticed the {role} opening at {company}. My profile combines {skills} with hands-on delivery experience and a strong interest in building practical, reliable solutions. I was especially interested in this role because it appears to connect technical execution with real business or product impact. I would appreciate the chance to connect and learn whether my background could be relevant for your team.
+Hi [Name], I noticed the {role} opening at {company}. Skills evidenced in my CV include {skills}. I was especially interested in this role because it appears to connect technical execution with real business or product impact. I would appreciate the chance to connect and learn whether my background could be relevant for your team.
 
 Follow-up after 3-5 days:
 Hi [Name], I wanted to follow up on my previous message regarding the {role} position at {company}. I remain very interested and would be happy to share a short summary of my most relevant experience if useful. Thank you again for your time.

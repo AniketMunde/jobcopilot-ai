@@ -26,7 +26,10 @@ def parse_datetime(value: Any) -> datetime | None:
         # Some APIs use Unix seconds, some use milliseconds.
         if value > 10_000_000_000:
             value = value / 1000
-        return datetime.fromtimestamp(value, tz=timezone.utc)
+        try:
+            return datetime.fromtimestamp(value, tz=timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            return None
     text = str(value).strip()
     if not text:
         return None
@@ -45,7 +48,6 @@ def parse_datetime(value: Any) -> datetime | None:
 
 def is_fresh(posted_at: datetime | None, freshness_hours: int) -> bool:
     if posted_at is None:
-        # Keep unknown dates, but rank/filtering can mark them as unknown.
-        return True
+        return False
     cutoff = utc_now() - timedelta(hours=int(freshness_hours))
-    return ensure_aware_utc(posted_at) >= cutoff
+    return cutoff <= ensure_aware_utc(posted_at) <= utc_now()

@@ -9,7 +9,7 @@ OUT_DIR = Path("app/data/daily_reports")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 if __name__ == "__main__":
-    cv_text = extract_text_from_file(CV_PATH) if CV_PATH.exists() else CV_PATH.read_text(encoding="utf-8")
+    cv_text = extract_text_from_file(CV_PATH)
     state = run_pipeline(cv_text, "data engineer OR data analyst OR machine learning engineer", ["Germany", "Europe Remote"], 24, 50)
     report = {
         "daily_report": state.get("daily_report", {}),

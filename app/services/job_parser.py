@@ -17,7 +17,7 @@ def extract_requirements(job: JobPosting) -> JobRequirements:
     required_markers = ["required", "must have", "you have", "requirements", "essential", "minimum qualifications", "your profile"]
     preferred_markers = ["preferred", "nice to have", "plus", "bonus", "advantage"]
     for skill in COMMON_SKILLS:
-        for m in re.finditer(r"\b" + re.escape(skill.lower()) + r"\b", text):
+        for m in re.finditer(r"(?<![a-z0-9+#])" + re.escape(skill.lower()) + r"(?![a-z0-9+#])", text):
             window = text[max(0, m.start() - 220): min(len(text), m.end() + 220)]
             if any(k in window for k in preferred_markers):
                 preferred.add(format_skill(skill))
@@ -31,7 +31,7 @@ def extract_requirements(job: JobPosting) -> JobRequirements:
         years = max(float(x) for x in m)
     seniority = None
     for level, words in SENIORITY.items():
-        if any(w in text for w in words):
+        if any(re.search(r"\b" + re.escape(w) + r"\b", job.title.lower()) for w in words):
             seniority = level
             break
     sentences = re.split(r"[\n.;]", job.description)

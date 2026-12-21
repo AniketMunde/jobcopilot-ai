@@ -42,7 +42,7 @@ class GoogleCSEConnector(JobConnector):
                 resp.raise_for_status()
                 items = resp.json().get("items", [])
             except Exception:
-                break
+                raise
             if not items:
                 break
 
@@ -56,8 +56,8 @@ class GoogleCSEConnector(JobConnector):
                     id=jid,
                     title=title,
                     company=company,
-                    location=", ".join(locations) if locations else "Europe",
-                    country="Europe/Web",
+                    location="",
+                    country="",
                     url=link,
                     source=self.name,
                     description=snippet,
