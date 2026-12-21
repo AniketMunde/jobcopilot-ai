@@ -20,7 +20,7 @@ except Exception:  # pragma: no cover
     END = None
 
 
-def run_pipeline(cv_text: str, query: str, locations: list[str], freshness_hours: int = 24, max_jobs: int = 50, experience_filter: str = "Any") -> AgentState:
+def run_pipeline(cv_text: str, query: str, locations: list[str], freshness_hours: int = 24, max_jobs: int = 50, experience_filter: str = "Any", discovery=None) -> AgentState:
     state: AgentState = {
         "cv_text": cv_text,
         "query": query,
@@ -28,6 +28,7 @@ def run_pipeline(cv_text: str, query: str, locations: list[str], freshness_hours
         "freshness_hours": freshness_hours,
         "max_jobs": max_jobs,
         "experience_filter": experience_filter,
+        "discovery": discovery or {},
         "errors": [],
     }
     for node in [

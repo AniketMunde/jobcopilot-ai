@@ -1,3 +1,5 @@
+> Historical Phase 1/source notes. For the current employer-first implementation and restrictions, use [README](../README.md), [architecture](ARCHITECTURE.md) and [Phase 2 source matrix](sources/SOURCE_CAPABILITY_MATRIX.md). Legacy connector presence does not establish current retrieval permission.
+
 # Local deployment and privacy limits
 
 Phase 1 supports a single trusted user on a local computer. Do not expose Streamlit or FastAPI publicly. There is no login, API token, tenant ID, row ownership, encrypted database or cross-user isolation.

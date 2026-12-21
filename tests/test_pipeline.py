@@ -13,6 +13,8 @@ def test_pipeline_returns_state(monkeypatch):
     # job_search_agent imports search_jobs directly, patch there too.
     import app.agents.job_search_agent as jsa
     monkeypatch.setattr(jsa, "search_jobs", fake_search_jobs)
+    monkeypatch.setattr(jsa, "discover_jobs", lambda query, locations, freshness_hours, max_jobs, **kwargs:
+                        fake_search_jobs(query, locations, freshness_hours, max_jobs))
 
     cv = "Python SQL Tableau Power BI Business Analyst Jira Agile 3 years experience dashboard reporting"
     state = run_pipeline(cv, "business analyst data analyst", ["Germany"], 168, 5)

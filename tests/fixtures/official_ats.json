@@ -1,0 +1,89 @@
+{
+  "greenhouse": {
+    "jobs": [
+      {
+        "id": 101,
+        "internal_job_id": 201,
+        "title": "Python Engineer",
+        "requisition_id": "REQ-1",
+        "location": {
+          "name": "Berlin, Germany"
+        },
+        "absolute_url": "https://job-boards.greenhouse.io/fixture/jobs/101",
+        "content": "<p>Required Python, SQL and C++.</p><script>do not retain this script</script>",
+        "updated_at": "2026-12-20T12:00:00Z"
+      }
+    ],
+    "meta": {
+      "total": 1
+    }
+  },
+  "lever": [
+    {
+      "id": "fixture-uuid",
+      "text": "Research Engineer",
+      "hostedUrl": "https://jobs.lever.co/fixture/fixture-uuid",
+      "applyUrl": "https://jobs.lever.co/fixture/fixture-uuid/apply",
+      "createdAt": 1797768000000,
+      "descriptionPlain": "Python research.",
+      "lists": [
+        {
+          "text": "Requirements",
+          "content": "<ul><li>SQL</li></ul>"
+        }
+      ],
+      "categories": {
+        "location": "Berlin, Germany",
+        "allLocations": [
+          "Berlin, Germany",
+          "Paris, France"
+        ],
+        "commitment": "Full-time"
+      },
+      "workplaceType": "hybrid",
+      "salaryRange": {
+        "currency": "EUR",
+        "min": 50000,
+        "max": 60000,
+        "interval": "per-year"
+      }
+    }
+  ],
+  "ashby": {
+    "apiVersion": "1",
+    "jobs": [
+      {
+        "id": "ashby-fixture",
+        "title": "AI Engineer",
+        "location": "Berlin, Germany",
+        "secondaryLocations": [
+          {
+            "location": "Paris, France",
+            "address": {
+              "addressCountry": "FRA",
+              "addressLocality": "Paris"
+            }
+          }
+        ],
+        "address": {
+          "postalAddress": {
+            "addressCountry": "DEU",
+            "addressLocality": "Berlin"
+          }
+        },
+        "jobUrl": "https://jobs.ashbyhq.com/fixture/ashby-fixture",
+        "applyUrl": "https://jobs.ashbyhq.com/fixture/ashby-fixture/application",
+        "isListed": true,
+        "isRemote": true,
+        "workplaceType": "Hybrid",
+        "descriptionHtml": "<p>Python and SQL.</p>",
+        "publishedAt": "2026-12-20T12:00:00Z",
+        "employmentType": "FullTime",
+        "compensation": {
+          "compensationTierSummary": "Fixture EUR range",
+          "currency": "EUR"
+        }
+      }
+    ]
+  }
+}

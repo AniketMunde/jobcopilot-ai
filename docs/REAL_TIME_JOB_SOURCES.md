@@ -1,3 +1,5 @@
+> Historical Phase 1/source notes. For the current employer-first implementation and restrictions, use [README](../README.md), [architecture](ARCHITECTURE.md) and [Phase 2 source matrix](sources/SOURCE_CAPABILITY_MATRIX.md). Legacy connector presence does not establish current retrieval permission.
+
 # Existing job sources
 
 The registry contains Arbeitnow, Remotive, Berlin Startup Jobs public feeds, and optional credentialed Adzuna, Jooble and Google CSE APIs. There are no Phase 2 ATS integrations or direct LinkedIn/Indeed scrapers.

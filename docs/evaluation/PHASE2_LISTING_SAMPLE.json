@@ -1,0 +1,1000 @@
+{
+  "checked_on": "2026-12-21",
+  "synthetic": false,
+  "selection": "10 per retrieved employer, catalog last_seen ordering, no claim of random or representative market sample",
+  "records": [
+    {
+      "id": "job_0030d2d69984256020f494c5",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5390765008",
+      "requisition_id": "266621",
+      "title": "Applied AI Architect, Industries",
+      "location": "London, UK",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5390765008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5390765008",
+      "original_published_at": "2026-08-19T14:26:21Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_00b4a50d63e945e849c1ee07",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5383610008",
+      "requisition_id": "PIP-266502",
+      "title": "Staff Software Engineer, Claude Code",
+      "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5383610008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5383610008",
+      "original_published_at": "2026-08-07T21:48:56Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0214d37eb61c37c59abf4377",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5480893008",
+      "requisition_id": "PIP-267963",
+      "title": "Strategic Account Executive, HCLS",
+      "location": "Chicago, IL; Minneapolis, MN",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5480893008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5480893008",
+      "original_published_at": "2026-11-20T14:48:51Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_025d3b761bac90473a3d9d7a",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5489900008",
+      "requisition_id": "REQ-26-1775-01",
+      "title": "Manager, Compliance & Regulatory Operations",
+      "location": "San Francisco, CA | New York City, NY | Washington, DC",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5489900008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5489900008",
+      "original_published_at": "2026-11-24T22:57:35Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_026d7ed67c0f160c16bee916",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5379593008",
+      "requisition_id": "PIP-266432",
+      "title": "AV Production Specialist",
+      "location": "San Francisco, CA",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5379593008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5379593008",
+      "original_published_at": "2026-08-04T23:18:45Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_036df32bb9ee6cb3a23eae80",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5503786008",
+      "requisition_id": "REQ-26-2494-01",
+      "title": "EMEA Tax Compliance Lead",
+      "location": "Dublin, IE",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5503786008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5503786008",
+      "original_published_at": "2026-12-08T16:17:34Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0374d3ec2149dbc04f68f9b7",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5440475008",
+      "requisition_id": "PIP-267792",
+      "title": "Staff + Software Security Engineer, Secure Frameworks",
+      "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5440475008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5440475008",
+      "original_published_at": "2026-10-05T21:11:15Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0380e0191fcd9cb3f273aba0",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5480623008",
+      "requisition_id": "REQ-26-1875-01",
+      "title": "Corporate Philanthropy Lead, Public Benefit",
+      "location": "San Francisco, CA",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5480623008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5480623008",
+      "original_published_at": "2026-12-10T00:31:31Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_041c0c4e7702b51129107785",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5397319008",
+      "requisition_id": "PIP-267014",
+      "title": "Security Engineer, Corporate Security",
+      "location": "San Francisco, CA | Seattle, WA | New York City, NY | Washington, DC",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5397319008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5397319008",
+      "original_published_at": "2026-08-21T00:41:05Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-10T20:06:58Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_041feb930a13d8d1b49de3d6",
+      "employer_id": "anthropic",
+      "source": "greenhouse",
+      "provider_job_id": "5507449008",
+      "requisition_id": "REQ-26-2410-01",
+      "title": "Applied AI Architect, Cyber",
+      "location": "Seoul, South Korea",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/anthropic/jobs/5507449008",
+      "application_url": "https://job-boards.greenhouse.io/anthropic/jobs/5507449008",
+      "original_published_at": "2026-12-10T05:18:01Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-15T23:57:23Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0cba97a3619bf6d875861066",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "a127927c-996d-4707-9f8b-0d0c77ac93e5",
+      "requisition_id": null,
+      "title": "Head of Customer Success & Professional Services",
+      "location": "San Francisco, California",
+      "country_codes": [],
+      "workplace_type": "onsite",
+      "original_url": "https://jobs.lever.co/anybotics/a127927c-996d-4707-9f8b-0d0c77ac93e5",
+      "application_url": "https://jobs.lever.co/anybotics/a127927c-996d-4707-9f8b-0d0c77ac93e5/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-11-05T09:57:20.630000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_16cb6d5f00656a0672dc2166",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "9498fa1c-791c-472f-9a01-6d144713d498",
+      "requisition_id": null,
+      "title": "Product Compliance and Certification Lead",
+      "location": "Zurich, Switzerland",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/9498fa1c-791c-472f-9a01-6d144713d498",
+      "application_url": "https://jobs.lever.co/anybotics/9498fa1c-791c-472f-9a01-6d144713d498/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-11-03T10:53:00.668000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_1d89cdff835cc91e3308f049",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "41220f43-53f8-4336-94a1-eaed97c34784",
+      "requisition_id": null,
+      "title": "Manufacturing Engineer",
+      "location": "Zurich, Switzerland",
+      "country_codes": [],
+      "workplace_type": "onsite",
+      "original_url": "https://jobs.lever.co/anybotics/41220f43-53f8-4336-94a1-eaed97c34784",
+      "application_url": "https://jobs.lever.co/anybotics/41220f43-53f8-4336-94a1-eaed97c34784/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-04-20T10:21:17.077000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_3768f69da3ed6483991d81e7",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "453dd653-bdb9-47b7-b2a3-9cebe7dd84f2",
+      "requisition_id": null,
+      "title": "Senior Business Value Consultant, Oil & Gas",
+      "location": "Dubai",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/453dd653-bdb9-47b7-b2a3-9cebe7dd84f2",
+      "application_url": "https://jobs.lever.co/anybotics/453dd653-bdb9-47b7-b2a3-9cebe7dd84f2/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-05-08T10:05:32.760000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_381866a2fe54307784d4a899",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "33498bd9-d81b-415c-bad9-50c936269faf",
+      "requisition_id": null,
+      "title": "(Senior) Field Engineer, Industrial Robotics",
+      "location": "San Francisco, California",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/33498bd9-d81b-415c-bad9-50c936269faf",
+      "application_url": "https://jobs.lever.co/anybotics/33498bd9-d81b-415c-bad9-50c936269faf/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-09-25T09:25:20.182000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_4765df00d440617eff4f02ee",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
+      "requisition_id": null,
+      "title": "Head of Design",
+      "location": "Zurich",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
+      "application_url": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-11-25T12:45:12.329000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_6a7d24f232d45b536aac7e25",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "8ba02712-b54a-4447-a73e-6384563feda1",
+      "requisition_id": null,
+      "title": "Senior Procurement Specialist",
+      "location": "Zurich",
+      "country_codes": [],
+      "workplace_type": "onsite",
+      "original_url": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1",
+      "application_url": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-07-23T14:30:08.821000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_6bf82abdd2465fa265c508f2",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "a9b799c5-61d9-41a2-a093-9529edcd9bd4",
+      "requisition_id": null,
+      "title": "(Senior) Field Engineer, Industrial Robotics",
+      "location": "Zurich",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4",
+      "application_url": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-11-12T14:07:38.470000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_7c649bf986a65b8c4163f173",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "c4bf4a03-34ff-47d0-9ef0-e01d0dadd92d",
+      "requisition_id": null,
+      "title": "Key Account Manager - Metals, Minerals & Paper",
+      "location": "Zurich; Barcelona, Catalonia",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/c4bf4a03-34ff-47d0-9ef0-e01d0dadd92d",
+      "application_url": "https://jobs.lever.co/anybotics/c4bf4a03-34ff-47d0-9ef0-e01d0dadd92d/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-12-18T13:44:01.604000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_87af6582557b7b9c29c9883b",
+      "employer_id": "anybotics",
+      "source": "lever",
+      "provider_job_id": "dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+      "requisition_id": null,
+      "title": "Supplier Quality Engineer",
+      "location": "Zurich",
+      "country_codes": [],
+      "workplace_type": "hybrid",
+      "original_url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+      "application_url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b/apply",
+      "original_published_at": null,
+      "last_published_at": null,
+      "source_updated_at": null,
+      "timestamp_provenance": {
+        "source_created_at": "2026-09-29T18:27:22.115000+00:00 (not publication)"
+      }
+    },
+    {
+      "id": "job_175ac293f92b839d65e1b50f",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8327853",
+      "requisition_id": "SSUK2",
+      "title": "DACH Senior Solution Engineer (f/m/d)",
+      "location": "Munich, Bavaria, Germany",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8327853",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8327853",
+      "original_published_at": "2026-10-27T16:08:27Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-14T11:10:22Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_1f485ceb7e694b99db8c8348",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8193675",
+      "requisition_id": "tbd",
+      "title": "Enterprise Account Executive - DACH (f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8193675",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8193675",
+      "original_published_at": "2026-09-10T23:02:52Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-10-26T09:30:37Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_21df03eb7b300bc90126c4a1",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8197036",
+      "requisition_id": "MMFrance1",
+      "title": "Mid Market Account Executive - France (f/m/d)",
+      "location": "Paris, France",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8197036",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8197036",
+      "original_published_at": "2026-09-11T19:08:17Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-11-02T14:53:53Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_273bc682488ccfbd9c0fd31e",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8429646",
+      "requisition_id": "12311",
+      "title": "Mid Market Account Executive - BNL (f/m/d)",
+      "location": "Amsterdam, North Holland, Netherlands",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8429646",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8429646",
+      "original_published_at": "2026-11-30T14:56:44Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-11-30T14:57:02Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_294d4367a26df9d78ef2f4c0",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8356206",
+      "requisition_id": "477",
+      "title": "Demo Engineer (f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8356206",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8356206",
+      "original_published_at": "2026-11-09T18:05:33Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-16T13:29:49Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_36a32b80972b98c9bb64cf6e",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8197219",
+      "requisition_id": "tbd",
+      "title": "Enterprise Account Executive - German Speaking (f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8197219",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8197219",
+      "original_published_at": "2026-09-11T19:13:23Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-10-26T09:30:37Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_562c036ea6f96ef1373819b0",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8330477",
+      "requisition_id": "496",
+      "title": "Enterprise Account Executive DACH (f/m/d)",
+      "location": "Munich, Bavaria, Germany",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8330477",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8330477",
+      "original_published_at": "2026-10-28T10:45:40Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-10-28T10:45:40Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_57f412ef705a2bd8660594ec",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8330490",
+      "requisition_id": "476",
+      "title": "Enterprise Account Executive UKI (f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8330490",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8330490",
+      "original_published_at": "2026-10-28T10:44:37Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-10-28T10:44:37Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_60a346137c67b3065ffc26e0",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8204987",
+      "requisition_id": "SSE-UK1",
+      "title": "Senior Solution Engineer - France (f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8204987",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8204987",
+      "original_published_at": "2026-09-15T19:21:10Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-14T11:12:11Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_62d87953d4e135b990942a34",
+      "employer_id": "contentful",
+      "source": "greenhouse",
+      "provider_job_id": "8301092",
+      "requisition_id": "12311",
+      "title": "Mid Market Account Executive - Benelux(f/m/d)",
+      "location": "London, England, United Kingdom",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/contentful/jobs/8301092",
+      "application_url": "https://job-boards.greenhouse.io/contentful/jobs/8301092",
+      "original_published_at": "2026-10-19T16:24:41Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-11-30T14:55:44Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0172c3b82534aef605aeb3ae",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "8025854",
+      "requisition_id": "3279",
+      "title": "Engineering Director, EU",
+      "location": "Barcelona; Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/8025854",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/8025854",
+      "original_published_at": "2026-06-24T16:01:40Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_022e4ec424d1188b686a4d92",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "8355488",
+      "requisition_id": "3606",
+      "title": "Partner Risk Delivery Lead",
+      "location": "Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/8355488",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/8355488",
+      "original_published_at": "2026-11-09T14:57:25Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T13:07:27Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_071871ad19337c5ef37d9dd7",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "6674282",
+      "requisition_id": "1910",
+      "title": "Senior Android Engineer",
+      "location": "Barcelona",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/6674282",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/6674282",
+      "original_published_at": "2025-03-06T11:36:47Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_07c37d66a3cb6240eac44e6f",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "7996955",
+      "requisition_id": "3251",
+      "title": "Senior Machine Learning Manager, Borrowing",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/7996955",
+      "original_published_at": "2026-06-24T14:29:27Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_082549f04b35c0a617adccac",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "6394676",
+      "requisition_id": "1729",
+      "title": "Senior Engineering Manager",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/6394676",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/6394676",
+      "original_published_at": "2024-11-15T10:09:33Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0999de2d694a7ea8d5fba0b6",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "6180814",
+      "requisition_id": "1265",
+      "title": "Senior Data Scientist",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/6180814",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/6180814",
+      "original_published_at": "2024-08-15T09:12:59Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0a4388b6059edd1d23fcb88a",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "8385203",
+      "requisition_id": "3636",
+      "title": "Interim Director of Financial Operations & Control ",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/8385203",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/8385203",
+      "original_published_at": "2026-11-13T13:12:21Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0ccd20b298a95da91001b7ce",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "7904498",
+      "requisition_id": "3170",
+      "title": "People Governance and Accountability Senior Manager",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/7904498",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/7904498",
+      "original_published_at": "2026-05-08T12:31:26Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0d4635675286c4ebc18c2e47",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "7861991",
+      "requisition_id": "3152",
+      "title": "Senior Product Marketing Manager",
+      "location": "Cardiff, London or Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/7861991",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/7861991",
+      "original_published_at": "2026-04-29T12:33:47Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0e12c3dd7e00073dba3e3cd6",
+      "employer_id": "monzo",
+      "source": "greenhouse",
+      "provider_job_id": "8494043",
+      "requisition_id": "3626",
+      "title": "Risk and Operational Controls Lead, 6 Month Fixed Term Contract",
+      "location": "Remote (UK)",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/monzo/jobs/8494043",
+      "application_url": "https://job-boards.greenhouse.io/monzo/jobs/8494043",
+      "original_published_at": "2026-12-16T12:29:59Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T12:19:03Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_00ad2b31025897a663ff55f0",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5281555007",
+      "requisition_id": "20231675",
+      "title": "Sr. Software Engineer, Systems Framework & Infrastructure",
+      "location": "Toronto, Ontario, Canada",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5281555007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5281555007",
+      "original_published_at": "2026-11-02T19:39:16Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_00bb09273c58da7a2b4844da",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5289249007",
+      "requisition_id": "20231686",
+      "title": "Staff Engineer, CPU Formal Verification ",
+      "location": "Austin, Texas, United States; Santa Clara, California, United States",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5289249007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5289249007",
+      "original_published_at": "2026-12-17T00:31:48Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-17T01:34:08Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_00f4908211893a437e43796b",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "4953547007",
+      "requisition_id": "20230966",
+      "title": "Engineering Program Manager, RISCV",
+      "location": "Austin, Texas, United States",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4953547007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4953547007",
+      "original_published_at": "2025-10-22T15:14:29Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0a1dc681f7716ad4ea3a26f6",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5062896007",
+      "requisition_id": "20231101",
+      "title": "Interconnect and Compute Architect ",
+      "location": "Santa Clara, California, United States",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5062896007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5062896007",
+      "original_published_at": "2026-02-26T17:23:31Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0a4cad2c2e83dd0886afb33e",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5182681007",
+      "requisition_id": "20231303",
+      "title": "Server CPU PCIE System Architect",
+      "location": "Santa Clara, California, United States",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5182681007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5182681007",
+      "original_published_at": "2026-07-09T14:46:24Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-16T04:39:15Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0bbda397ee74f4f54c268bf9",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5233854007",
+      "requisition_id": "20231463",
+      "title": "Accounting Manager ",
+      "location": "Austin, Texas, United States; Boston, Massachusetts, United States; Fort Collins, Colorado, United States; Santa Clara, California, United States",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5233854007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5233854007",
+      "original_published_at": "2026-11-12T15:11:11Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0d7e6920ade60a14bd8f8a9a",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "4832276007",
+      "requisition_id": "20230862",
+      "title": "Machine Learning Engineer, AI Models",
+      "location": "Cyprus",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4832276007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4832276007",
+      "original_published_at": "2025-09-26T16:29:44Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_0f93b6e25f05f5d5afc7768d",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5320842007",
+      "requisition_id": "20231448",
+      "title": "Senior Recruiter, Hardware",
+      "location": "Boston, Massachusetts, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5320842007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5320842007",
+      "original_published_at": "2026-12-08T21:30:54Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-08T21:30:54Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_11dbf010f6ff96b10eed351e",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "4553078007",
+      "requisition_id": "20230469",
+      "title": "Staff Engineer, SoC RTL Design",
+      "location": "Austin, Texas, United States; Boston, Massachusetts, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4553078007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/4553078007",
+      "original_published_at": "2024-10-30T13:39:17Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-09T15:15:30Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    },
+    {
+      "id": "job_1275159e40dbc3cdfeebc7b9",
+      "employer_id": "tenstorrent",
+      "source": "greenhouse",
+      "provider_job_id": "5290390007",
+      "requisition_id": "20231690",
+      "title": "Sr. Staff High-Speed Communication Architect – AI Systems",
+      "location": "Austin, Texas, United States; Santa Clara, California, United States; Toronto, Ontario, Canada",
+      "country_codes": [],
+      "workplace_type": null,
+      "original_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5290390007",
+      "application_url": "https://job-boards.greenhouse.io/tenstorrent/jobs/5290390007",
+      "original_published_at": "2026-11-12T19:23:05Z",
+      "last_published_at": null,
+      "source_updated_at": "2026-12-04T19:19:24Z",
+      "timestamp_provenance": {
+        "original_published_at": "greenhouse.first_published",
+        "source_updated_at": "greenhouse.updated_at"
+      }
+    }
+  ],
+  "record_count": 50,
+  "unknown_original_dates": 10,
+  "unknown_original_dates_rejected": 10
+}

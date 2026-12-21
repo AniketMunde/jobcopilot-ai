@@ -10,5 +10,9 @@ app/data/uploads/
 .pytest_cache/
 .ruff_cache/
 app/data/daily_reports/
+app/data/source_cache/
+app/data/live_validation/
+*.db-wal
+*.db-shm
 
 .venv-audit/

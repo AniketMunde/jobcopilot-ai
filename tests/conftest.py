@@ -13,6 +13,7 @@ os.environ["USE_LOCAL_MODELS"] = "false"
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
+os.environ["DISCOVERY_CACHE_DIR"] = str(Path(_TEST_DATA.name) / "cache")
 for key in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY", "GOOGLE_CSE_API_KEY", "GOOGLE_CSE_ID"):
     os.environ[key] = ""
 
@@ -59,6 +60,7 @@ def fixture_search(monkeypatch, job):
     def search(*args, **kwargs):
         return SearchResults([job.model_copy(deep=True)], [SourceDiagnostic("fixture", "successful", "matching_jobs", 1, 1)])
     monkeypatch.setattr(agent, "search_jobs", search)
+    monkeypatch.setattr(agent, "discover_jobs", search)
     return job
 
 

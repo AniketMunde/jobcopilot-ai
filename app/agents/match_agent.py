@@ -19,7 +19,9 @@ def matching_agent(state: AgentState) -> AgentState:
         match = score_job(profile, job, req)
         match.job = match.job.model_copy(update={"experience_label": infer_year_band(job, req)})
         matches.append(match)
-    state["matches"] = sorted(matches, key=lambda x: x.fit_score, reverse=True)
+    state["matches"] = sorted(matches, key=lambda x: x.fit_score, reverse=True)[:state.get("max_jobs", 50)]
+    if state.get("discovery_statistics"):
+        state["discovery_statistics"] = dict(state["discovery_statistics"], displayed=len(state["matches"]))
     svc = get_model_service()
     state["model_status"] = {
         "embedding_model": svc.embedding_model_name,
