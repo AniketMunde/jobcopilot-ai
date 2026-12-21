@@ -1,0 +1,72 @@
+{
+  "implementation_commit": "57566aa544d45ce95d4cabb595aaf087a558946e",
+  "base_commit": "cd7cf34a7c6835243ac76328abb60e69cadac957",
+  "branch": "audit/phase2-official-job-discovery",
+  "draft_pull_request": "https://github.com/AniketMunde/jobcopilot-ai/pull/2",
+  "push_run": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/50855216359",
+  "pull_request_run": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/50855265159",
+  "conclusion": "success",
+  "checked_at": "2026-12-21 17:16:16 UTC",
+  "jobs": [
+    {
+      "id": 156962277477,
+      "name": "Ubuntu Python 3.12",
+      "evidence": [
+        "2026-12-21T17:14:13.8490414Z All checks passed!",
+        "2026-12-21T17:14:14.0951110Z No broken requirements found.",
+        "2026-12-21T17:14:14.1508044Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-21T17:14:19.5168109Z 173 passed, 13 warnings in 4.37s",
+        "2026-12-21T17:14:21.4536748Z api: GET /health -> 200",
+        "2026-12-21T17:14:22.0197316Z streamlit: GET /_stcore/health -> 200"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "id": 156962277577,
+      "name": "Ubuntu Python 3.10",
+      "evidence": [
+        "2026-12-21T17:14:25.4951568Z All checks passed!",
+        "2026-12-21T17:14:26.0712343Z No broken requirements found.",
+        "2026-12-21T17:14:26.1417848Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-21T17:14:30.3196966Z 173 passed, 7 warnings in 3.87s",
+        "2026-12-21T17:14:32.0814194Z api: GET /health -> 200",
+        "2026-12-21T17:14:32.6994041Z streamlit: GET /_stcore/health -> 200"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "id": 156962277366,
+      "name": "Windows Python 3.12",
+      "evidence": [
+        "2026-12-21T17:14:31.1566864Z All checks passed!",
+        "2026-12-21T17:14:31.6017386Z No broken requirements found.",
+        "2026-12-21T17:14:31.7112134Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-21T17:14:47.9410653Z 173 passed, 13 warnings in 15.41s",
+        "2026-12-21T17:14:51.7160409Z api: GET /health -> 200",
+        "2026-12-21T17:14:52.9233443Z streamlit: GET /_stcore/health -> 200"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "id": 156962277429,
+      "name": "Windows Python 3.10",
+      "evidence": [
+        "2026-12-21T17:15:09.6153584Z All checks passed!",
+        "2026-12-21T17:15:10.6424303Z No broken requirements found.",
+        "2026-12-21T17:15:10.7955742Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-21T17:15:25.2423605Z 173 passed, 7 warnings in 13.86s",
+        "2026-12-21T17:15:28.7614566Z api: GET /health -> 200",
+        "2026-12-21T17:15:29.9934798Z streamlit: GET /_stcore/health -> 200"
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "advisory": {
+    "job_id": 156962447372,
+    "step_exit_code": 1,
+    "known_vulnerabilities_reported": 88,
+    "packages": 9,
+    "nonblocking": true,
+    "artifact": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/50855265159/artifacts/17459539883"
+  }
+}
