@@ -4,9 +4,9 @@ Local single-user job discovery, CV analysis and ranking using Streamlit, FastAP
 
 ## Working implementation
 
-- Employer-first discovery through documented Greenhouse and Lever public GET interfaces, without paid keys. A reviewed JSON registry contains 48 investigated employers, five enabled boards (four Greenhouse, one Lever). Both providers were live validated; Ashby has an offline parser but live aggregation is restricted by its partner guidance.
-- Persistent catalog with stable IDs, source observations, versions, discovery runs and conservative stale/closure evidence. Existing application tracker data is preserved.
-- Bounded concurrent retrieval, robots/policy checks, page/record/request budgets, retry/429 handling, HTTP-aware cache and structured diagnostics. Optional Arbeitnow/Remotive feeds are off by default and retain source attribution.
+- Employer-first discovery through documented Greenhouse and Lever public GET interfaces, without paid keys. A reviewed JSON registry contains 150 investigation candidates (98 career pages readable in the bounded audit), ten enabled boards (eight Greenhouse, two Lever). Both providers were live validated; Ashby has an offline parser but live aggregation is restricted by its partner guidance.
+- Persistent catalog with stable IDs, source observations, versions, discovery runs and conservative stale/closure evidence. Separate CV-free source sync and no-network catalog search use an additive search projection and bounded candidate selection. Existing application tracker data is preserved.
+- Bounded concurrent retrieval, robots/policy checks, page/record/request budgets, retry/429 handling, HTTP-aware cache and structured diagnostics. Optional Arbeitnow, Remotive, Jobicy and We Work Remotely feeds retain attribution and are off in the default official-only scope. All four were live validated.
 - Explicit phrase OR / AND search, German/English aliases, required skills, employment/workplace filters, evidence-based locations and separate publication/repost/new-to-catalog modes.
 - Rule-based CV/job parsing and heuristic TF-IDF ranking. Optional cached BGE embeddings/MiniLM cross-encoder run locally on CPU; real inference and ranking quality remain unverified.
 - Template cover letters/outreach text and conservative CV suggestions for human review, plus a local saved-application list. Nothing is submitted or sent externally.
@@ -39,7 +39,7 @@ In the sidebar, select employers (empty means enabled boards), source scope, fre
 
 Query examples: `data engineer OR data analyst`, `research scientist AND Python`, `working student`, `PhD`, or `*` for broad retrieval. Unquoted adjacent words form a phrase. AND binds within OR alternatives; parentheses and NOT are not supported. Required skills use whole boundaries (C++ is preserved; R does not match Director). Aliases are a small documented vocabulary, not multilingual understanding.
 
-Candidate retrieval budget (default 500) is separate from the final ranked/displayed count. Budgets are shared fairly across sources; truncated snapshots are partial and may miss relevant later postings. Filters precede final display truncation; the candidate pool is then ranked with the existing formula. Provider/date/source indicators and diagnostics explain partial and empty results. Catalog presence is not a guarantee of vacancy availability.
+Choose refresh-and-search, catalog-only search, or the CV-free source-sync button. Retrieval (default 500 normalized observations), catalog rows considered (10,000), candidates scored (200), and final display are separate limits. Adaptive quotas redistribute unused capacity, preserve buffered pagination and enforce a default 60% maximum source share. Cheap query predicates precede full HTML processing. The lightweight selector uses title phrase evidence and employer round-robin before unchanged scoring. Raw/page/request/byte limits can still exclude later records; partial coverage is visible. Provider/date/source indicators and diagnostics explain partial and empty results. Catalog presence is not a guarantee of vacancy availability.
 
 Use [config/company_registry.json](config/company_registry.json), or `COMPANY_REGISTRY_PATH`, for reviewed employer settings. `DISCOVERY_CACHE_DIR` changes the public-response cache location. Never enable a guessed board ID. See [employer evidence](docs/sources/EMPLOYER_REGISTRY.md), [policy matrix](docs/sources/SOURCE_CAPABILITY_MATRIX.md), [health contract](docs/SOURCE_HEALTH.md) and [timestamp semantics](docs/sources/TIMESTAMP_SEMANTICS.md).
 
@@ -55,13 +55,15 @@ Copy-Item -LiteralPath app/data/jobcopilot.db -Destination app/data/jobcopilot-b
 python -m scripts.init_db
 ```
 
-Skip the copy for a new installation with no database. Adjust the path for a custom DATABASE_URL and do not overwrite an existing backup. Startup also runs the same idempotent additive migration. It creates catalog tables/schema version 1 without altering or deleting the existing `applications` table. Unknown future catalog versions are rejected. There is no downgrade/drop command; use the backup with the older application if rollback is needed. Tests verify existing tracker rows survive repeated migration. Development tests/live evaluation use separate temporary/evaluation databases; owner data was not migrated during the audit.
+Skip the copy for a new installation with no database. Adjust the path for a custom DATABASE_URL and do not overwrite an existing backup. Startup also runs the same idempotent additive migration. It creates catalog tables/schema version 1 plus the additive `catalog_search_documents` projection, with bounded backfill, without altering or deleting the existing `applications` table. Unknown future catalog versions are rejected. There is no downgrade/drop command; use the backup with the older application if rollback is needed. Tests verify existing tracker rows survive repeated migration. Development tests/live evaluation use separate temporary/evaluation databases; owner data was not migrated during the audit.
 
 ## API
 
 | Route | Behavior |
 |---|---|
 | `GET /health` | Liveness only, not source/model readiness |
+| `POST /sources/sync` | CV-free bounded synchronization; ignores search filters, returns ingestion diagnostics |
+| `POST /catalog/search` | No-network search of persisted catalog with selection/limit statistics |
 | `POST /discover` | CV-free employer-first discovery; query/locations/hours/max_jobs and `options` |
 | `GET /catalog/employers` | Registry evidence/status, including disabled records |
 | `GET /catalog/jobs`, `/catalog/jobs/{id}` | Persisted canonical listings; list limit up to 100 |
@@ -83,7 +85,7 @@ Use canonical IDs returned by discovery, not secondary source IDs. Missing catal
 
 PDF/DOCX/UTF-8 TXT/MD uploads are limited to 5 MiB; pasted text to 100,000 characters. Random temporary binary files/directories are cleaned on successful and failed parsing; filenames never become storage paths. DOCX expanded content is bounded to 20 MiB. Empty/scanned/encrypted/invalid documents return safe errors. This is not a malware scanner/parser sandbox.
 
-CV text stays in the active Streamlit session or is returned to the local API caller. Clear CV and analysis resets active UI input/results. The catalog accepts job data/registry metadata only; no CV/query text is persisted there. Tracker stores job/score/status/notes/timestamps, not CVs. Neither SQLite nor caches are encrypted. Ignored legacy uploads are not deleted automatically; inspect personal files locally yourself. Employer-first source requests contain board IDs/page parameters, not CVs or local search terms. Explicit legacy mode can transmit search terms/locations and configured source credentials.
+CV text stays in the active Streamlit session or is returned to the local API caller. Clear CV and analysis resets active UI input/results. The catalog accepts job data/registry metadata only; no CV/query text is persisted there. Tracker stores job/score/status/notes/timestamps, not CVs. Neither SQLite nor caches are encrypted. Ignored legacy uploads are not deleted automatically; inspect personal files locally yourself. Employer-first source requests never include CV data. Jobicy can receive bounded explicit role keywords and aliases through its documented tag filter; other implemented providers use board/feed and page parameters. Query text is not persisted in the catalog or diagnostics. Explicit legacy mode can transmit search terms/locations and configured source credentials.
 
 Optional models retain known advisory debt; review the audit before installing:
 
@@ -108,6 +110,18 @@ python -m pip_audit --progress-spinner off
 
 Checks compile/import, lint, dependency consistency, tracked-file safety and deterministic offline tests. Tests isolate SQLite, block external HTTP/sockets, fix clocks and mock services. API TestClient and Streamlit AppTest exercise workflow functionality; real-server smoke probes health only. CI runs Windows/Linux Python 3.10/3.12 without keys/model downloads; dependency advisories are reported separately and are explicitly nonblocking.
 
-[Phase 2 evidence](docs/audits/PHASE2_OFFICIAL_DISCOVERY.md) records exact outcomes; [live evaluation](docs/evaluation/PHASE2_LIVE_VALIDATION.md) separates real and synthetic observations. Actual live runs retrieved 942?966 unique listings; repeat sample links 12/12 passed HTTP/title checks, without verifying application acceptance. Full-board traced CPU/latency remains substantial. Five enabled boards do not represent all requested employers or the European market; Ashby live support is not claimed.
+[Phase 2B audit](docs/audits/PHASE2B_COVERAGE_OPTIMIZATION.md), [live validation](docs/evaluation/PHASE2B_LIVE_VALIDATION.md) and [controlled performance](docs/evaluation/PHASE2B_PERFORMANCE_BENCHMARK.md) contain exact evidence. One permitted bounded sync yielded 4,245 unique listings, with original dates for 1,832; two feeds reached page caps. Germany AI/ML verified-original 24-hour search returned zero. Of 30 independent official-page GETs, 24 returned HTTP 200 with the expected title; six redirects remained unverified. These observations do not measure market recall, candidate relevance or application acceptance.
+
+Synthetic 10,000-record cold ingestion median fell from 76.994s to 2.837s on the same laptop/corpus; selective warm-search p95 was 0.701s, wildcard p95 2.430s. Those SQLite-only measurements exclude network and ML. The 30-50 enabled-board goal remains unmet; academic feeds and other ATS need permission/identity work. A fresh advisory snapshot reports 93 entries in nine installed packages; no dependency remediation or public deployment readiness is claimed.
+
+```powershell
+# No network or personal CVs; synthetic fixtures, temporary databases:
+python -m scripts.benchmark_discovery --label local --output app/data/phase2b_evaluation/benchmark.json
+python -m scripts.profile_local_workflow
+# Opt-in bounded public GETs; isolated evaluation catalog (do not repeat unnecessarily):
+python -m scripts.validate_phase2b --live --links 30
+# Reuse that catalog, no source/link HTTP; explicit clock makes dated scenarios reproducible:
+python -m scripts.validate_phase2b --catalog-only --as-of 2026-12-24T22:42:00.999564Z
+```
 
 Scoring is unchanged: 35% skills, 25% role, 15% experience, 15% reranker, 6% semantic and 4% education, then existing bonuses/floors/caps. Floors can inflate weak matches. Fit is an index, not hiring probability. See [scoring limitations](docs/SCORING.md) and [architecture](docs/ARCHITECTURE.md). No ranking-quality metric, production readiness, public multiuser deployment or automatic applications are claimed.

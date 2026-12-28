@@ -7,7 +7,7 @@ import json
 from uuid import uuid4
 from collections import defaultdict
 
-from sqlalchemy import String, Text, DateTime, Integer, ForeignKey, UniqueConstraint, select, inspect, or_
+from sqlalchemy import String, Text, DateTime, Integer, ForeignKey, UniqueConstraint, select, inspect, or_, insert, Index
 from sqlalchemy.orm import Mapped, mapped_column, Session
 
 from app.core.database import Base, engine as default_engine
@@ -54,6 +54,32 @@ class Observation(Base):
     last_seen: Mapped[object] = mapped_column(DateTime(timezone=True))
 
 
+class SearchDocument(Base):
+    __tablename__ = "catalog_search_documents"
+    __table_args__ = (Index("ix_catalog_search_status_publication", "status", "original_published"),
+                     Index("ix_catalog_search_employer_provider", "employer_id", "provider"))
+    job_id: Mapped[str] = mapped_column(ForeignKey("catalog_jobs.id"), primary_key=True)
+    employer_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    provider: Mapped[str] = mapped_column(String(60))
+    status: Mapped[str] = mapped_column(String(30))
+    text_folded: Mapped[str] = mapped_column(Text)
+    original_published: Mapped[object | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_published: Mapped[object | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    first_seen: Mapped[object] = mapped_column(DateTime(timezone=True))
+    content_hash: Mapped[str] = mapped_column(String(64))
+
+
+def search_document(row):
+    import re
+    payload = json.loads(row.payload_json)
+    return dict(job_id=row.id,employer_id=row.employer_id,provider=payload.get("source", ""),
+        status=row.status,text_folded=re.sub(r"[\s-]+", " ",
+            (payload["title"]+" "+payload.get("description", "")).casefold()),
+        original_published=dates.parse_datetime(payload.get("original_published_at")),
+        last_published=dates.parse_datetime(payload.get("last_published_at")),
+        first_seen=row.first_seen,content_hash=row.content_hash)
+
+
 class DiscoveryRun(Base):
     __tablename__ = "discovery_runs"
     id: Mapped[str] = mapped_column(String(100), primary_key=True)
@@ -81,7 +107,7 @@ class JobVersion(Base):
 
 
 TABLES = [CatalogVersion.__table__, EmployerRecord.__table__, CatalogJob.__table__, Observation.__table__,
-          DiscoveryRun.__table__, SourceRun.__table__, JobVersion.__table__]
+          DiscoveryRun.__table__, SourceRun.__table__, JobVersion.__table__, SearchDocument.__table__]
 
 
 def migrate(bind=default_engine):
@@ -95,6 +121,34 @@ def migrate(bind=default_engine):
         if db.get(CatalogVersion, 1) is None:
             db.add(CatalogVersion(version=1))
             db.commit()
+    # Auxiliary index table is additive; schema v1 and legacy tracker rows are unchanged.
+    with Session(bind) as db:
+        missing = select(CatalogJob).outerjoin(SearchDocument,SearchDocument.job_id == CatalogJob.id).where(
+            or_(SearchDocument.job_id.is_(None),SearchDocument.content_hash != CatalogJob.content_hash))
+        while True:
+            rows = list(db.scalars(missing.limit(500)))
+            if not rows:
+                break
+            existing = {d.job_id:d for d in db.scalars(select(SearchDocument).where(
+                SearchDocument.job_id.in_([r.id for r in rows])))}
+            new_documents = []
+            for row in rows:
+                document = search_document(row)
+                current = existing.get(row.id)
+                if current is None:
+                    new_documents.append(document)
+                else:
+                    for key,value in document.items():
+                        setattr(current,key,value)
+            if new_documents:
+                db.execute(insert(SearchDocument),new_documents)
+            db.flush()
+        db.commit()
+
+
+def _chunks(values, size):
+    for offset in range(0,len(values),size):
+        yield values[offset:offset+size]
 
 
 def observation_key(job):
@@ -134,27 +188,37 @@ class Catalog:
         new_count = duplicates = changes = 0
         jobs = [JobPosting.model_validate(raw) for raw in batch.jobs]
         employer_ids = {job.employer_id for job in jobs} | {diagnostic.employer_id}
-        with Session(self.bind) as db:
+        with Session(self.bind, autoflush=False) as db:
             candidates = list(db.scalars(select(CatalogJob).where(or_(
                 CatalogJob.employer_id.in_([value for value in employer_ids if value is not None]),
                 CatalogJob.employer_id.is_(None) if None in employer_ids else False))))
             by_id = {row.id: row for row in candidates}
-            parsed = {row.id: JobPosting.model_validate_json(row.payload_json) for row in candidates}
-            index = defaultdict(set)
-            for identifier, candidate in parsed.items():
-                for identity in identity_keys(candidate):
-                    index[identity].add(identifier)
-            for job in jobs:
-                key = observation_key(job)
-                observation = db.get(Observation, key)
-                row = db.get(CatalogJob, observation.job_id) if observation else db.get(CatalogJob, job.id)
+            keys = [observation_key(job) for job in jobs]
+            observations = {}
+            for offset in range(0, len(keys), 500):
+                observations.update((o.key, o) for o in db.scalars(
+                    select(Observation).where(Observation.key.in_(keys[offset:offset+500]))))
+            parsed = {}
+            index = None
+            versions = []
+            seen_ids = set()
+            dirty = {}
+            for job, key in zip(jobs, keys):
+                observation = observations.get(key)
+                row = by_id.get(observation.job_id if observation else job.id)
                 if row is None:
+                    if index is None:
+                        index = defaultdict(set)
+                        for candidate in candidates:
+                            parsed[candidate.id] = JobPosting.model_validate_json(candidate.payload_json)
+                            for identity in identity_keys(parsed[candidate.id]):
+                                index[identity].add(candidate.id)
                     possible = set().union(*(index[key] for key in identity_keys(job)))
                     row = next((by_id[identifier] for identifier in sorted(possible)
                                 if identity_reason(parsed[identifier], job)), None)
                     if row is not None:
                         duplicates += 1
-                elif row.id in ids:
+                elif row.id in seen_ids:
                     duplicates += 1
                 is_new = row is None
                 if is_new:
@@ -165,35 +229,53 @@ class Catalog:
                     candidates.append(row)
                     by_id[row.id] = row
                     new_count += 1
-                preferred = parsed.get(row.id) or job
+                previous_hash,previous_status = row.content_hash,row.status
+                job_json = job.model_dump_json()
+                preferred = parsed.get(row.id) or (job if row.payload_json == job_json else
+                    JobPosting.model_validate_json(row.payload_json))
                 # Aggregator observations never overwrite a verified employer listing.
                 if is_new or job.employer_verified or not preferred.employer_verified:
-                    canonical = job.model_copy(update={"id": row.id})
-                    digest = content_hash(canonical)
+                    canonical = job if row.id == job.id else job.model_copy(update={"id": row.id})
+                    serialized = job_json if row.id == job.id else canonical.model_dump_json()
+                    digest = row.content_hash if not is_new and serialized == row.payload_json else content_hash(canonical)
                     if digest != row.content_hash:
                         if not is_new:
                             changes += 1
-                        db.add(JobVersion(job_id=row.id, observed_at=now, content_hash=digest,
-                                          payload_json=canonical.model_dump_json()))
+                        versions.append(dict(job_id=row.id, observed_at=now, content_hash=digest,
+                                             payload_json=serialized))
                         row.content_hash = digest
-                    row.payload_json = canonical.model_dump_json()
-                    parsed[row.id] = canonical
-                    for identity in identity_keys(canonical):
-                        index[identity].add(row.id)
-                row.last_seen = max(ensure_aware_utc(row.last_seen), ensure_aware_utc(observed))
-                if not diagnostic.from_cache and (job.employer_verified or not preferred.employer_verified):
-                    row.last_verified = observed
+                    if row.payload_json != serialized:
+                        row.payload_json = serialized
+                    if index is not None:
+                        parsed[row.id] = canonical
+                        for identity in identity_keys(canonical):
+                            index[identity].add(row.id)
+                if ensure_aware_utc(observed) > ensure_aware_utc(row.last_seen):
+                    row.last_seen = observed
+                if (not diagnostic.from_cache and (job.employer_verified or not preferred.employer_verified)
+                        and (row.last_verified is None or ensure_aware_utc(observed) >= ensure_aware_utc(row.last_verified))):
+                    if row.last_verified is None or ensure_aware_utc(observed) > ensure_aware_utc(row.last_verified):
+                        row.last_verified = observed
                     row.status = "active" if job.source_classification == "official" else job.listing_status
                     row.missing_count = 0
                     row.missing_since = None
                 if observation is None:
-                    db.add(Observation(key=key, job_id=row.id, source_key=diagnostic.source, provider=job.source,
-                        external_id=job.provider_job_id, payload_json=job.model_dump_json(), first_seen=now, last_seen=observed))
+                    observation = Observation(key=key, job_id=row.id, source_key=diagnostic.source, provider=job.source,
+                        external_id=job.provider_job_id, payload_json=job_json, first_seen=now, last_seen=observed)
+                    db.add(observation)
+                    observations[key] = observation
                 else:
-                    observation.payload_json = job.model_dump_json()
-                    observation.last_seen = observed
+                    if observation.payload_json != job_json:
+                        observation.payload_json = job_json
+                    if ensure_aware_utc(observed) > ensure_aware_utc(observation.last_seen):
+                        observation.last_seen = observed
+                if is_new or previous_hash != row.content_hash or previous_status != row.status:
+                    dirty[row.id] = row
                 ids.append(row.id)
-                db.flush()
+                seen_ids.add(row.id)
+            db.flush()
+            if versions:
+                db.execute(insert(JobVersion), versions)
             # Only a complete, successful, uncached board can support absence evidence.
             if (diagnostic.complete and not diagnostic.from_cache
                     and diagnostic.status in {"successful", "empty"} and employer is not None):
@@ -218,6 +300,19 @@ class Catalog:
                             and ensure_aware_utc(observed) - ensure_aware_utc(row.missing_since) >= timedelta(hours=24)):
                         row.status = "closed"
                     row.last_verified = observed
+                    dirty[row.id] = row
+            # One batched index lookup/update in the same transaction as the catalog changes.
+            indexed = {}
+            for identifiers in _chunks(list(dirty),500):
+                indexed.update((d.job_id,d) for d in db.scalars(select(SearchDocument).where(
+                    SearchDocument.job_id.in_(identifiers))))
+            for row in dirty.values():
+                current = indexed.get(row.id)
+                if current is None:
+                    db.add(SearchDocument(**search_document(row)))
+                elif current.content_hash != row.content_hash or current.status != row.status:
+                    for key,value in search_document(row).items():
+                        setattr(current,key,value)
             db.add(SourceRun(run_id=run_id, source_key=diagnostic.source,
                              diagnostic_json=diagnostic.model_dump_json()))
             db.commit()
@@ -246,16 +341,28 @@ class Catalog:
     def get_many(self, identifiers):
         with Session(self.bind) as db:
             rows = db.scalars(select(CatalogJob).where(CatalogJob.id.in_(identifiers)))
-            values = {row.id: self._posting(db, row) for row in rows}
+            values = self._postings(db, list(rows))
             return [values[i] for i in identifiers if i in values]
 
+    @classmethod
+    def _postings(cls, db, rows):
+        grouped = defaultdict(list)
+        identifiers = [row.id for row in rows]
+        for offset in range(0, len(identifiers), 500):
+            for observation in db.scalars(select(Observation).where(
+                    Observation.job_id.in_(identifiers[offset:offset+500]))):
+                grouped[observation.job_id].append(observation)
+        return {row.id: cls._posting(db, row, grouped[row.id]) for row in rows}
+
     @staticmethod
-    def _posting(db, row):
+    def _posting(db, row, observations=None):
         job = JobPosting.model_validate_json(row.payload_json)
+        from app.utils.job_filters import validated_url
         observations = [{"provider": o.provider, "external_id": o.external_id,
-                         "source": o.source_key, "listing_url": JobPosting.model_validate_json(o.payload_json).original_url,
+                         "source": o.source_key, "listing_url": validated_url(json.loads(o.payload_json).get("original_url", "")),
                          "last_seen_at": ensure_aware_utc(o.last_seen).isoformat()}
-                        for o in db.scalars(select(Observation).where(Observation.job_id == row.id))]
+                        for o in (observations if observations is not None else db.scalars(
+                            select(Observation).where(Observation.job_id == row.id)))]
         return job.model_copy(update={"id": row.id, "first_seen_at": ensure_aware_utc(row.first_seen),
             "last_seen_at": ensure_aware_utc(row.last_seen), "last_verified_at": ensure_aware_utc(row.last_verified),
             "listing_status": row.status, "source_observations": observations})
@@ -266,6 +373,18 @@ class Catalog:
             return [{"id": r.id, "started_at": ensure_aware_utc(r.started_at),
                      "completed_at": ensure_aware_utc(r.completed_at), "statistics": json.loads(r.statistics_json)} for r in rows]
 
+    def source_health(self):
+        with Session(self.bind) as db:
+            from sqlalchemy import func
+            latest_ids = select(func.max(SourceRun.id)).group_by(SourceRun.source_key)
+            rows = db.scalars(select(SourceRun).where(SourceRun.id.in_(latest_ids)))
+            latest = {}
+            from app.discovery.models import SourceResult
+            for row in rows:
+                if row.source_key not in latest:
+                    latest[row.source_key] = SourceResult.model_validate_json(row.diagnostic_json)
+            return list(latest.values())
+
     def list_jobs(self, limit=100, employer_id=None, include_closed=False):
         with Session(self.bind) as db:
             statement = select(CatalogJob).order_by(CatalogJob.last_seen.desc(), CatalogJob.id).limit(limit)
@@ -273,4 +392,10 @@ class Catalog:
                 statement = statement.where(CatalogJob.employer_id == employer_id)
             if not include_closed:
                 statement = statement.where(CatalogJob.status != "closed")
-            return [self._posting(db, row) for row in db.scalars(statement)]
+            rows = list(db.scalars(statement))
+            values = self._postings(db, rows)
+            return [values[row.id] for row in rows]
+
+    def search(self, query, locations, hours, limit, options=None, experience_filter="Any"):
+        from app.discovery.search import search_catalog
+        return search_catalog(self, query, locations, hours, limit, options, experience_filter)

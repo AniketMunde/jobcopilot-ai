@@ -1,0 +1,26 @@
+         1557327 function calls (1557120 primitive calls) in 3.563 seconds
+
+   Ordered by: cumulative time
+   List reduced from 449 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.516    0.516    3.560    3.560 catalog.py:183(ingest)
+    20021    0.006    0.000    0.805    0.000 result.py:526(iterrows)
+       42    0.013    0.000    0.799    0.019 loading.py:207(chunks)
+        2    0.001    0.000    0.751    0.376 session.py:4322(flush)
+        2    0.060    0.030    0.750    0.375 session.py:4371(_flush)
+    44/26    0.000    0.000    0.512    0.020 state_changes.py:95(_go)
+      3/2    0.000    0.000    0.512    0.256 <string>:1(commit)
+      3/2    0.000    0.000    0.512    0.256 session.py:1306(commit)
+        1    0.000    0.000    0.512    0.512 session.py:1992(commit)
+        1    0.018    0.018    0.506    0.506 session.py:1128(_remove_snapshot)
+    20000    0.276    0.000    0.482    0.000 state.py:701(_expire)
+    20000    0.229    0.000    0.472    0.000 loading.py:1067(_instance)
+       83    0.003    0.000    0.407    0.005 {method 'update' of 'dict' objects}
+    10020    0.005    0.000    0.403    0.000 catalog.py:199(<genexpr>)
+        2    0.000    0.000    0.394    0.197 unitofwork.py:441(execute)
+        2    0.001    0.001    0.393    0.197 unitofwork.py:640(execute)
+        2    0.024    0.012    0.392    0.196 persistence.py:40(save_obj)
+       21    0.126    0.006    0.314    0.015 result.py:537(_raw_all_rows)
+        2    0.000    0.000    0.239    0.120 persistence.py:728(_emit_update_statements)
+        2    0.153    0.076    0.239    0.120 persistence.py:427(_collect_update_commands)

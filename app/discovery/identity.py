@@ -13,7 +13,7 @@ def identity_keys(job):
     if not job.employer_id:
         return set()
     keys = {(job.employer_id, "url", canonical_url(value))
-            for value in (job.original_url, job.application_url, job.canonical_url, job.url) if value}
+            for value in {job.original_url, job.application_url, job.canonical_url, job.url} if value}
     if job.provider_job_id:
         keys.add((job.employer_id, "posting", job.source, job.provider_job_id))
     if job.requisition_id:

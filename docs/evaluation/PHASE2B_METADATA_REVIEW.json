@@ -1,0 +1,63 @@
+{
+  "checked_date_utc": "2026-12-24",
+  "scope": "Agent inspection of the 100 committed metadata rows plus separate official-page GET checks; no independent human relevance/semantic ground truth",
+  "sample_size": 100,
+  "unique_ids": 100,
+  "provider_counts": {
+    "arbeitnow": 18,
+    "greenhouse": 18,
+    "jobicy": 18,
+    "lever": 17,
+    "remotive": 12,
+    "wwr": 17
+  },
+  "employer_keys": 57,
+  "sample_original_dates": 18,
+  "sample_official_apply_urls": 35,
+  "sample_missing_locations": 18,
+  "sample_unknown_company": 17,
+  "remote_regions": {
+    "not_remote": 38,
+    "restricted_other": 28,
+    "worldwide": 23,
+    "hybrid": 10,
+    "europe": 1
+  },
+  "explicit_country_evidence": {
+    "CA": 10,
+    "US": 7,
+    "NL": 1,
+    "BE": 1,
+    "GB": 2
+  },
+  "title_pair_review": [
+    {
+      "left": "job_9b2f93b594162ee77d9bea1f",
+      "right": "job_bbd34d8021439cea30cddc3a",
+      "company": "Anthropic",
+      "title": "Community Engagement Manager, Data Centres (Canada)",
+      "locations": [
+        "Alberta, CAN | Remote-Friendly, Canada",
+        "Canada"
+      ],
+      "assessment": "potential_duplicate_not_merged; employer/title match and overlapping explicit Canada eligibility; descriptions not independently verified"
+    },
+    {
+      "left": "job_58f5185c18890a6dc6015a62",
+      "right": "job_381866a2fe54307784d4a899",
+      "company": "ANYbotics",
+      "title": "(Senior) Field Engineer, Industrial Robotics",
+      "locations": [
+        "Dubai; Riyadh",
+        "San Francisco, California"
+      ],
+      "assessment": "retained_distinct_locations; same title alone is insufficient"
+    }
+  ],
+  "limitations": [
+    "Provider/employer round-robin stratification is not a representative country/category/freshness sample",
+    "No independently labeled false-positive/false-negative rate or remote-eligibility accuracy",
+    "Descriptions were not independently compared against all original pages; only availability flags retained",
+    "Unknown fields are missing evidence, not proof the provider omits the field"
+  ]
+}

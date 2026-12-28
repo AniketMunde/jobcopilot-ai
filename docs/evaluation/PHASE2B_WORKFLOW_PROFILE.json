@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "network_forbidden": true,
+  "models_enabled": false,
+  "input_records": 500,
+  "selected_for_scoring": 200,
+  "displayed": 40,
+  "pipeline_seconds": 0.9175381000386551,
+  "stages_seconds": {
+    "resume_intelligence_agent": 0.00792080000974238,
+    "job_search_agent": 3.630004357546568e-05,
+    "job_parsing_agent": 0.3113228000001982,
+    "matching_agent": 0.596814899938181,
+    "career_intelligence_agent": 0.0007914999732747674,
+    "market_trend_agent": 0.0006340000545606017,
+    "application_tracker_agent": 2.299901098012924e-06,
+    "daily_discovery_agent": 5.800044164061546e-06,
+    "local_draft_generation": 0.006947600049898028
+  },
+  "streamlit_apptest_seconds": 0.35931149998214096,
+  "ui_scope": "server-side AppTest setup and populated-result render, not browser paint or end-user latency",
+  "limits": "Single synthetic execution; existing TF-IDF/calibration only; no relevance/accuracy or before-after speed claim"
+}

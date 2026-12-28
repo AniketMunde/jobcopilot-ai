@@ -21,7 +21,7 @@ import requests
 
 USER_AGENT = "JobCopilot/0.2 (+https://github.com/AniketMunde/jobcopilot-ai; local job discovery)"
 ALLOWED_HOSTS = {"boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co",
-                 "www.arbeitnow.com", "remotive.com"}
+                 "www.arbeitnow.com", "remotive.com", "jobicy.com", "weworkremotely.com"}
 MAX_RESPONSE_BYTES = 20 * 1024 * 1024
 _ROBOTS_LOCKS = defaultdict(threading.Lock)
 
@@ -40,12 +40,13 @@ class Payload:
 
 
 class RequestBudget:
-    def __init__(self, max_requests, deadline_seconds, clock=time.monotonic):
+    def __init__(self, max_requests, deadline_seconds, clock=time.monotonic, max_bytes=64*1024*1024):
         self.clock = clock
         self.deadline = clock() + deadline_seconds
         self.remaining = max_requests
         self.lock = threading.Lock()
         self.stopped = threading.Event()
+        self.remaining_bytes = max_bytes
 
     def seconds_left(self):
         return max(0.0, self.deadline - self.clock())
@@ -58,6 +59,12 @@ class RequestBudget:
                 raise RetrievalError("partial", "request_budget_exhausted")
             self.remaining -= 1
 
+    def claim_bytes(self, count):
+        with self.lock:
+            if count > self.remaining_bytes:
+                raise RetrievalError("partial","response_byte_budget")
+            self.remaining_bytes -= count
+
 
 class PublicClient:
     def __init__(self, budget, cache_dir, options, *, session=None, sleep=time.sleep, jitter=None):
@@ -68,16 +75,21 @@ class PublicClient:
         self.jitter = jitter or (lambda: random.uniform(0, 0.2))
         self.requests = self.cache_hits = 0
         self.network_fetches = 0
+        self.network_ms = self.json_decode_ms = 0.0
 
     def _cache_path(self, url):
         return self.cache_dir / (hashlib.sha256(url.encode()).hexdigest() + ".json")
 
-    def get_json(self, url, *, minimum_interval=0):
+    def get_json(self, url, *, minimum_interval=0, response_format="json"):
         self._validate(url)
         path = self._cache_path(url)
         now = time.time()
         cooldown = self._cache_path("cooldown:" + (urlsplit(url).hostname or ""))
         try:
+            size = path.stat().st_size
+            if size > MAX_RESPONSE_BYTES*8:
+                raise RetrievalError("partial","cached_response_size_limit")
+            self.budget.claim_bytes(size)
             entry = json.loads(path.read_text(encoding="utf-8"))
             if now < entry["expires_at"]:
                 self.cache_hits += 1
@@ -100,11 +112,14 @@ class PublicClient:
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         for attempt in range(self.options.max_retries + 1):
+            self._pace(url)
             self.budget.claim()
             self.requests += 1
             timeout = min(self.options.timeout_seconds, self.budget.seconds_left())
             if timeout <= 0:
                 raise RetrievalError("timeout", "global_deadline")
+            request_started = time.perf_counter()
+            network_recorded = False
             try:
                 with self.session.get(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
                                       timeout=(timeout, timeout), allow_redirects=False, stream=True) as response:
@@ -135,13 +150,19 @@ class PublicClient:
                         for chunk in response.iter_content(chunk_size=65536):
                             if self.budget.seconds_left() <= 0 or self.budget.stopped.is_set():
                                 raise RetrievalError("timeout", "global_deadline")
+                            self.budget.claim_bytes(len(chunk))
                             body.extend(chunk)
                             if len(body) > MAX_RESPONSE_BYTES:
                                 raise RetrievalError("partial", "response_size_limit")
+                        self.network_ms += (time.perf_counter()-request_started)*1000
+                        network_recorded = True
+                        decode_started = time.perf_counter()
                         try:
-                            data = json.loads(body)
+                            data = {"xml":body.decode("utf-8-sig")} if response_format == "xml" else json.loads(body)
                         except (ValueError, UnicodeError):
                             raise RetrievalError("failed", "invalid_json") from None
+                        finally:
+                            self.json_decode_ms += (time.perf_counter()-decode_started)*1000
                         self.network_fetches += 1
                         fetched = datetime.now(timezone.utc)
                         if minimum_interval:
@@ -181,6 +202,9 @@ class PublicClient:
                     raise RetrievalError("timeout", "request_timeout") from None
             except requests.RequestException:
                 raise RetrievalError("unavailable", "connection_error") from None
+            finally:
+                if not network_recorded:
+                    self.network_ms += (time.perf_counter()-request_started)*1000
             self.sleep(min(delay, self.budget.seconds_left()))
         raise RetrievalError("failed", "retry_exhausted")
 
@@ -211,10 +235,43 @@ class PublicClient:
             "api.eu.lever.co": r"^/v0/postings/[A-Za-z0-9._-]+$",
             "www.arbeitnow.com": r"^/api/job-board-api$",
             "remotive.com": r"^/api/remote-jobs$",
+            "jobicy.com": r"^/api/jobs(?:/status)?$",
+            "weworkremotely.com": r"^/remote-jobs\.rss$",
         }
         import re
         if not re.fullmatch(paths[parts.hostname], parts.path):
             raise RetrievalError("restricted", "unapproved_endpoint")
+
+    def _pace(self, url):
+        host = urlsplit(url).hostname
+        if host not in {"jobicy.com","remotive.com"}:
+            return
+        pacing_lock = _ROBOTS_LOCKS["pace:"+host]
+        if not pacing_lock.acquire(timeout=self.budget.seconds_left()):
+            raise RetrievalError("timeout","global_deadline")
+        try:
+            path = self._cache_path("last_request:"+host)
+            try:
+                record = json.loads(path.read_text())
+                history = [t for t in record.get("attempts",[]) if t>time.time()-86400]
+                if host == "remotive.com" and len(history)>=4:
+                    raise RetrievalError("rate_limited","local_daily_request_budget",history[0]+86400-time.time())
+                interval = 31 if host == "remotive.com" else 1
+                delay = max(0, record["at"]+interval-time.time())
+            except (OSError,ValueError,KeyError,TypeError):
+                delay,history = 0,[]
+            if delay >= self.budget.seconds_left():
+                raise RetrievalError("timeout","global_deadline")
+            if delay:
+                self.sleep(delay)
+            try:
+                self.cache_dir.mkdir(parents=True,exist_ok=True)
+                path.write_text(json.dumps({"at":time.time(),"attempts":history+[time.time()]}))
+            except OSError:
+                # Without a persistent rate marker we cannot safely schedule repeated feed requests.
+                raise RetrievalError("restricted","rate_state_unavailable") from None
+        finally:
+            pacing_lock.release()
 
     def check_robots(self, url):
         """Cached host policy; explicit denial never triggers a fallback/bypass."""
@@ -225,6 +282,7 @@ class PublicClient:
         # A shared lock avoids a burst of simultaneous checks on the same host.
         if not policy_lock.acquire(timeout=self.budget.seconds_left()):
             raise RetrievalError("timeout", "global_deadline")
+        policy_network_started = None
         try:
             try:
                 entry = json.loads(policy_path.read_text())
@@ -234,6 +292,7 @@ class PublicClient:
             except (OSError, ValueError, KeyError):
                 self.budget.claim()
                 self.requests += 1
+                policy_network_started = time.perf_counter()
                 timeout = min(self.options.timeout_seconds, self.budget.seconds_left())
                 with self.session.get(robots_url, headers={"User-Agent": USER_AGENT},
                                       timeout=timeout, allow_redirects=False, stream=True) as response:
@@ -244,6 +303,7 @@ class PublicClient:
                     else:
                         body = bytearray()
                         for chunk in response.iter_content(chunk_size=65536):
+                            self.budget.claim_bytes(len(chunk))
                             body.extend(chunk)
                             if len(body) > 256000 or self.budget.seconds_left() <= 0:
                                 raise RetrievalError("restricted", "robots_unverified")
@@ -261,4 +321,6 @@ class PublicClient:
         except requests.RequestException:
             raise RetrievalError("restricted", "robots_unverified") from None
         finally:
+            if policy_network_started is not None:
+                self.network_ms += (time.perf_counter()-policy_network_started)*1000
             policy_lock.release()

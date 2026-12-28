@@ -1,0 +1,26 @@
+         30054543 function calls (29824506 primitive calls) in 272.644 seconds
+
+   Ordered by: cumulative time
+   List reduced from 554 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1   11.165   11.165  275.216  275.216 catalog.py:129(ingest)
+    20002    0.380    0.000   90.613    0.005 session.py:4322(flush)
+    10001    3.502    0.000   90.116    0.009 session.py:4371(_flush)
+    10001    0.604    0.000   72.661    0.007 unitofwork.py:441(execute)
+   120000    7.738    0.000   69.118    0.001 job_filters.py:9(validated_url)
+    20000    1.516    0.000   65.601    0.003 identity.py:11(identity_keys)
+    20000    0.246    0.000   62.809    0.003 session.py:3579(get)
+    20000    2.250    0.000   62.563    0.003 session.py:3756(_get_impl)
+    80000    4.644    0.000   61.659    0.001 job_filters.py:32(canonical_url)
+    20001    0.303    0.000   58.631    0.003 unitofwork.py:640(execute)
+    20001    4.085    0.000   58.328    0.003 persistence.py:40(save_obj)
+    10000    2.440    0.000   55.951    0.006 loading.py:526(load_on_pk_identity)
+    30002    0.318    0.000   52.924    0.002 base.py:1374(execute)
+    30002    0.181    0.000   52.606    0.002 elements.py:506(_execute_on_connection)
+    30002    3.430    0.000   52.424    0.002 base.py:1590(_execute_clauseelement)
+    20001    3.769    0.000   43.821    0.002 persistence.py:728(_emit_update_statements)
+    10000    0.066    0.000   39.423    0.004 session.py:2301(execute)
+    10001    1.371    0.000   39.374    0.004 session.py:2134(_execute_internal)
+    10001    0.133    0.000   35.060    0.004 context.py:295(orm_execute_statement)
+    30002    1.723    0.000   34.722    0.001 base.py:1791(_execute_context)

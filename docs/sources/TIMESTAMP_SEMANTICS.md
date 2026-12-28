@@ -1,6 +1,6 @@
 # Publication, observation and removal evidence
 
-Checked against provider documentation on 2026-12-21. All parsed timestamps are UTC-aware. Invalid, missing and out-of-range values remain null. Naive input is interpreted as UTC. A future date cannot satisfy a freshness window.
+Checked against provider documentation on 2026-12-21 and expanded on 2026-12-24. All parsed timestamps are UTC-aware. Invalid, missing and out-of-range values remain null. Naive input is interpreted as UTC. A future date cannot satisfy a freshness window.
 
 | Field | Evidence and meaning |
 |---|---|
@@ -23,6 +23,8 @@ See [Greenhouse](https://docs.greenhouse.io/job-board.html), [Lever](https://git
 - `new_to_system`: applies the window to `first_seen_at`. A years-old vacancy first discovered today is new to this catalog, not recently published.
 
 The legacy discovery mode retains Phase 1's strict `posted_at` filter. Jooble modification time and Google recency/snippets are not original publication evidence. Changing mode does not backfill invented dates.
+
+Phase 2B adds 24/48/72-hour, 7/14/30-day UI windows. Available mode disables that control. Jobicy `pubDate` and WWR RSS `pubDate` are source publication evidence only, not verified employer-original publication. An explicit Jobicy expiry excludes an expired listing; no expiry is invented when absent. Jobicy's documented feed window/delay and Remotive's delay constrain completeness independently of local freshness logic. Catalog-only searching neither refreshes verification nor makes HTTP requests. Older observations cannot roll `last_seen_at` or `last_verified_at` backward. Tests include exact cutoffs, unknown/future dates, cached observations and both Europe/Berlin DST transitions.
 
 ## Listing status
 

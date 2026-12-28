@@ -12,6 +12,7 @@ app/data/uploads/
 app/data/daily_reports/
 app/data/source_cache/
 app/data/live_validation/
+app/data/phase2b_evaluation/
 *.db-wal
 *.db-shm
 

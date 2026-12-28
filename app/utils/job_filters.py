@@ -13,7 +13,8 @@ def validated_url(value: str) -> str:
         return ""
     try:
         parts = urlsplit(value)
-        if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username or parts.password:
+        if (parts.scheme not in {"http", "https"} or not parts.hostname
+                or parts.username is not None or parts.password is not None):
             return ""
         if parts.hostname.lower() == "localhost" or parts.hostname.lower().endswith(".localhost"):
             return ""

@@ -20,6 +20,7 @@ from app.discovery.http import USER_AGENT
 from app.discovery.models import DiscoveryOptions
 from app.discovery.query import matches
 from app.discovery.registry import load_registry
+from app.discovery.network_safety import public_target
 
 
 def check_links(jobs, employers, count, timeout=8):
@@ -45,7 +46,7 @@ def check_links(jobs, employers, count, timeout=8):
                       "status": "unverified", "http_status": None, "title_present": None}
             employer = board_by_id[job.employer_id]
             url = official_link(record["url"], employer)
-            if not url or remaining <= 0 or time.monotonic() - started > 120:
+            if not url or not public_target(url) or remaining <= 0 or time.monotonic() - started > 120:
                 record["reason"] = "policy_or_request_budget"
                 results.append(record)
                 continue
@@ -89,6 +90,8 @@ def check_links(jobs, employers, count, timeout=8):
                                 break
                         content = plain_text(body.decode("utf-8",errors="replace"))
                         record["title_present"] = job.title.casefold() in content.casefold()
+                        record["employer_text_present"] = job.company.casefold() in content.casefold()
+                        record["location_text_present"] = (job.location.casefold() in content.casefold()) if job.location else None
                         record["status"] = "verified_200_with_title" if record["title_present"] else "http_200_content_unverified"
                         record["reason"] = "public_get_no_submission"
                     else:

@@ -1,0 +1,1398 @@
+{
+  "checked_on": "2026-12-24",
+  "records": [
+    {
+      "source": "Greenhouse",
+      "official_website": "https://www.greenhouse.com/",
+      "documentation": [
+        "https://docs.greenhouse.io/job-board.html"
+      ],
+      "source_category": "ATS",
+      "access_method": "Published Job Board GET, fixed public endpoint",
+      "authentication": "No read key",
+      "free_vs_paid": "Public published-board reads",
+      "geographic_coverage": "Per reviewed employer posting",
+      "available_metadata": "Posting/requisition IDs, title, content, source locations, optional first publication/update",
+      "rate_limits": "No universal numeric GET quota verified; shared request/byte/deadline limits",
+      "timestamp_semantics": "first_published only when explicit; updated_at remains modification",
+      "pagination": "Whole-board envelope with meta.total completeness",
+      "caching": "HTTP directives honored; local catalog is separate from response cache",
+      "attribution": "Employer/provider/original official links preserved",
+      "redistribution": "No blanket content republication licence asserted; local personal client",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Implemented, employer evidence required",
+      "live_validation_status": "2026-12-24: 9 board GETs valid, including prospect-only GitLab CRM now disabled",
+      "evidence_urls": [
+        "https://docs.greenhouse.io/job-board.html"
+      ],
+      "blocking_conditions": "Only matching reviewed registry identities; no internal/prospect collection"
+    },
+    {
+      "source": "Lever global",
+      "official_website": "https://www.lever.co/",
+      "documentation": [
+        "https://github.com/lever/postings-api"
+      ],
+      "source_category": "ATS",
+      "access_method": "Published Postings GET on api.lever.co",
+      "authentication": "No public read key",
+      "free_vs_paid": "Documented public interface",
+      "geographic_coverage": "Per employer posting, not API region",
+      "available_metadata": "Posting ID, text/lists, locations, workplace/commitment, explicit salary",
+      "rate_limits": "No numeric GET allowance assumed from application POST quota; shared budgets",
+      "timestamp_semantics": "createdAt is creation, not verified original publication",
+      "pagination": "Documented skip/limit; resumable within run",
+      "caching": "Honor HTTP cache controls",
+      "attribution": "Hosted/apply URLs and provider retained",
+      "redistribution": "Docs permit third-party published-posting use; no general employer-content licence asserted",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Implemented",
+      "live_validation_status": "2026-12-24: ANYbotics and Palantir successful",
+      "evidence_urls": [
+        "https://github.com/lever/postings-api"
+      ],
+      "blocking_conditions": "Reviewed employer board identity required"
+    },
+    {
+      "source": "Lever Europe",
+      "official_website": "https://www.lever.co/",
+      "documentation": [
+        "https://github.com/lever/postings-api"
+      ],
+      "source_category": "ATS",
+      "access_method": "Documented api.eu.lever.co read variant",
+      "authentication": "No public read key",
+      "free_vs_paid": "Public interface",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Creation is not original publication",
+      "pagination": "skip/limit",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Implemented and offline-tested",
+      "live_validation_status": "Unverified: no EU-host employer board enabled",
+      "evidence_urls": [
+        "https://github.com/lever/postings-api"
+      ],
+      "blocking_conditions": "An official employer-to-EU-board relationship and permitted live validation are still required"
+    },
+    {
+      "source": "Ashby",
+      "official_website": "https://www.ashbyhq.com/",
+      "documentation": [
+        "https://developers.ashbyhq.com/docs/integration-partners",
+        "https://developers.ashbyhq.com/docs/public-job-posting-api"
+      ],
+      "source_category": "ATS",
+      "access_method": "Public Posting API documented, but aggregation through it unsupported",
+      "authentication": "Separate partner feed/API authorization unavailable",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "publishedAt is last publication, not employer original",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "restricted",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Offline parser only; hard config/transport gate",
+      "live_validation_status": "No requests made",
+      "evidence_urls": [
+        "https://developers.ashbyhq.com/docs/integration-partners",
+        "https://developers.ashbyhq.com/docs/public-job-posting-api"
+      ],
+      "blocking_conditions": "Explicit separately reviewed partner authorization; public availability is insufficient"
+    },
+    {
+      "source": "Workable",
+      "official_website": "https://www.workable.com/",
+      "documentation": [
+        "https://help.workable.com/hc/en-us/articles/115012771647-Using-the-Workable-API-to-create-a-careers-page"
+      ],
+      "source_category": "ATS",
+      "access_method": "Documented published-account careers endpoint; authenticated SPI separate",
+      "authentication": "SPI needs tenant token; public careers read is distinct",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Role, descriptions, locations and explicit employment metadata",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Creation/publication distinction must be mapped before use",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://help.workable.com/hc/en-us/articles/115012771647-Using-the-Workable-API-to-create-a-careers-page"
+      ],
+      "blocking_conditions": "Employer relationship, intended third-party use and content rights not approved"
+    },
+    {
+      "source": "SmartRecruiters",
+      "official_website": "https://www.smartrecruiters.com/",
+      "documentation": [
+        "https://developers.smartrecruiters.com/docs/posting-api",
+        "https://developers.smartrecruiters.com/docs/partners-job-board-api"
+      ],
+      "source_category": "ATS",
+      "access_method": "Posting API and partner publication feed are different interfaces",
+      "authentication": "Partner access unavailable; authenticated scope can include internal postings",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Published posting data documented; no parser introduced",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://developers.smartrecruiters.com/docs/posting-api",
+        "https://developers.smartrecruiters.com/docs/partners-job-board-api"
+      ],
+      "blocking_conditions": "Approved partner/public-read scope and employer identity; never ingest internal postings"
+    },
+    {
+      "source": "Personio",
+      "official_website": "https://www.personio.com/",
+      "documentation": [
+        "https://developer.personio.de/v1.0/reference/get_xml"
+      ],
+      "source_category": "ATS",
+      "access_method": "Documented employer-enabled public XML",
+      "authentication": "Public feed separate from credentialed HR API",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Employer job XML fields; schema not mapped here",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://developer.personio.de/v1.0/reference/get_xml"
+      ],
+      "blocking_conditions": "Third-party caching/reuse approval and employer feed identity not established"
+    },
+    {
+      "source": "Recruitee",
+      "official_website": "https://recruitee.com/",
+      "documentation": [
+        "https://docs.recruitee.com/reference/authentication-1",
+        "https://support.recruitee.com/en/articles/1066286-show-your-jobs-on-your-own-website"
+      ],
+      "source_category": "ATS",
+      "access_method": "Careers Site API; XML/widget separate",
+      "authentication": "Current Careers Site API token generated by employer",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://docs.recruitee.com/reference/authentication-1",
+        "https://support.recruitee.com/en/articles/1066286-show-your-jobs-on-your-own-website"
+      ],
+      "blocking_conditions": "No employer token, no independent XML permission review; old public endpoint examples are not assumed current"
+    },
+    {
+      "source": "Teamtailor",
+      "official_website": "https://www.teamtailor.com/",
+      "documentation": [
+        "https://support.teamtailor.com/en/articles/5963369-use-our-teamtailor-api",
+        "https://partner.teamtailor.com/job_boards/"
+      ],
+      "source_category": "ATS",
+      "access_method": "Public Read account key or approved partner publication integration",
+      "authentication": "Employer/partner-issued key required",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://support.teamtailor.com/en/articles/5963369-use-our-teamtailor-api",
+        "https://partner.teamtailor.com/job_boards/"
+      ],
+      "blocking_conditions": "No configured Public Read key or approved feed integration"
+    },
+    {
+      "source": "JOIN",
+      "official_website": "https://join.com/",
+      "documentation": [
+        "https://join.com/en/terms"
+      ],
+      "source_category": "ATS",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://join.com/en/terms"
+      ],
+      "blocking_conditions": "Company-service terms do not establish an approved bulk read/export interface"
+    },
+    {
+      "source": "Workday",
+      "official_website": "https://www.workday.com/",
+      "documentation": [
+        "https://developer.workday.com/llms.txt"
+      ],
+      "source_category": "ATS",
+      "access_method": "Public API documentation; tenant authorization is separate",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://developer.workday.com/llms.txt"
+      ],
+      "blocking_conditions": "No permitted public aggregation API verified; no reverse-engineered CXS calls"
+    },
+    {
+      "source": "SAP SuccessFactors",
+      "official_website": "https://www.sap.com/",
+      "documentation": [
+        "https://userapps.support.sap.com/sap/support/knowledge/en/2885326",
+        "https://help.sap.com/docs/SAP_SUCCESSFACTORS_PLATFORM/d599f15995d348a1b45ba5603e2aba9b/5511f05d636f414084a22909bc35f509.html"
+      ],
+      "source_category": "ATS",
+      "access_method": "Authenticated tenant recruiting OData",
+      "authentication": "Tenant OAuth/role permissions required",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://userapps.support.sap.com/sap/support/knowledge/en/2885326",
+        "https://help.sap.com/docs/SAP_SUCCESSFACTORS_PLATFORM/d599f15995d348a1b45ba5603e2aba9b/5511f05d636f414084a22909bc35f509.html"
+      ],
+      "blocking_conditions": "No tenant/role authorization; public career pages are not API permission"
+    },
+    {
+      "source": "Oracle Recruiting",
+      "official_website": "https://www.oracle.com/human-capital-management/recruiting/",
+      "documentation": [
+        "https://docs.oracle.com/en/cloud/saas/human-resources/farws/api-recruiting-job-requisitions.html",
+        "https://docs.oracle.com/en/cloud/saas/hcmsecurityguide/index.html"
+      ],
+      "source_category": "ATS",
+      "access_method": "Tenant HCM requisition REST API",
+      "authentication": "Authorized tenant security roles",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://docs.oracle.com/en/cloud/saas/human-resources/farws/api-recruiting-job-requisitions.html",
+        "https://docs.oracle.com/en/cloud/saas/hcmsecurityguide/index.html"
+      ],
+      "blocking_conditions": "No tenant credentials; internal requisitions are not assumed public vacancies"
+    },
+    {
+      "source": "Taleo",
+      "official_website": "https://www.oracle.com/human-capital-management/taleo/",
+      "documentation": [
+        "https://www.oracle.com/a/tech/docs/documentation/tberestapiguide-v15b1.pdf"
+      ],
+      "source_category": "ATS",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "Documented company/user/session authentication",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.oracle.com/a/tech/docs/documentation/tberestapiguide-v15b1.pdf"
+      ],
+      "blocking_conditions": "No authorized tenant session; no undocumented career-site API extraction"
+    },
+    {
+      "source": "iCIMS",
+      "official_website": "https://www.icims.com/",
+      "documentation": [
+        "https://developer-community.icims.com/applications/applicant-tracking/job-portal?in_frame=1&in_iframe=1"
+      ],
+      "source_category": "ATS",
+      "access_method": "Vendor Job Portal API",
+      "authentication": "Documented customer authentication",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://developer-community.icims.com/applications/applicant-tracking/job-portal?in_frame=1&in_iframe=1"
+      ],
+      "blocking_conditions": "Vendor/customer authorization unavailable"
+    },
+    {
+      "source": "BambooHR",
+      "official_website": "https://www.bamboohr.com/",
+      "documentation": [
+        "https://documentation.bamboohr.com/docs/getting-started"
+      ],
+      "source_category": "ATS",
+      "access_method": "Permissioned HR API",
+      "authentication": "Account API key/OAuth permissions",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://documentation.bamboohr.com/docs/getting-started"
+      ],
+      "blocking_conditions": "No public third-party bulk-read approval; no private careers XHR reverse engineering"
+    },
+    {
+      "source": "Arbeitnow",
+      "official_website": "https://www.arbeitnow.com/",
+      "documentation": [
+        "https://www.arbeitnow.com/blog/job-board-api",
+        "https://www.arbeitnow.com/terms/"
+      ],
+      "source_category": "general",
+      "access_method": "Published public job-board GET",
+      "authentication": "No key",
+      "free_vs_paid": "Public personal use; commercial use requires plan/permission review",
+      "geographic_coverage": "Observed German/European sample; not an exhaustive market feed",
+      "available_metadata": "Source ID, employer/title, location, tags, descriptions, remote flag",
+      "rate_limits": "Hourly update; local per-page refresh minimum 1h and bounded traversal",
+      "timestamp_semantics": "Source creation/publication only; employer original unverified",
+      "pagination": "Same-endpoint next links; stop on repeat/limit",
+      "caching": "HTTP directives and refresh markers honored",
+      "attribution": "Original Arbeitnow URL/name retained",
+      "redistribution": "No blanket grant established",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Implemented with resumable pagination",
+      "live_validation_status": "2026-12-24: valid 1500 raw entries, 5-page cap reached",
+      "evidence_urls": [
+        "https://www.arbeitnow.com/blog/job-board-api",
+        "https://www.arbeitnow.com/terms/"
+      ],
+      "blocking_conditions": "Commercial/public redistribution requires separate terms review; incomplete pages cannot imply closure"
+    },
+    {
+      "source": "Remotive",
+      "official_website": "https://remotive.com/",
+      "documentation": [
+        "https://github.com/remotive-com/remote-jobs-api/blob/main/README.md"
+      ],
+      "source_category": "general",
+      "access_method": "Public remote feed GET",
+      "authentication": "No key",
+      "free_vs_paid": "Free public feed",
+      "geographic_coverage": "Remote, eligibility supplied per listing",
+      "available_metadata": "ID, employer/title, description, candidate location, type/salary when supplied",
+      "rate_limits": "Recommend <=4/day; >2/min risks blocking. Local 4 attempts/rolling day, >=31s between attempts, >=6h successful refresh",
+      "timestamp_semantics": "Source publication, 24h delayed; no employer-original assumption",
+      "pagination": "Whole feed",
+      "caching": "HTTP controls plus persistent attempt/refresh budgets",
+      "attribution": "Remotive name/link, including secondary observations",
+      "redistribution": "No third-party job-board republication or signup-gating; local personal client only",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Implemented",
+      "live_validation_status": "2026-12-24: 12 valid listings",
+      "evidence_urls": [
+        "https://github.com/remotive-com/remote-jobs-api/blob/main/README.md"
+      ],
+      "blocking_conditions": "Respect attribution, delay and restricted republication"
+    },
+    {
+      "source": "Jobicy",
+      "official_website": "https://jobicy.com/",
+      "documentation": [
+        "https://jobicy.com/jobs-rss-feed"
+      ],
+      "source_category": "general",
+      "access_method": "Public GET /api/jobs",
+      "authentication": "No key; paid direct-ATS mode not used",
+      "free_vs_paid": "Free discovery API explicitly supports aggregation/analysis",
+      "geographic_coverage": "Remote with explicit jobGeo",
+      "available_metadata": "IDs, source URL, title/company, type/level/category, HTML description, salary, expiry",
+      "rate_limits": "30 requests/s/IP documented; client conservatively spaces attempts >=1s and caches",
+      "timestamp_semantics": "pubDate is Jobicy original; retained as source publication, employer original unverified; 3h delay/7-day window",
+      "pagination": "Opaque cursor, filters preserved, 24h cursor lifetime",
+      "caching": "HTTP controls, refresh minimum; no provider fixed retention period. Known expired listings excluded",
+      "attribution": "Jobicy name/source URL retained",
+      "redistribution": "Explicit product/aggregator/AI use permitted with attribution and accurate availability",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "New connector; safe cursors/expiry; simple literal tag filter offline-tested",
+      "live_validation_status": "2026-12-24: 500 valid jobs, 5-page cap; live tag filtering unverified",
+      "evidence_urls": [
+        "https://jobicy.com/jobs-rss-feed"
+      ],
+      "blocking_conditions": "Status of old out-of-window jobs requires fresh checks; no automatic closure from rolling-feed absence"
+    },
+    {
+      "source": "We Work Remotely",
+      "official_website": "https://weworkremotely.com/",
+      "documentation": [
+        "https://weworkremotely.com/remote-job-rss-feed"
+      ],
+      "source_category": "general",
+      "access_method": "Official remote-jobs.rss GET",
+      "authentication": "No feed key",
+      "free_vs_paid": "Public feed use explicitly offered",
+      "geographic_coverage": "Remote, region strings when supplied",
+      "available_metadata": "GUID/link/title/description/pubDate and explicit extensions; missing employer remains Unknown",
+      "rate_limits": "No numeric limit verified; local 1h minimum refresh, bounded requests",
+      "timestamp_semantics": "RSS source publication only",
+      "pagination": "Single documented feed; no invented pages",
+      "caching": "HTTP controls and local refresh bound",
+      "attribution": "We Work Remotely name/original link",
+      "redistribution": "Published feed guidance permits use with backlink; no expanded rights assumed",
+      "permission_status": "public_read_local_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "New bounded UTF-8 RSS parser; DTD/entities/NUL rejected",
+      "live_validation_status": "2026-12-24: 100 valid entries",
+      "evidence_urls": [
+        "https://weworkremotely.com/remote-job-rss-feed"
+      ],
+      "blocking_conditions": "Generic HTML scraping not enabled; employer unavailable without explicit source field"
+    },
+    {
+      "source": "Berlin Startup Jobs",
+      "official_website": "https://berlinstartupjobs.com/",
+      "documentation": [
+        "https://berlinstartupjobs.com/terms-conditions-job-postings/"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "restricted",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Legacy RSS retained, restricted in new engine",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://berlinstartupjobs.com/terms-conditions-job-postings/"
+      ],
+      "blocking_conditions": "Customer posting terms do not establish third-party aggregation/cache permission"
+    },
+    {
+      "source": "Adzuna",
+      "official_website": "https://www.adzuna.com/",
+      "documentation": [
+        "https://developer.adzuna.com/overview",
+        "https://developer.adzuna.com/docs/terms_of_service"
+      ],
+      "source_category": "general",
+      "access_method": "Optional legacy search API",
+      "authentication": "App ID/key absent",
+      "free_vs_paid": "Account evaluation tier/plan restrictions",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Account limits; not guessed",
+      "timestamp_semantics": "Source ad creation not independently employer-original",
+      "pagination": "Country/page search",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Adzuna branding/source links required by plan",
+      "redistribution": "Full descriptions/derived commercial analysis need applicable licence",
+      "permission_status": "optional_credentials",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Preserved legacy connector, not auto-enabled",
+      "live_validation_status": "Not run: no credentials",
+      "evidence_urls": [
+        "https://developer.adzuna.com/overview",
+        "https://developer.adzuna.com/docs/terms_of_service"
+      ],
+      "blocking_conditions": "Configured authorized account, quota and licence review"
+    },
+    {
+      "source": "Jooble",
+      "official_website": "https://jooble.org/",
+      "documentation": [
+        "https://jooblehelpcenter.freshdesk.com/en/support/solutions/articles/60001448238-rest-api-documentation"
+      ],
+      "source_category": "general",
+      "access_method": "Optional legacy search POST (not submission)",
+      "authentication": "Country-specific key absent",
+      "free_vs_paid": "Documented free plan",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "100/day/key/country per current docs",
+      "timestamp_semantics": "updated is modification, not original publication",
+      "pagination": "Page/ResultOnPage",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "optional_credentials",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Legacy connector preserved",
+      "live_validation_status": "Not run: no credentials",
+      "evidence_urls": [
+        "https://jooblehelpcenter.freshdesk.com/en/support/solutions/articles/60001448238-rest-api-documentation"
+      ],
+      "blocking_conditions": "Regional key/terms/legacy regional behavior need review"
+    },
+    {
+      "source": "Google Programmable Search",
+      "official_website": "https://programmablesearchengine.google.com/",
+      "documentation": [
+        "https://developers.google.com/custom-search/v1/overview"
+      ],
+      "source_category": "general",
+      "access_method": "Legacy Custom Search JSON",
+      "authentication": "Key and engine ID absent",
+      "free_vs_paid": "Closed to new customers; existing customers have quota",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "100 free/day, further paid quota",
+      "timestamp_semantics": "Search recency is not publication evidence",
+      "pagination": "start/count",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "optional_credentials",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Preserved legacy only",
+      "live_validation_status": "Not run",
+      "evidence_urls": [
+        "https://developers.google.com/custom-search/v1/overview"
+      ],
+      "blocking_conditions": "Upcoming documented 2027-01-01 discontinuation; no mandatory dependency"
+    },
+    {
+      "source": "Indeed",
+      "official_website": "https://www.indeed.com/",
+      "documentation": [
+        "https://www.indeed.com/legal"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "restricted",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.indeed.com/legal"
+      ],
+      "blocking_conditions": "No approved automated extraction/partner read permission"
+    },
+    {
+      "source": "LinkedIn Jobs",
+      "official_website": "https://www.linkedin.com/jobs/",
+      "documentation": [
+        "https://www.linkedin.com/legal/user-agreement"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "restricted",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.linkedin.com/legal/user-agreement"
+      ],
+      "blocking_conditions": "Automated scraping prohibited without approved access; no partner feed"
+    },
+    {
+      "source": "StepStone",
+      "official_website": "https://www.stepstone.de/",
+      "documentation": [
+        "https://www.stepstone.de/ueber-stepstone/legal-notes/terms-and-conditions/"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.stepstone.de/ueber-stepstone/legal-notes/terms-and-conditions/"
+      ],
+      "blocking_conditions": "No bulk-read licence established; one terms URL inaccessible"
+    },
+    {
+      "source": "XING Jobs",
+      "official_website": "https://www.xing.com/jobs",
+      "documentation": [
+        "https://help.xing.com/hc/en-us/articles/31499181417885-Which-API-interfaces-does-XING-offer"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://help.xing.com/hc/en-us/articles/31499181417885-Which-API-interfaces-does-XING-offer"
+      ],
+      "blocking_conditions": "Published API is partner posting integration, not general job-export authorization"
+    },
+    {
+      "source": "Welcome to the Jungle",
+      "official_website": "https://www.welcometothejungle.com/",
+      "documentation": [
+        "https://www.welcometothejungle.com/en/pages/terms"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.welcometothejungle.com/en/pages/terms"
+      ],
+      "blocking_conditions": "Developer documentation inaccessible; no approved read agreement"
+    },
+    {
+      "source": "Wellfound",
+      "official_website": "https://wellfound.com/jobs",
+      "documentation": [
+        "https://wellfound.com/terms"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://wellfound.com/terms"
+      ],
+      "blocking_conditions": "No public collection/cache/redistribution grant verified"
+    },
+    {
+      "source": "Remote OK",
+      "official_website": "https://remoteok.com/",
+      "documentation": [
+        "https://remoteok.com/legal"
+      ],
+      "source_category": "general",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://remoteok.com/legal"
+      ],
+      "blocking_conditions": "Legal reference partly inaccessible; feed terms/reuse grant not approved"
+    },
+    {
+      "source": "Bundesagentur Jobsuche",
+      "official_website": "https://www.arbeitsagentur.de/jobsuche/",
+      "documentation": [
+        "https://www.arbeitsagentur.de/nutzungsbedingungen"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Official national/European scope; API export coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.arbeitsagentur.de/nutzungsbedingungen"
+      ],
+      "blocking_conditions": "Automation restrictions; HR-BA-XML partner agreement unavailable; no unofficial API"
+    },
+    {
+      "source": "EURES",
+      "official_website": "https://eures.europa.eu/",
+      "documentation": [
+        "https://eures.europa.eu/eures-services/help-and-support_en"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Official national/European scope; API export coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://eures.europa.eu/eures-services/help-and-support_en"
+      ],
+      "blocking_conditions": "No approved public export API; partner access not assumed"
+    },
+    {
+      "source": "Make it in Germany",
+      "official_website": "https://www.make-it-in-germany.com/en/working-in-germany/job-listings",
+      "documentation": [
+        "https://www.make-it-in-germany.com/en/working-in-germany/job-listings"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Official national/European scope; API export coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.make-it-in-germany.com/en/working-in-germany/job-listings"
+      ],
+      "blocking_conditions": "Public search is not an export grant"
+    },
+    {
+      "source": "AMS Austria",
+      "official_website": "https://www.ams.at/",
+      "documentation": [
+        "https://www.ams.at/unternehmen/service-zur-personalsuche/ams-hr-api"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Austria",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.ams.at/unternehmen/service-zur-personalsuche/ams-hr-api"
+      ],
+      "blocking_conditions": "HR-API publishes employer jobs to AMS; not a public search-export interface"
+    },
+    {
+      "source": "Swiss Job-Room",
+      "official_website": "https://www.arbeit.swiss/",
+      "documentation": [
+        "https://www.aim.arbeit.swiss/de/arbeitgebende/stellenmeldepflicht-faq"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Official national/European scope; API export coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.aim.arbeit.swiss/de/arbeitgebende/stellenmeldepflicht-faq"
+      ],
+      "blocking_conditions": "Publication API and protected early access do not grant bulk export"
+    },
+    {
+      "source": "UWV Netherlands",
+      "official_website": "https://www.werk.nl/",
+      "documentation": [
+        "https://www.werk.nl/werkgevers/"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Netherlands",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.werk.nl/werkgevers/"
+      ],
+      "blocking_conditions": "Reference inaccessible; no permitted general read API established"
+    },
+    {
+      "source": "France Travail",
+      "official_website": "https://www.francetravail.fr/",
+      "documentation": [
+        "https://francetravail.io/"
+      ],
+      "source_category": "public employment",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Official national/European scope; API export coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://francetravail.io/"
+      ],
+      "blocking_conditions": "Official API grant/credentials/current docs need direct review; no third-party tool substituted"
+    },
+    {
+      "source": "EURAXESS",
+      "official_website": "https://euraxess.ec.europa.eu/jobs",
+      "documentation": [
+        "https://euraxess.ec.europa.eu/contact-us"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://euraxess.ec.europa.eu/contact-us"
+      ],
+      "blocking_conditions": "XML import support does not establish read-export permission"
+    },
+    {
+      "source": "Academic Positions",
+      "official_website": "https://academicpositions.com/",
+      "documentation": [
+        "https://academicpositions.com/terms-and-conditions"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://academicpositions.com/terms-and-conditions"
+      ],
+      "blocking_conditions": "No approved public API/feed found in reviewed material"
+    },
+    {
+      "source": "academics.de",
+      "official_website": "https://www.academics.de/",
+      "documentation": [
+        "https://www.academics.de/agb"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.academics.de/agb"
+      ],
+      "blocking_conditions": "No export/feed approval verified"
+    },
+    {
+      "source": "DAAD PhDGermany",
+      "official_website": "https://www.daad.de/en/studying-in-germany/phd-studies-research/finding-a-phd-position/",
+      "documentation": [
+        "https://www2.daad.de/deutschland/promotion/phd/en/13306-phdgermany-database.pdf"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www2.daad.de/deutschland/promotion/phd/en/13306-phdgermany-database.pdf"
+      ],
+      "blocking_conditions": "Official RSS subscription link observed, but caching/reuse terms and live feed not reviewed; do not enable yet"
+    },
+    {
+      "source": "Helmholtz",
+      "official_website": "https://www.helmholtz.de/en/career/",
+      "documentation": [
+        "https://www.helmholtz.de/en/career/"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.helmholtz.de/en/career/"
+      ],
+      "blocking_conditions": "No approved normalized feed identified"
+    },
+    {
+      "source": "Fraunhofer",
+      "official_website": "https://www.fraunhofer.de/en/jobs-and-career.html",
+      "documentation": [
+        "https://www.fraunhofer.de/en/jobs-and-career.html"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.fraunhofer.de/en/jobs-and-career.html"
+      ],
+      "blocking_conditions": "Institution-specific interface and reuse review needed"
+    },
+    {
+      "source": "Max Planck",
+      "official_website": "https://www.mpg.de/jobboard",
+      "documentation": [
+        "https://www.mpg.de/jobboard"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.mpg.de/jobboard"
+      ],
+      "blocking_conditions": "No approved programmatic export established"
+    },
+    {
+      "source": "DLR",
+      "official_website": "https://www.dlr.de/en/careers",
+      "documentation": [
+        "https://www.dlr.de/en/careers"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.dlr.de/en/careers"
+      ],
+      "blocking_conditions": "No permitted read API approved"
+    },
+    {
+      "source": "DFKI",
+      "official_website": "https://www.dfki.de/en/web/career",
+      "documentation": [
+        "https://www.dfki.de/en/web/career"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.dfki.de/en/web/career"
+      ],
+      "blocking_conditions": "Current page/access insufficient to approve an interface"
+    },
+    {
+      "source": "Leibniz institutes",
+      "official_website": "https://www.leibniz-gemeinschaft.de/en/careers/jobs",
+      "documentation": [
+        "https://www.leibniz-gemeinschaft.de/en/careers/jobs"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.leibniz-gemeinschaft.de/en/careers/jobs"
+      ],
+      "blocking_conditions": "Institute/portal-specific permissions not established"
+    },
+    {
+      "source": "CERN",
+      "official_website": "https://careers.cern/",
+      "documentation": [
+        "https://careers.cern/"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://careers.cern/"
+      ],
+      "blocking_conditions": "Observed portal; ATS identity/reuse not approved"
+    },
+    {
+      "source": "EMBL",
+      "official_website": "https://www.embl.org/jobs/",
+      "documentation": [
+        "https://www.embl.org/jobs/"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.embl.org/jobs/"
+      ],
+      "blocking_conditions": "No permitted feed integration approved"
+    },
+    {
+      "source": "Universities",
+      "official_website": "https://jobs.ethz.ch/",
+      "documentation": [
+        "https://www.tum.de/en/about-tum/careers-and-jobs"
+      ],
+      "source_category": "academic/research",
+      "access_method": "Manual official link; no collection implemented",
+      "authentication": "No authorized API credentials configured",
+      "free_vs_paid": "Free browsing does not establish free API access",
+      "geographic_coverage": "Provider/employer dependent; API coverage unverified",
+      "available_metadata": "Not mapped to ingestion schema",
+      "rate_limits": "Unverified; no automated requests scheduled",
+      "timestamp_semantics": "Unmapped; no publication timestamp assumed",
+      "pagination": "Not implemented / not verified",
+      "caching": "No imported content cache; approval required before integration",
+      "attribution": "Official source link retained for manual access",
+      "redistribution": "No blanket grant established",
+      "permission_status": "manual_only",
+      "date_checked": "2026-12-24",
+      "implementation_status": "Manual-only / deferred",
+      "live_validation_status": "Not integrated; not live-validated",
+      "evidence_urls": [
+        "https://www.tum.de/en/about-tum/careers-and-jobs"
+      ],
+      "blocking_conditions": "University-specific portal investigations are in employer registry; no shared API or blanket licence"
+    }
+  ]
+}
