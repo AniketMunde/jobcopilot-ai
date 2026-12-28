@@ -102,10 +102,10 @@ An initial full225 run emitted traversal warnings because externally owned audit
 | Warm-profile Python peak |97,989,783bytes |79,185,135bytes;RSS unverified |
 | Automated tests |173 |225 |
 | Advisory entries/packages |88/9 |93/9;requirements unchanged |
-| Hosted checks |Four matrix jobs successful at accepted head |Pending observation;see handover entry |
+| Hosted checks |Four matrix jobs successful at accepted head |See observed handover checks below |
 | Branch |audit/phase2-official-job-discovery |audit/phase2b-coverage-optimization |
-| Commit |31cf5786e205fc33c2e826836766be3d36e36767 |Recorded at review handover |
-| Draft PR |[#2](https://github.com/AniketMunde/jobcopilot-ai/pull/2) |Recorded at review handover;must target Phase2 |
+| Commit |31cf5786e205fc33c2e826836766be3d36e36767 |Implementation `f44378d89fd0c98b21db8744e902ca3659349881` |
+| Draft PR |[#2](https://github.com/AniketMunde/jobcopilot-ai/pull/2) |[#3](https://github.com/AniketMunde/jobcopilot-ai/pull/3), draft against Phase2 |
 
 ## Acceptance and Phase3A recommendation
 
@@ -120,3 +120,20 @@ An initial full225 run emitted traversal warnings because externally owned audit
 **DEFERRED:** permission-backed additional ATS/academic/public-employment feeds, coordinated dependency upgrades/authentication/isolation, broader identity/location evidence and separately scoped ranking evaluation. No Phase3A/3B implementation, training or recalibration occurred.
 
 **NO-GO for production or claiming a broadly covered European recent-job product. Conditional GO for a separately approved, offline Phase3A evaluation project only:** freeze this measured discovery baseline, use consented/deidentified CV/job pairs with independent held-out relevance labels, report raw/calibrated legacy comparisons and keep discovery gaps/advisories explicit. That recommendation does not authorize beginning Phase3 here or enabling restricted sources.
+
+## Hosted verification and review handover (2026-12-28 UTC)
+
+Implementation commit: **`f44378d89fd0c98b21db8744e902ca3659349881`**. Draft [PR #3](https://github.com/AniketMunde/jobcopilot-ai/pull/3) targets `audit/phase2-official-job-discovery` at the accepted Phase2 commit, not main. Neither parent PR was merged. The implementation working tree was clean after commit/push; only this subsequent evidence update is documentation. Scoring, runtime requirements and original test files have no implementation diff.
+
+Both the implementation [push run52286090983](https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983) and [PR run52286237606](https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286237606) completed successfully. All four push-job logs were inspected. [Structured CI evidence](PHASE2B_CI_RESULTS.json) preserves the observed filtered log lines and individual job links.
+
+| Hosted environment | Job ID | Actual test summary | Startup probes |
+|---|---:|---|---|
+| Ubuntu Python3.10 |161697824704 |225 passed,7 warnings in4.83s |API200,Streamlit200 |
+| Ubuntu Python3.12 |161697824363 |225 passed,13 warnings in5.59s |API200,Streamlit200 |
+| Windows Python3.10 |161697823776 |225 passed,7 warnings in28.97s |API200,Streamlit200 |
+| Windows Python3.12 |161697824446 |225 passed,13 warnings in26.31s |API200,Streamlit200 |
+
+Compilation, Ruff, dependency consistency and tracked-file safety also passed in every matrix job. The hosted advisory log independently reported **93 known entries in9 packages**, actual step exit1; `continue-on-error` explains why that advisory job is green. This is not a clean dependency audit. [Advisory job](https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983/job/161697824475).
+
+Final staged safety and whitespace checks exited0; all20 JSON files present before the CI-evidence addition parsed, and all local relative documentation links resolved. No personal CV, credentials, SQLite file, public raw response body or unauthorized description dataset was staged. Source/live measurements remain the dated2026-12-24 observations; CI does not refresh live vacancy or permission evidence. The final documentation head is verified through the current draft PR checks after this handover update; it does not alter implementation results above.
