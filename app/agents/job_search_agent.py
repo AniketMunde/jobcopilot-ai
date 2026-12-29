@@ -10,7 +10,7 @@ def job_search_agent(state: AgentState) -> AgentState:
             query=state.get("query", "data analyst OR data engineer"),
             locations=state.get("locations", ["Germany", "Europe Remote"]),
             freshness_hours=state.get("freshness_hours", 24),
-            max_jobs=options.retrieval_limit,
+            max_jobs=options.scored_limit,
             options=options, experience_filter=state.get("experience_filter", "Any"),
         )
         state["discovery_statistics"] = getattr(state["jobs"], "statistics", {})

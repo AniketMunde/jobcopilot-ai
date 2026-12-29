@@ -1,0 +1,1304 @@
+{
+  "checked_at": "2026-12-24T22:32:31.156891+00:00",
+  "requests": 318,
+  "records": [
+    {
+      "id": "apple",
+      "careers_url": "https://www.apple.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.apple.com/careers/us/"
+    },
+    {
+      "id": "google",
+      "careers_url": "https://www.google.com/about/careers/applications/",
+      "status": "robots_denied",
+      "ats_links": []
+    },
+    {
+      "id": "microsoft",
+      "careers_url": "https://careers.microsoft.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "amazon",
+      "careers_url": "https://www.amazon.jobs/",
+      "status": "external_redirect_manual_review",
+      "ats_links": [],
+      "http_status": 301,
+      "inspected_url": "https://www.amazon.jobs/",
+      "redirect_url": "https://atoz.amazon/en-us/jobs/#origurl=https%3A%2F%2Fwww.amazon.jobs%2F"
+    },
+    {
+      "id": "nvidia",
+      "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.nvidia.com/en-us/about-nvidia/careers/"
+    },
+    {
+      "id": "siemens",
+      "careers_url": "https://www.siemens.com/global/en/company/jobs.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.siemens.com/en-us/company/jobs/"
+    },
+    {
+      "id": "bosch",
+      "careers_url": "https://www.bosch.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.bosch.com/careers/"
+    },
+    {
+      "id": "bmw",
+      "careers_url": "https://www.bmwgroup.jobs/",
+      "status": "external_redirect_manual_review",
+      "ats_links": [],
+      "http_status": 302,
+      "inspected_url": "https://www.bmwgroup.jobs/",
+      "redirect_url": "https://www.bmwgroup.jobs/en.html"
+    },
+    {
+      "id": "mercedes-benz",
+      "careers_url": "https://jobs.mercedes-benz.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.mercedes-benz.com/"
+    },
+    {
+      "id": "sap",
+      "careers_url": "https://jobs.sap.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.sap.com/en/"
+    },
+    {
+      "id": "infineon",
+      "careers_url": "https://www.infineon.com/careers/",
+      "status": "request_or_policy_unverified",
+      "ats_links": [],
+      "http_status": 301,
+      "inspected_url": "https://www.infineon.com/careers/"
+    },
+    {
+      "id": "deepl",
+      "careers_url": "https://www.deepl.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "DeepL",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/DeepL",
+          "board_url": "https://jobs.ashbyhq.com/DeepL"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.deepl.com/en/careers"
+    },
+    {
+      "id": "mistral",
+      "careers_url": "https://mistral.ai/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "mistral.ai",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/mistral.ai",
+          "board_url": "https://jobs.ashbyhq.com/mistral.ai"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://mistral.ai/careers/"
+    },
+    {
+      "id": "helsing",
+      "careers_url": "https://helsing.ai/jobs",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "celonis",
+      "careers_url": "https://careers.celonis.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.celonis.com/"
+    },
+    {
+      "id": "abb",
+      "careers_url": "https://careers.abb/global/en",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.abb/global/en"
+    },
+    {
+      "id": "kuka",
+      "careers_url": "https://www.kuka.com/en-de/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.kuka.com/en-de/careers"
+    },
+    {
+      "id": "dlr",
+      "careers_url": "https://www.dlr.de/en/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.dlr.de/en/careers"
+    },
+    {
+      "id": "dfki",
+      "careers_url": "https://www.dfki.de/en/web/career",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.dfki.de/en/web/career"
+    },
+    {
+      "id": "fraunhofer",
+      "careers_url": "https://www.fraunhofer.de/en/jobs-and-career.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.fraunhofer.de/en/jobs-and-career.html"
+    },
+    {
+      "id": "max-planck",
+      "careers_url": "https://www.mpg.de/jobboard",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.mpg.de/jobboard"
+    },
+    {
+      "id": "tum",
+      "careers_url": "https://www.tum.de/en/about-tum/careers-and-jobs",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.tum.de/en/about-tum/careers-and-jobs"
+    },
+    {
+      "id": "rwth",
+      "careers_url": "https://www.rwth-aachen.de/go/id/kbag/lidx/1",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.rwth-aachen.de/go/id/kbag/lidx/1"
+    },
+    {
+      "id": "kit",
+      "careers_url": "https://www.pse.kit.edu/karriere",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.kit.edu/karriere/"
+    },
+    {
+      "id": "eth",
+      "careers_url": "https://jobs.ethz.ch/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.ethz.ch/"
+    },
+    {
+      "id": "heidelberg",
+      "careers_url": "https://www.uni-heidelberg.de/en/university/working-at-heidelberg-university/job-market",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.uni-heidelberg.de/en/university/working-at-heidelberg-university/job-market"
+    },
+    {
+      "id": "linear",
+      "careers_url": "https://linear.app/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "linear",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/linear/b32de590-06ce-47d4-8994-66b936df908d/application\\",
+          "board_url": "https://jobs.ashbyhq.com/linear"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://linear.app/careers"
+    },
+    {
+      "id": "langchain",
+      "careers_url": "https://www.langchain.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "langchain",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/langchain/embed",
+          "board_url": "https://jobs.ashbyhq.com/langchain"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.langchain.com/careers"
+    },
+    {
+      "id": "elevenlabs",
+      "careers_url": "https://elevenlabs.io/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://elevenlabs.io/careers"
+    },
+    {
+      "id": "synthesia",
+      "careers_url": "https://www.synthesia.io/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.synthesia.io/careers"
+    },
+    {
+      "id": "cohere",
+      "careers_url": "https://cohere.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "cohere",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/cohere",
+          "board_url": "https://jobs.ashbyhq.com/cohere"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://cohere.com/careers"
+    },
+    {
+      "id": "openai",
+      "careers_url": "https://openai.com/careers/search/",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "anthropic",
+      "careers_url": "https://www.anthropic.com/careers/jobs",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "graphcore",
+      "careers_url": "https://www.graphcore.ai/jobs",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.graphcore.ai/jobs"
+    },
+    {
+      "id": "tenstorrent",
+      "careers_url": "https://tenstorrent.com/careers",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "cerebras",
+      "careers_url": "https://www.cerebras.ai/open-positions",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "cerebras",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/cerebras/9c7da4b8-446b-4bf2-8d07-23241590bf2e",
+          "board_url": "https://jobs.ashbyhq.com/cerebras"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.cerebras.ai/open-positions"
+    },
+    {
+      "id": "spotify",
+      "careers_url": "https://www.lifeatspotify.com/jobs",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.lifeatspotify.com/jobs"
+    },
+    {
+      "id": "monzo",
+      "careers_url": "https://monzo.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "monzo",
+          "region": "global",
+          "observed_url": "https://boards.greenhouse.io/monzo",
+          "board_url": "https://boards.greenhouse.io/monzo"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://monzo.com/careers"
+    },
+    {
+      "id": "anybotics",
+      "careers_url": "https://www.anybotics.com/about-us/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "lever",
+          "board_id": "anybotics",
+          "region": "global",
+          "observed_url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+          "board_url": "https://jobs.lever.co/anybotics"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.anybotics.com/about-us/careers/"
+    },
+    {
+      "id": "nuro",
+      "careers_url": "https://www.nuro.ai/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.nuro.ai/careers"
+    },
+    {
+      "id": "contentful",
+      "careers_url": "https://www.contentful.com/careers/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "canonical",
+      "careers_url": "https://canonical.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "canonical",
+          "region": "global",
+          "observed_url": "https://job-boards.greenhouse.io/canonical/jobs/5150422",
+          "board_url": "https://job-boards.greenhouse.io/canonical"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://canonical.com/careers"
+    },
+    {
+      "id": "datadog",
+      "careers_url": "https://careers.datadoghq.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.datadoghq.com/"
+    },
+    {
+      "id": "palantir",
+      "careers_url": "https://www.palantir.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "lever",
+          "board_id": "palantir",
+          "region": "global",
+          "observed_url": "https://jobs.lever.co/palantir/61eaa54c-e1b7-4064-afad-f7df3d48d652",
+          "board_url": "https://jobs.lever.co/palantir"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.palantir.com/careers/"
+    },
+    {
+      "id": "qonto",
+      "careers_url": "https://qonto.com/en/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "qonto",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/qonto",
+          "board_url": "https://jobs.ashbyhq.com/qonto"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://qonto.com/en/careers"
+    },
+    {
+      "id": "personio",
+      "careers_url": "https://www.personio.com/about-personio/careers/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "cloudflare",
+      "careers_url": "https://www.cloudflare.com/careers/jobs/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "cloudflare",
+          "region": "global",
+          "observed_url": "https://boards.greenhouse.io/cloudflare",
+          "board_url": "https://boards.greenhouse.io/cloudflare"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.cloudflare.com/careers/jobs/"
+    },
+    {
+      "id": "shield",
+      "careers_url": "https://shield.ai/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "lever",
+          "board_id": "shieldai",
+          "region": "global",
+          "observed_url": "https://jobs.lever.co/shieldai",
+          "board_url": "https://jobs.lever.co/shieldai"
+        },
+        {
+          "provider": "ashby",
+          "board_id": "shield",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/shield",
+          "board_url": "https://jobs.ashbyhq.com/shield"
+        },
+        {
+          "provider": "greenhouse",
+          "board_id": "aechelontechnology",
+          "region": "global",
+          "observed_url": "https://job-boards.greenhouse.io/aechelontechnology?offices%5B%5D=4042140008",
+          "board_url": "https://job-boards.greenhouse.io/aechelontechnology"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://shield.ai/careers/"
+    },
+    {
+      "id": "aleph-alpha",
+      "careers_url": "https://aleph-alpha.com/careers/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://aleph-alpha.com/careers/"
+    },
+    {
+      "id": "meta",
+      "careers_url": "https://www.metacareers.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.metacareers.com/"
+    },
+    {
+      "id": "ibm",
+      "careers_url": "https://www.ibm.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.ibm.com/careers"
+    },
+    {
+      "id": "salesforce",
+      "careers_url": "https://www.salesforce.com/company/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.salesforce.com/company/careers/?bc=HL"
+    },
+    {
+      "id": "databricks",
+      "careers_url": "https://www.databricks.com/company/careers/open-positions",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "snowflake",
+      "careers_url": "https://www.snowflake.com/en/careers/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.snowflake.com/en/careers/"
+    },
+    {
+      "id": "huggingface",
+      "careers_url": "https://huggingface.co/join-us",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://huggingface.co/JOIN-US"
+    },
+    {
+      "id": "amd",
+      "careers_url": "https://careers.amd.com/",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "intel",
+      "careers_url": "https://jobs.intel.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "qualcomm",
+      "careers_url": "https://careers.qualcomm.com/",
+      "status": "robots_denied",
+      "ats_links": []
+    },
+    {
+      "id": "nxp",
+      "careers_url": "https://www.nxp.com/company/about-nxp/careers:CAREERS",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.nxp.com/company/about-nxp/careers:CAREERS"
+    },
+    {
+      "id": "asml",
+      "careers_url": "https://www.asml.com/en/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.asml.com/en/careers"
+    },
+    {
+      "id": "arm",
+      "careers_url": "https://careers.arm.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.arm.com/"
+    },
+    {
+      "id": "stmicroelectronics",
+      "careers_url": "https://www.st.com/content/st_com/en/about/careers.html",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "texas-instruments",
+      "careers_url": "https://careers.ti.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "analog-devices",
+      "careers_url": "https://www.analog.com/en/our-company/careers.html",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "kla",
+      "careers_url": "https://www.kla.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.kla.com/careers"
+    },
+    {
+      "id": "volkswagen",
+      "careers_url": "https://www.volkswagen-karriere.de/en.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.volkswagen-karriere.de/en.html"
+    },
+    {
+      "id": "porsche",
+      "careers_url": "https://jobs.porsche.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.porsche.com/index.php?ac=start"
+    },
+    {
+      "id": "audi",
+      "careers_url": "https://www.audi.com/en/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.audi.com/en/careers-at-audidriven-by-tech-driven-by-people-17124"
+    },
+    {
+      "id": "continental",
+      "careers_url": "https://jobs.continental.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.continental.com/en/"
+    },
+    {
+      "id": "zf",
+      "careers_url": "https://jobs.zf.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.zf.com/"
+    },
+    {
+      "id": "schaeffler",
+      "careers_url": "https://jobs.schaeffler.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.schaeffler.com/"
+    },
+    {
+      "id": "valeo",
+      "careers_url": "https://www.valeo.com/en/career/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.valeo.com/en/career/"
+    },
+    {
+      "id": "cariad",
+      "careers_url": "https://cariad.technology/de/en/careers.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://cariad.technology/de/en/careers.html"
+    },
+    {
+      "id": "mobileye",
+      "careers_url": "https://careers.mobileye.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.mobileye.com/"
+    },
+    {
+      "id": "siemens-energy",
+      "careers_url": "https://jobs.siemens-energy.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "schneider-electric",
+      "careers_url": "https://www.se.com/ww/en/about-us/careers/overview.jsp",
+      "status": "request_or_policy_unverified",
+      "ats_links": [],
+      "http_status": 301,
+      "inspected_url": "https://www.se.com/ww/en/about-us/careers/overview.jsp"
+    },
+    {
+      "id": "festo",
+      "careers_url": "https://www.festo.com/group/en/cms/10171.htm",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "beckhoff",
+      "careers_url": "https://www.beckhoff.com/en-en/company/job-opportunities/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.beckhoff.com/en-en/company/job-opportunities/"
+    },
+    {
+      "id": "phoenix-contact",
+      "careers_url": "https://www.phoenixcontact.com/en-pc/career",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "trumpf",
+      "careers_url": "https://www.trumpf.com/en_INT/career/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.trumpf.com/en_INT/career/"
+    },
+    {
+      "id": "zeiss",
+      "careers_url": "https://www.zeiss.com/corporate/en/careers.html",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.zeiss.com/corporate/en/careers.html"
+    },
+    {
+      "id": "rohde-schwarz",
+      "careers_url": "https://www.rohde-schwarz.com/career/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.rohde-schwarz.com/de/karriere/career-overview/career-overview_257552.html"
+    },
+    {
+      "id": "honeywell",
+      "careers_url": "https://careers.honeywell.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "agile-robots",
+      "careers_url": "https://www.agile-robots.com/en/career/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.agile-robots.com/en/career/"
+    },
+    {
+      "id": "neura-robotics",
+      "careers_url": "https://neura-robotics.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.neura-robotics.com/"
+    },
+    {
+      "id": "universal-robots",
+      "careers_url": "https://www.universal-robots.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.universal-robots.com/about-us/careers/"
+    },
+    {
+      "id": "boston-dynamics",
+      "careers_url": "https://bostondynamics.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://bostondynamics.com/careers/"
+    },
+    {
+      "id": "intrinsic",
+      "careers_url": "https://www.intrinsic.ai/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "intrinsicrobotics",
+          "region": "global",
+          "observed_url": "https://boards.greenhouse.io/intrinsicrobotics/jobs/4215463004?gh_jid=4215463004",
+          "board_url": "https://boards.greenhouse.io/intrinsicrobotics"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.intrinsic.ai/careers"
+    },
+    {
+      "id": "quantum-systems",
+      "careers_url": "https://quantum-systems.com/career/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://quantum-systems.com/career-at-quantum-systems/"
+    },
+    {
+      "id": "exotec",
+      "careers_url": "https://www.exotec.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.exotec.com/en"
+    },
+    {
+      "id": "pal-robotics",
+      "careers_url": "https://pal-robotics.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://pal-robotics.com/who-we-are/careers/"
+    },
+    {
+      "id": "zalando",
+      "careers_url": "https://jobs.zalando.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.zalando.com/en"
+    },
+    {
+      "id": "delivery-hero",
+      "careers_url": "https://careers.deliveryhero.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.deliveryhero.com/"
+    },
+    {
+      "id": "n26",
+      "careers_url": "https://n26.com/en-eu/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "n26",
+          "region": "global",
+          "observed_url": "https://boards.greenhouse.io/embed/job_board/js?for=n26",
+          "board_url": "https://boards.greenhouse.io/n26"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://n26.com/en-eu/careers"
+    },
+    {
+      "id": "revolut",
+      "careers_url": "https://www.revolut.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.revolut.com/careers/"
+    },
+    {
+      "id": "gitlab",
+      "careers_url": "https://about.gitlab.com/jobs/all-jobs/",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "greenhouse",
+          "board_id": "gitlabcrm",
+          "region": "global",
+          "observed_url": "https://job-boards.greenhouse.io/gitlabcrm/jobs/8099335002",
+          "board_url": "https://job-boards.greenhouse.io/gitlabcrm"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://about.gitlab.com/jobs/all-jobs/"
+    },
+    {
+      "id": "jetbrains",
+      "careers_url": "https://www.jetbrains.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.jetbrains.com/careers/"
+    },
+    {
+      "id": "elastic",
+      "careers_url": "https://jobs.elastic.co/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://jobs.elastic.co/"
+    },
+    {
+      "id": "commercetools",
+      "careers_url": "https://commercetools.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://commercetools.com/careers"
+    },
+    {
+      "id": "teamviewer",
+      "careers_url": "https://www.teamviewer.com/en/global/company/careers/",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "flix",
+      "careers_url": "https://www.flix.careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.flix.careers/"
+    },
+    {
+      "id": "siemens-healthineers",
+      "careers_url": "https://jobs.siemens-healthineers.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "philips",
+      "careers_url": "https://www.careers.philips.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "roche",
+      "careers_url": "https://careers.roche.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.roche.com/global/en"
+    },
+    {
+      "id": "bayer",
+      "careers_url": "https://www.bayer.com/en/career",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "merck",
+      "careers_url": "https://www.merckgroup.com/en/careers.html",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "medtronic",
+      "careers_url": "https://jobs.medtronic.com/",
+      "status": "request_or_policy_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "b-braun",
+      "careers_url": "https://www.bbraun.com/en/career.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.bbraun.com/en.html"
+    },
+    {
+      "id": "fresenius",
+      "careers_url": "https://www.fresenius.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.fresenius.com/Careers"
+    },
+    {
+      "id": "biontech",
+      "careers_url": "https://www.biontech.com/int/en/home/careers.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.biontech.com/int/en/home/careers.html"
+    },
+    {
+      "id": "boehringer",
+      "careers_url": "https://careers.boehringer-ingelheim.com/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "corti",
+      "careers_url": "https://corti.ai/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://corti.ai/careers"
+    },
+    {
+      "id": "helmholtz",
+      "careers_url": "https://www.helmholtz.de/en/career/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.helmholtz.de/en/career/"
+    },
+    {
+      "id": "leibniz",
+      "careers_url": "https://www.leibniz-gemeinschaft.de/en/careers/jobs",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.leibniz-gemeinschaft.de/en/careers/jobs"
+    },
+    {
+      "id": "juelich",
+      "careers_url": "https://www.fz-juelich.de/en/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.fz-juelich.de/en/careers"
+    },
+    {
+      "id": "cern",
+      "careers_url": "https://careers.cern/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.cern/"
+    },
+    {
+      "id": "embl",
+      "careers_url": "https://www.embl.org/jobs/",
+      "status": "external_redirect_manual_review",
+      "ats_links": [],
+      "http_status": 302,
+      "inspected_url": "https://www.embl.org/jobs/",
+      "redirect_url": "https://embl.wd103.myworkdayjobs.com/EMBL"
+    },
+    {
+      "id": "lmu",
+      "careers_url": "https://www.lmu.de/en/about-lmu/working-at-lmu/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.lmu.de/en/about-lmu/working-at-lmu/"
+    },
+    {
+      "id": "tuebingen",
+      "careers_url": "https://uni-tuebingen.de/en/university/job-vacancies/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://uni-tuebingen.de/en/university/job-vacancies/"
+    },
+    {
+      "id": "stuttgart",
+      "careers_url": "https://www.uni-stuttgart.de/en/university/careers/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.uni-stuttgart.de/en/university/careers/"
+    },
+    {
+      "id": "tu-berlin",
+      "careers_url": "https://www.tu.berlin/en/working-at-tu-berlin/job-vacancies",
+      "status": "http_403",
+      "ats_links": [],
+      "http_status": 403,
+      "inspected_url": "https://www.tu.berlin/en/working-at-tu-berlin/job-vacancies"
+    },
+    {
+      "id": "tu-dresden",
+      "careers_url": "https://tu-dresden.de/stellenausschreibung",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://tu-dresden.de/tu-dresden/arbeiten-an-der-tud/stellenangebote/"
+    },
+    {
+      "id": "bonn",
+      "careers_url": "https://www.uni-bonn.de/en/university/working-at-the-university",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.uni-bonn.de/en/university/working-at-the-university"
+    },
+    {
+      "id": "freiburg",
+      "careers_url": "https://uni-freiburg.de/university/jobs/",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://uni-freiburg.de/university/jobs/"
+    },
+    {
+      "id": "leipzig",
+      "careers_url": "https://www.uni-leipzig.de/en/university/working-at-leipzig-university/job-opportunities",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.uni-leipzig.de/en/university/working-at-leipzig-university/job-opportunities"
+    },
+    {
+      "id": "saarland",
+      "careers_url": "https://www.uni-saarland.de/en/administration/jobs.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.uni-saarland.de/en/administration/jobs.html"
+    },
+    {
+      "id": "hpi",
+      "careers_url": "https://hpi.de/en/career.html",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://hpi.de/en/career/"
+    },
+    {
+      "id": "epfl",
+      "careers_url": "https://www.epfl.ch/about/working/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.epfl.ch/about/working/"
+    },
+    {
+      "id": "tu-delft",
+      "careers_url": "https://www.tudelft.nl/en/about-tu-delft/working-at-tu-delft",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.tudelft.nl/en/about-tu-delft/working-at-tu-delft"
+    },
+    {
+      "id": "allianz",
+      "careers_url": "https://careers.allianz.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.allianz.com/global/en"
+    },
+    {
+      "id": "munich-re",
+      "careers_url": "https://www.munichre.com/en/careers.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.munichre.com/en/munichre"
+    },
+    {
+      "id": "swiss-re",
+      "careers_url": "https://careers.swissre.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.swissre.com/"
+    },
+    {
+      "id": "deutsche-bank",
+      "careers_url": "https://careers.db.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.db.com/"
+    },
+    {
+      "id": "commerzbank",
+      "careers_url": "https://www.commerzbank.de/group/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.commerzbank.de/group/careers/"
+    },
+    {
+      "id": "ing",
+      "careers_url": "https://www.ing.jobs/",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "deutsche-boerse",
+      "careers_url": "https://careers.deutsche-boerse.com/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.deutsche-boerse.com/"
+    },
+    {
+      "id": "accenture",
+      "careers_url": "https://www.accenture.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.accenture.com/de-de/careers?country=DE"
+    },
+    {
+      "id": "deloitte",
+      "careers_url": "https://www.deloitte.com/de/de/careers.html",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.deloitte.com/de/de/careers.html"
+    },
+    {
+      "id": "pwc",
+      "careers_url": "https://www.pwc.de/en/careers.html",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.pwc.de/en/careers.html"
+    },
+    {
+      "id": "capgemini",
+      "careers_url": "https://www.capgemini.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.capgemini.com/careers/"
+    },
+    {
+      "id": "nexthink",
+      "careers_url": "https://www.nexthink.com/careers",
+      "status": "robots_unverified",
+      "ats_links": []
+    },
+    {
+      "id": "leanix",
+      "careers_url": "https://www.leanix.net/en/company/careers",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.leanix.net/en/company/careers"
+    },
+    {
+      "id": "enpal",
+      "careers_url": "https://www.enpal.de/karriere",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.enpal.de/karriere"
+    },
+    {
+      "id": "gitguardian",
+      "careers_url": "https://www.gitguardian.com/careers",
+      "status": "http_403",
+      "ats_links": [],
+      "http_status": 403,
+      "inspected_url": "https://www.gitguardian.com/careers"
+    },
+    {
+      "id": "isar-aerospace",
+      "careers_url": "https://www.isaraerospace.com/careers",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://isaraerospace.com/careers"
+    },
+    {
+      "id": "blacklane",
+      "careers_url": "https://www.blacklane.com/en/career/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.blacklane.com/en/career/"
+    },
+    {
+      "id": "sennder",
+      "careers_url": "https://www.sennder.com/careers",
+      "status": "http_404",
+      "ats_links": [],
+      "http_status": 404,
+      "inspected_url": "https://www.sennder.com/careers"
+    },
+    {
+      "id": "forto",
+      "careers_url": "https://forto.com/en/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://careers.forto.com/"
+    },
+    {
+      "id": "applied-intuition",
+      "careers_url": "https://www.appliedintuition.com/careers",
+      "status": "inspected_public_career_page",
+      "ats_links": [
+        {
+          "provider": "ashby",
+          "board_id": "applied",
+          "region": "global",
+          "observed_url": "https://jobs.ashbyhq.com/applied/306f7bf2-12a5-489d-bd7a-f5a4e4185e7e\\",
+          "board_url": "https://jobs.ashbyhq.com/applied"
+        }
+      ],
+      "http_status": 200,
+      "inspected_url": "https://www.appliedintuition.com/careers"
+    },
+    {
+      "id": "anduril",
+      "careers_url": "https://www.anduril.com/careers/",
+      "status": "inspected_public_career_page",
+      "ats_links": [],
+      "http_status": 200,
+      "inspected_url": "https://www.anduril.com/careers"
+    }
+  ],
+  "scope": "Career-page status and literal ATS relationships only; no jobs/descriptions collected; no automatic enablement"
+}

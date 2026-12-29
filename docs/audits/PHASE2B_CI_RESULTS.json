@@ -1,0 +1,111 @@
+{
+  "observed_date_utc": "2026-12-28",
+  "implementation_commit": "f44378d89fd0c98b21db8744e902ca3659349881",
+  "branch": "audit/phase2b-coverage-optimization",
+  "pull_request": "https://github.com/AniketMunde/jobcopilot-ai/pull/3",
+  "base": "audit/phase2-official-job-discovery",
+  "base_commit": "31cf5786e205fc33c2e826836766be3d36e36767",
+  "push_run": 52286090983,
+  "pull_request_run": 52286237606,
+  "jobs": [
+    {
+      "id": 161697823776,
+      "name": "checks (windows-latest, 3.10)",
+      "conclusion": "success",
+      "url": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983/job/161697823776",
+      "observed_log_lines": [
+        "2026-12-28T11:34:00.2175475Z All checks passed!",
+        "2026-12-28T11:34:01.2600940Z No broken requirements found.",
+        "2026-12-28T11:34:01.4133026Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-28T11:34:30.9704319Z 225 passed, 7 warnings in 28.97s",
+        "2026-12-28T11:34:35.1750695Z api: GET /health -> 200",
+        "2026-12-28T11:34:36.3969187Z streamlit: GET /_stcore/health -> 200"
+      ]
+    },
+    {
+      "id": 161697824363,
+      "name": "checks (ubuntu-latest, 3.12)",
+      "conclusion": "success",
+      "url": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983/job/161697824363",
+      "observed_log_lines": [
+        "2026-12-28T11:32:49.2385947Z All checks passed!",
+        "2026-12-28T11:32:49.4583879Z No broken requirements found.",
+        "2026-12-28T11:32:49.5162914Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-28T11:32:56.0981729Z 225 passed, 13 warnings in 5.59s",
+        "2026-12-28T11:32:58.2120438Z api: GET /health -> 200",
+        "2026-12-28T11:32:58.8279327Z streamlit: GET /_stcore/health -> 200"
+      ]
+    },
+    {
+      "id": 161697824446,
+      "name": "checks (windows-latest, 3.12)",
+      "conclusion": "success",
+      "url": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983/job/161697824446",
+      "observed_log_lines": [
+        "2026-12-28T11:33:29.8734374Z All checks passed!",
+        "2026-12-28T11:33:30.3357186Z No broken requirements found.",
+        "2026-12-28T11:33:30.4571618Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-28T11:33:57.5692622Z 225 passed, 13 warnings in 26.31s",
+        "2026-12-28T11:34:02.1069149Z api: GET /health -> 200",
+        "2026-12-28T11:34:03.3137169Z streamlit: GET /_stcore/health -> 200"
+      ]
+    },
+    {
+      "id": 161697824704,
+      "name": "checks (ubuntu-latest, 3.10)",
+      "conclusion": "success",
+      "url": "https://github.com/AniketMunde/jobcopilot-ai/actions/runs/52286090983/job/161697824704",
+      "observed_log_lines": [
+        "2026-12-28T11:33:10.8267135Z All checks passed!",
+        "2026-12-28T11:33:11.4091240Z No broken requirements found.",
+        "2026-12-28T11:33:11.4845943Z Tracked-file safety checks passed (limited patterns; not a complete secret scan).",
+        "2026-12-28T11:33:16.6344445Z 225 passed, 7 warnings in 4.83s",
+        "2026-12-28T11:33:18.7184770Z api: GET /health -> 200",
+        "2026-12-28T11:33:19.2872897Z streamlit: GET /_stcore/health -> 200"
+      ]
+    }
+  ],
+  "pr_job_conclusions": [
+    {
+      "id": 161698314527,
+      "name": "dependency-report",
+      "conclusion": "success"
+    },
+    {
+      "id": 161698314863,
+      "name": "checks (ubuntu-latest, 3.12)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161698314961,
+      "name": "checks (windows-latest, 3.10)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161698315045,
+      "name": "checks (ubuntu-latest, 3.10)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161698315118,
+      "name": "checks (windows-latest, 3.12)",
+      "conclusion": "success"
+    }
+  ],
+  "advisory": {
+    "job_id": 161697824475,
+    "reported_entries": 93,
+    "packages": 9,
+    "step_exit_code": 1,
+    "nonblocking": true,
+    "observed_log_lines": [
+      "2026-12-28T11:32:58.3326675Z Found 93 known vulnerabilities in 9 packages",
+      "2026-12-28T11:32:58.3774554Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  "limits": [
+    "Full raw install/job logs not committed; filtered observed check lines only",
+    "Advisory failure is not a clean dependency-security result",
+    "Later handover documentation commits are checked separately by the current PR head"
+  ]
+}

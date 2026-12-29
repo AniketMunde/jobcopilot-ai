@@ -141,6 +141,17 @@ def employers():
     return load_registry()
 
 
+@app.post("/sources/sync")
+def synchronize_sources(req: DiscoveryRequest):
+    options = req.options.model_copy(update={"action":"sync","freshness_mode":"available"})
+    return discover(req.model_copy(update={"query":"*","locations":[],"options":options}))
+
+
+@app.post("/catalog/search")
+def search_persisted_catalog(req: DiscoveryRequest):
+    return discover(req.model_copy(update={"options":req.options.model_copy(update={"action":"catalog_only"})}))
+
+
 @app.get("/catalog/jobs")
 def catalog_jobs(limit: int = Query(50, ge=1, le=100), employer_id: str | None = None):
     return Catalog().list_jobs(limit, employer_id)

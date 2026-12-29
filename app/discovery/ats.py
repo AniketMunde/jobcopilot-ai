@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import html
+import re
+from threading import local
 from time import perf_counter
 from urllib.parse import urlsplit, quote
 from bs4 import BeautifulSoup
@@ -13,11 +15,21 @@ from app.utils.datetime_utils import parse_datetime
 from app.utils.job_filters import validated_url, canonical_url
 
 
+_HTML_PROFILE = local()
+
+
+def html_milliseconds():
+    return getattr(_HTML_PROFILE,"milliseconds",0.0)
+
+
 def plain_text(value):
+    started = perf_counter()
     soup = BeautifulSoup(html.unescape(str(value or "")), "html.parser")
     for tag in soup(["script", "style", "iframe", "form", "noscript"]):
         tag.decompose()
-    return soup.get_text(" ", strip=True)
+    result = soup.get_text(" ", strip=True)
+    _HTML_PROFILE.milliseconds = html_milliseconds()+(perf_counter()-started)*1000
+    return result
 
 
 def stable_id(provider, employer_id, external_id):
@@ -39,7 +51,12 @@ def official_link(value, employer):
     return ""
 
 
-def parse_posting(provider: str, item: dict, employer: Employer) -> JobPosting | None:
+def cheap_text(value):
+    # A conservative prefilter only. Final descriptions always use the sanitizer.
+    return html.unescape(re.sub(r"<[^>]*>", " ", str(value or "")))
+
+
+def parse_posting(provider: str, item: dict, employer: Employer, text_parser=plain_text) -> JobPosting | None:
     if not isinstance(item, dict):
         raise ValueError("Posting must be an object")
     if provider == "ashby" and item.get("isListed") is not True:
@@ -74,7 +91,7 @@ def parse_posting(provider: str, item: dict, employer: Employer) -> JobPosting |
             if isinstance(value, dict) and value.get("name"):
                 locations.append(JobLocation(name=value["name"], city=value.get("city"),
                     country_code=value.get("country_code"), region=value.get("region")))
-        description = plain_text(item.get("content"))
+        description = text_parser(item.get("content"))
         original = parse_datetime(item.get("first_published"))
         updated = parse_datetime(item.get("updated_at"))
         if original:
@@ -93,7 +110,7 @@ def parse_posting(provider: str, item: dict, employer: Employer) -> JobPosting |
         workplace = {"remote": "remote", "hybrid": "hybrid", "on-site": "onsite", "onsite": "onsite"}.get(item.get("workplaceType"))
         sections = [item.get("descriptionPlain") or item.get("description"), item.get("additionalPlain") or item.get("additional")]
         sections += [(x.get("text", "") + " " + x.get("content", "")) for x in item.get("lists", []) if isinstance(x, dict)]
-        description = plain_text(" ".join(str(x) for x in sections if x))
+        description = text_parser(" ".join(str(x) for x in sections if x))
         salary = item.get("salaryRange") or {}
         # createdAt is creation in Lever, not documented original publication.
         created = parse_datetime(item.get("createdAt"))
@@ -114,12 +131,20 @@ def parse_posting(provider: str, item: dict, employer: Employer) -> JobPosting |
         last_published = parse_datetime(item.get("publishedAt"))
         if last_published:
             provenance["last_published_at"] = "ashby.publishedAt (last publication, may be a repost)"
-        description = plain_text(item.get("descriptionPlain") or item.get("descriptionHtml"))
+        description = text_parser(item.get("descriptionPlain") or item.get("descriptionHtml"))
         salary = item.get("compensation") or {}
     if not isinstance(salary, dict):
         raise ValueError("Invalid salary metadata")
     unique_locations = {loc.model_dump_json(): loc for loc in locations}
     locations = list(unique_locations.values())
+    if workplace is None:
+        label = "; ".join(location.name for location in locations)
+        if re.search(r"\bhybrid\b",label,re.I):
+            workplace = "hybrid"
+        elif re.search(r"\b(remote|home[ -]based)\b",label,re.I):
+            workplace = "remote"
+        elif re.search(r"\bon[ -]?site\b",label,re.I):
+            workplace = "onsite"
     external = str(external)
     return JobPosting(
         id=stable_id(provider, employer.id, external), provider_job_id=external, employer_id=employer.id,
@@ -146,76 +171,110 @@ class OfficialConnector:
         self.employer = employer
         self.name = f"{employer.provider}:{employer.id}"
 
-    def fetch(self, client: PublicClient, options) -> BoardBatch:
-        employer = self.employer
-        start = perf_counter()
-        diagnostic = SourceResult(source=self.name, provider=employer.provider or "unknown", employer_id=employer.id)
-        jobs = []
-        if employer.policy_status in {"restricted", "manual_only", "unverified"} or employer.provider == "ashby":
-            diagnostic.status, diagnostic.reason = "restricted", "source_policy_not_approved"
-            return BoardBatch(jobs=jobs, diagnostic=diagnostic)
-        if not employer.enabled:
-            diagnostic.status, diagnostic.reason = "disabled", "employer_disabled"
-            return BoardBatch(jobs=jobs, diagnostic=diagnostic)
-        provider = employer.provider
+    def _records(self, client, options):
+        employer, diagnostic = self.employer, self._diagnostic
         token = quote(employer.board_id, safe="")
-        endpoint = (f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true" if provider == "greenhouse"
+        endpoint = (f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true" if employer.provider == "greenhouse"
                     else f"https://{'api.eu.lever.co' if employer.region == 'eu' else 'api.lever.co'}/v0/postings/{token}")
-        cached = []
-        try:
-            client.check_robots(endpoint)
-            for page in range(options.max_pages):
-                url = endpoint if provider == "greenhouse" else endpoint + f"?mode=json&limit=100&skip={page*100}"
-                payload = client.get_json(url)
-                cached.append(payload.cached)
-                diagnostic.fetched_at = min(diagnostic.fetched_at, payload.fetched_at) if diagnostic.fetched_at else payload.fetched_at
-                data = payload.data
-                if provider == "greenhouse":
-                    if not isinstance(data, dict) or not isinstance(data.get("jobs"), list):
-                        raise RetrievalError("failed", "schema_changed")
-                    items = data["jobs"]
-                else:
-                    if not isinstance(data, list):
-                        raise RetrievalError("failed", "schema_changed")
-                    items = data
-                diagnostic.received += len(items)
-                malformed = 0
-                for item in items:
-                    if len(jobs) >= options.per_board_limit:
-                        raise RetrievalError("partial", "board_record_budget")
-                    try:
-                        job = parse_posting(provider, item, employer)
-                        if job:
-                            jobs.append(job)
-                    except (ValueError, TypeError, KeyError, AttributeError):
-                        malformed += 1
-                diagnostic.rejected += malformed
-                if malformed:
-                    diagnostic.reason = "malformed_records"
-                if provider == "greenhouse":
-                    total = data.get("meta", {}).get("total")
-                    diagnostic.complete = (total is None or total == len(items)) and not malformed
-                    break
-                if len(items) < 100:
-                    diagnostic.complete = diagnostic.rejected == 0
-                    break
-                if len(jobs) >= options.per_board_limit:
-                    raise RetrievalError("partial", "board_record_budget")
-            if not diagnostic.complete:
-                diagnostic.status = "partial"
-                if diagnostic.reason == "no_matching_jobs":
-                    diagnostic.reason = "pagination_or_schema_incomplete"
+        client.check_robots(endpoint)
+        for page in range(options.max_pages):
+            url = endpoint if employer.provider == "greenhouse" else endpoint + f"?mode=json&limit=100&skip={page*100}"
+            payload = client.get_json(url)
+            diagnostic.from_cache = diagnostic.from_cache or payload.cached
+            diagnostic.fetched_at = min(diagnostic.fetched_at,payload.fetched_at) if diagnostic.fetched_at else payload.fetched_at
+            data = payload.data
+            if employer.provider == "greenhouse":
+                if not isinstance(data,dict) or not isinstance(data.get("jobs"),list):
+                    raise RetrievalError("failed","schema_changed")
+                items = data["jobs"]
+                self._envelope_complete = data.get("meta",{}).get("total",len(items)) == len(items)
             else:
-                diagnostic.status = "successful" if jobs else "empty"
-                diagnostic.reason = "public_board_snapshot" if jobs else "valid_empty_board"
+                if not isinstance(data,list):
+                    raise RetrievalError("failed","schema_changed")
+                items = data
+                self._envelope_complete = True
+            diagnostic.received += len(items)
+            self._more_pages = employer.provider == "lever" and len(items) == 100
+            for position,item in enumerate(items):
+                self._raw_remaining = len(items)-position-1
+                yield item
+            if not self._more_pages:
+                return
+        raise RetrievalError("partial","pagination_limit")
+
+    def fetch(self, client: PublicClient, options) -> BoardBatch:
+        start = perf_counter()
+        html_start = html_milliseconds()
+        employer = self.employer
+        if not hasattr(self,"_diagnostic"):
+            self._diagnostic = SourceResult(source=self.name,provider=employer.provider or "unknown",employer_id=employer.id)
+            self._jobs = []
+            self._done = False
+            self.can_resume = False
+            self._raw_remaining = 0
+            self._more_pages = False
+            self._envelope_complete = True
+        diagnostic = self._diagnostic
+        if employer.policy_status in {"restricted","manual_only","unverified"} or employer.provider == "ashby":
+            diagnostic.status,diagnostic.reason = "restricted","source_policy_not_approved"
+            return BoardBatch(jobs=[],diagnostic=diagnostic)
+        if not employer.enabled:
+            diagnostic.status,diagnostic.reason = "disabled","employer_disabled"
+            return BoardBatch(jobs=[],diagnostic=diagnostic)
+        if not hasattr(self,"_stream"):
+            self._stream = self._records(client,options)
+        else:
+            diagnostic.continuations += 1
+        try:
+            while len(self._jobs) < options.per_board_limit and not self._done:
+                try:
+                    item = next(self._stream)
+                except StopIteration:
+                    self._done = True
+                    break
+                diagnostic.scanned += 1
+                if diagnostic.scanned > options.raw_scan_limit:
+                    raise RetrievalError("partial","raw_scan_limit")
+                normalize_started = perf_counter()
+                try:
+                    predicate = getattr(self,"prefilter",None)
+                    if predicate and not predicate(item):
+                        diagnostic.prefiltered += 1
+                    else:
+                        job = parse_posting(employer.provider,item,employer)
+                        if job:
+                            self._jobs.append(job)
+                            diagnostic.normalized += 1
+                except (ValueError,TypeError,KeyError,AttributeError):
+                    diagnostic.rejected += 1
+                finally:
+                    diagnostic.normalization_ms += (perf_counter()-normalize_started)*1000
+                if self._raw_remaining == 0 and not self._more_pages:
+                    self._done = True
+            self.can_resume = not self._done
+            diagnostic.complete = self._done and self._envelope_complete and not diagnostic.rejected and not diagnostic.prefiltered
+            if not self._done:
+                diagnostic.status,diagnostic.reason = "partial","board_record_budget"
+            elif diagnostic.rejected or not self._envelope_complete:
+                diagnostic.status,diagnostic.reason = "partial","malformed_records"
+            elif diagnostic.prefiltered:
+                diagnostic.status,diagnostic.reason = "successful","query_scoped_snapshot"
+            else:
+                diagnostic.status = "successful" if self._jobs else "empty"
+                diagnostic.reason = "public_board_snapshot" if self._jobs else "valid_empty_board"
         except RetrievalError as exc:
-            diagnostic.status = "partial" if jobs and exc.status not in {"restricted"} else exc.status
-            diagnostic.reason = exc.reason
-            diagnostic.retry_after_seconds = exc.retry_after
+            self.can_resume = False
+            diagnostic.complete = False
+            diagnostic.status = "partial" if self._jobs and exc.status != "restricted" else exc.status
+            diagnostic.reason,diagnostic.retry_after_seconds = exc.reason,exc.retry_after
         except Exception:
-            diagnostic.status = "partial" if jobs else "failed"
-            diagnostic.reason = "source_error"
-        diagnostic.requests, diagnostic.cache_hits = client.requests, client.cache_hits
-        diagnostic.from_cache = any(cached)
-        diagnostic.elapsed_ms = round((perf_counter() - start) * 1000)
-        return BoardBatch(jobs=jobs, diagnostic=diagnostic)
+            self.can_resume = False
+            diagnostic.complete = False
+            diagnostic.status,diagnostic.reason = ("partial" if self._jobs else "failed"),"source_error"
+        diagnostic.requests,diagnostic.cache_hits = client.requests,client.cache_hits
+        diagnostic.network_ms,diagnostic.json_decode_ms = client.network_ms,client.json_decode_ms
+        diagnostic.html_parse_ms += html_milliseconds()-html_start
+        diagnostic.elapsed_ms += round((perf_counter()-start)*1000)
+        if not self.can_resume:
+            self._stream.close()
+        return BoardBatch(jobs=list(self._jobs),diagnostic=diagnostic.model_copy(deep=True))

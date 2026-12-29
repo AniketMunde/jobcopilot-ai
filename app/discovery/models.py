@@ -29,6 +29,7 @@ class Employer(BaseModel):
     policy_evidence_url: str | None = None
     notes: str = ""
     closure_policy: Literal["never", "two_complete_snapshots"] = "never"
+    priority: int = Field(default=0, ge=0, le=10)
 
     @field_validator("careers_url", "evidence_url", "observed_board_url", "policy_evidence_url")
     @classmethod
@@ -72,10 +73,24 @@ class Employer(BaseModel):
 class DiscoveryOptions(BaseModel):
     model_config = ConfigDict(extra="forbid")
     mode: Literal["employer_first", "legacy"] = "employer_first"
-    employer_ids: list[str] = Field(default_factory=list, max_length=100)
-    providers: list[Provider] = Field(default_factory=list)
+    employer_ids: list[str] = Field(default_factory=list, max_length=200)
+    providers: list[Provider] = Field(default_factory=list, max_length=3)
     official_only: bool = True
     include_aggregators: bool = False
+    action: Literal["refresh_search", "catalog_only", "sync"] = "refresh_search"
+    source_scope: Literal["official", "free", "both"] = "official"
+    free_sources: list[Literal["arbeitnow", "remotive", "jobicy", "wwr"]] = Field(default_factory=lambda: ["arbeitnow", "remotive"], max_length=4)
+    industries: list[str] = Field(default_factory=list, max_length=30)
+    categories: list[str] = Field(default_factory=list, max_length=20)
+    countries: list[str] = Field(default_factory=list, max_length=20)
+    cities: list[str] = Field(default_factory=list, max_length=20)
+    remote_scope: Literal["any", "worldwide", "europe", "germany", "unknown"] = "any"
+    considered_limit: int = Field(default=10000, ge=1, le=20000)
+    scored_limit: int = Field(default=200, ge=1, le=2000)
+    source_minimum: int = Field(default=1, ge=1, le=100)
+    max_source_fraction: float = Field(default=0.6, ge=0.1, le=1)
+    raw_scan_limit: int = Field(default=20000, ge=100, le=100000)
+    response_budget_mb: int = Field(default=64, ge=1, le=128)
     role_phrases: list[str] = Field(default_factory=list, max_length=20)
     required_skills: list[str] = Field(default_factory=list, max_length=30)
     employment_types: list[str] = Field(default_factory=list, max_length=10)
@@ -91,11 +106,18 @@ class DiscoveryOptions(BaseModel):
     cache_ttl_seconds: int = Field(default=3600, ge=60, le=86400)
     max_retries: int = Field(default=1, ge=0, le=3)
 
-    @field_validator("role_phrases", "required_skills", "employment_types", "employer_ids")
+    @field_validator("role_phrases", "required_skills", "employment_types", "employer_ids", "countries", "cities", "categories", "industries")
     @classmethod
     def bounded_terms(cls, values):
         if any(not v.strip() or len(v) > 200 for v in values):
             raise ValueError("Search values must be nonempty and at most 200 characters")
+        return values
+
+    @field_validator("free_sources","providers","employer_ids")
+    @classmethod
+    def unique_selections(cls,values):
+        if len(values)!=len(set(values)):
+            raise ValueError("Selections must be unique")
         return values
 
 
@@ -117,6 +139,14 @@ class SourceResult(BaseModel):
     from_cache: bool = False
     fetched_at: datetime | None = None
     retry_after_seconds: float | None = None
+    scanned: int = 0
+    prefiltered: int = 0
+    normalized: int = 0
+    continuations: int = 0
+    network_ms: float = 0
+    json_decode_ms: float = 0
+    html_parse_ms: float = 0
+    normalization_ms: float = 0
 
 
 class BoardBatch(BaseModel):

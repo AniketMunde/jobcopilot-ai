@@ -1,60 +1,36 @@
-# Actual architecture after Phase 2
+# Actual local architecture
 
-Streamlit and FastAPI share Python services; the UI does not call FastAPI over HTTP. One installation-wide SQLite database holds the existing tracker plus an additive catalog. All servers remain local-only. No tenant isolation/authentication was added.
+Phase 2B keeps FastAPI, Streamlit, SQLite and optional local CPU models. Streamlit calls Python services directly; it does not require the API. There is no public multiuser authentication, tenant isolation, scheduler, external LLM drafting backend, automated application or recruiter messaging.
 
-```mermaid
-flowchart TD
-  UI[Streamlit] --> Workflow[Sequential analysis workflow]
-  API[FastAPI] --> Workflow
-  API --> Discovery[Employer-first discovery]
-  Workflow --> CV[Local resume parsing]
-  Workflow --> Discovery
-  Registry[Validated employer JSON] --> Discovery
-  Discovery --> Transport[Bounded approved public GETs]
-  Transport --> Providers[Greenhouse / Lever / optional public feeds]
-  Discovery --> Catalog[SQLite catalog and source observations]
-  Catalog --> Filter[Evidence-based filters]
-  Filter --> Rank[Existing heuristic scoring]
-  CV --> Rank
-  Rank --> Drafts[Local templates for human review]
-  API --> Saved[Canonical-ID draft/save lookup]
-  Saved --> Catalog
-```
+## Discovery stages
 
-## Discovery module
+1. **Source synchronization** (`POST /sources/sync`, or the UI refresh button) retrieves a bounded public job pool without CV input. Reviewed registry identities select Greenhouse/Lever boards. Optional Arbeitnow, Remotive, Jobicy and WWR feeds retain attribution. Ashby remains hard-disabled. Fixed HTTPS endpoints, robots/policy checks, no redirects, page/request/byte/deadline limits and persistent provider pacing constrain transport.
+2. **Catalog search** (`POST /catalog/search`, `action=catalog_only`) uses persisted observations only. It makes no source or link HTTP requests and labels health as the last recorded sync. Refresh-and-search remains supported by `/discover` and analysis. Query-scoped refresh can preview text cheaply before full HTML parsing; it cannot establish complete-board absence.
+3. **Lightweight candidate selection** first applies source, phrase/alias, skill, location, employment, remote and timestamp predicates. Title phrase-evidence tiers and employer round-robin select up to `scored_limit`; publication date alone does not choose the final display pool. `considered_limit` bounds the stable catalog scan. These are retrieval heuristics without validated relevance gains.
+4. **Legacy ranking** parses requirements and uses the existing scoring formula/models without recalibration. Matching scores the selected pool and applies final `max_jobs` afterward. `actually_scored` and `displayed` are distinct counters.
 
-`app/discovery/models.py` defines strict employer/options/health schemas; `registry.py` loads reviewed configuration and rejects ambiguous identities. Enabling requires matching employer evidence, ATS board token, policy reference and date. The validator does not independently prove a historical career-site link. Ashby configuration cannot bypass its policy restriction.
+[Adaptive budget design](discovery/RETRIEVAL_BUDGET_DESIGN.md) and [catalog search architecture](discovery/CATALOG_SEARCH_ARCHITECTURE.md) define exact controls. The default official scope has ten enabled boards among 150 investigation candidates, not 150 verified integrations. Both ATS and all four optional feeds had a permitted bounded live check. Additional sources remain manual, credentialed legacy-only, or policy-restricted; [the source matrix](sources/SOURCE_CAPABILITY_MATRIX.md) records each boundary.
 
-`http.py` is a GET-only transport with fixed approved HTTPS hosts/paths, identified User-Agent, no redirects, no environment proxy inheritance, streamed response-byte ceiling, socket timeouts, shared request/network-deadline budget, bounded retries/backoff/jitter and persisted 429 cooldown. Robots checks are serialized per host and cached; denial/unavailable policy never falls back to another path. Cache honors no-store/no-cache/private/max-age; cached responses keep fetch time. Optional feeds also persist minimum refresh intervals. Public descriptions may exist in ignored cache/catalog files; they are not published or committed. Search terms/CVs/credentials are not accepted by this transport.
+## Catalog and identity
 
-`ats.py` maps documented published Greenhouse/Lever responses into backward-compatible JobPosting fields and safe readable text. Prospect/talent pools and unlisted Ashby fixture records are excluded. Both Lever regions are implemented; only global is live validated. Ashby schema parsing is offline only; its public API is absent from the network allowlist. Optional `aggregators.py` handles Arbeitnow/Remotive with explicit attribution, unknown employer verification and separate source-publication semantics.
+SQLite catalog tables store employers, canonical jobs, source observations, content versions, discovery runs and source diagnostics. Schema version 1 remains; Phase 2B adds `catalog_search_documents` and indexes with bounded 500-row projection backfill. No ALTER/DROP/tracker rewrite occurs. A future unknown catalog version is refused. Existing application rows survive repeated migration tests. Back up the configured database with servers stopped before upgrading; development used separate temporary/evaluation databases, not owner data.
 
-`engine.py` round-robins providers before submitting bounded worker tasks. Request/page/record limits differ from the final display count. Per-source quotas prevent an early large board consuming the candidate budget. Incomplete/malformed/paginated results preserve healthy parsed records and never claim complete removal evidence. Workers retrieve/parse only: the caller accepts completed batches and performs catalog writes, so late tasks cannot update/close jobs. Socket/DNS cancellation is cooperative; the network deadline is not a total parsing/catalog/ranking latency cap.
+Ingestion batches observation lookups and version inserts, defers flushes, builds identity candidates lazily and avoids unchanged description/index rewrites. A content hash controls versions. Stable IDs and exact provider/employer posting identity precede conservative URL/requisition/description evidence; distinct known requisitions and location/workplace variants are retained. Secondary feeds cannot refresh official verification or close official jobs. Older observations cannot roll observation/verification dates backward.
 
-Official observations are ingested before optional aggregate observations. `identity.py` indexes possible matches but still checks conservative identity rules: known employer, stable provider ID, compatible requisition/title/location, canonical URL, or exact description/title/location across official/aggregate classes. Different explicit requisitions, city/workplace variants and known distinct same-provider IDs remain distinct. No fuzzy title-only merge. Ownership comes from reviewed employer evidence, not approximate names or HTTP 200. All source observations are retained; secondary feeds never demote/reactivate/reverify an official record.
+Only complete successful uncached preferred-source snapshots can establish absence. Default absence marks possibly stale; optional closure requires two complete absences spanning 24 hours. Partial/query-scoped/cached/failed snapshots never close missing records. The auxiliary projection uses portable SQLite `instr` filtering plus exact boundary predicates, not FTS5 tokenization. Local FTS5 availability was probed but no mandatory FTS extension was introduced. Broad searches still require bounded scans and may exceed one second.
 
-`query.py` implements OR alternatives of AND phrases with a small bilingual alias vocabulary and punctuation-aware skill boundaries. Structured country evidence or explicit source location text is required; unknown countries/eligibility are not inferred from corporate geography. Composite source locations remain composite unless structured locations are supplied. Filtered accepted candidates are ranked before final display truncation. Source budgets still limit recall. See [health](SOURCE_HEALTH.md) and [timestamp semantics](sources/TIMESTAMP_SEMANTICS.md).
+## Analysis, drafts and UI state
 
-## SQLite catalog and migration
+`run_pipeline` is a sequential chain: resume parsing, discovery/catalog search, job requirements, existing matching, career intelligence, current-result market summaries, tracker suggestions and a daily report dictionary. None schedules work. `build_langgraph()` is separately tested; normal execution does not use it even if historical ENABLE_LANGGRAPH is set. No graph checkpoint/tracing backend was introduced.
 
-Schema version 1 adds `catalog_employers`, `catalog_jobs`, `job_source_observations`, `discovery_runs`, `source_run_results`, `job_versions` and `catalog_schema_versions`. Names avoid conflicts with legacy `applications`. `scripts.init_db`, API lifespan and UI startup run the same additive create-if-absent migration; unknown future versions are rejected. No ALTER/DROP/tracker rewrite occurs. Stop servers, back up the configured database and run `python -m scripts.init_db`; detailed commands are in README. Existing user databases/CVs were not changed during development/evaluation.
+Draft generation copies state and validates the selected ID. Template cover letters/outreach and CV suggestions require human review. New canonical `job_` draft/save requests read persisted jobs and locally reparse/score the CV without live discovery. Missing canonical IDs return 404; old IDs retain search-again compatibility. Streamlit keeps drafts per selected job, clears old analysis on a new search and supports clearing CV/session results. Repeated tracker saves can still duplicate application rows.
 
-IDs derive deterministically from provider/employer/external ID, then remain canonical after merging. Idempotent observations preserve first-seen; meaningful payload hashes append versions only on changes. Uncached preferred-source checks update verification. Failed/partial/cached snapshots cannot close records. Default complete absence marks possibly stale; optional closure requires two complete uncached absences spanning 24 hours. Board 404/410 is unavailable, not job closed. Reappearing official records become active. See timestamp/status documentation for evidence limits.
+## Privacy and transport
 
-The ORM implementation is intentionally small, but still does per-record work and some per-record observation reads. CPU/SQLite cost at larger catalogs and concurrent API searches remains a measured limitation, not a production scale design. No background refresh/retention scheduler is installed.
+Phase 1 upload size/type/expanded-DOCX limits, randomized temporary files, success/error cleanup and loopback peer/Host/Origin checks remain. No CV is sent to job sources or persisted in the catalog. Jobicy can receive explicit job-role keywords through its documented tag filter; catalog search is entirely local. Logs expose safe codes/exception types rather than CV contents/provider bodies. XML rejects DTD/entities/NUL and bounds items/response bytes; HTML is converted to text and safe URLs are validated. Fixed production endpoints prevent arbitrary employer/user URLs from becoming a generic fetcher. Separate opt-in research/link tools additionally reject nonpublic DNS resolutions; they are not a general DNS-pinning guarantee.
 
-## CV analysis and application flow
+SQLite, source caches and UI sessions depend on local OS-account permissions and are unencrypted. No background retention scheduler exists. Restricted content is not fetched, cache-control is honored and source-specific pacing persists; public redistribution is not authorized by the prototype. Old personal uploads/ignored files were preserved. `scripts.check` compiles all application source subtrees and excludes runtime `app/data` from traversal, so private uploads and external audit caches are not inspected.
 
-`run_pipeline` sequentially executes resume parsing, discovery, job-requirement parsing, existing matching, career intelligence, market summaries, tracker suggestions and a daily report dictionary. None of the latter report functions schedules work or submits applications. `matching_agent` scores the retrieved accepted candidate pool, sorts it and caps final matches; display statistics reflect that cap. Scoring weights/calibration are unchanged. Current-result summaries are not market research.
+## Measured limits
 
-`build_langgraph()` builds a separate equivalent chain; the normal workflow does not use it even if the historical ENABLE_LANGGRAPH setting is set. No graph checkpoint serializers, external LLM calls, tracing backend or autonomous tools were added.
-
-`run_application_pipeline` copies state, validates the requested ID and generates gap suggestions/template drafts. Streamlit retains drafts by selected ID. New searches clear previous analysis. API draft/save reads new canonical `job_` IDs from the persisted catalog and locally reparses/scores the supplied CV, without repeating discovery. Missing canonical IDs return 404. Pre-catalog IDs keep a search-again compatibility fallback. Stale/closed catalog presence does not prove apply availability; repeated tracker saves may duplicate rows. No external messages or submissions occur.
-
-## Privacy, dependencies and models
-
-Phase 1 bounded upload service and local peer/Host/Origin guards remain. Random temporary CV files are closed before Windows parsing and cleaned on normal success/error paths; validation responses omit sensitive inputs, unexpected failures log only exception types. No CV/query field enters the catalog interface. Local SQLite/cache/session privacy depends on OS account access; data is not encrypted. Legacy uploads are left for the owner to review, never destroyed by migration.
-
-Optional CPU models use local files only; explicit download command handles weight downloads. Missing/loading states are visible; TF-IDF remains runnable without PyTorch. There is no validated relevance dataset, probability calibration or real transformer RAM/latency benchmark. [Scoring documentation](SCORING.md) describes existing floors and known false positives.
-
-No new runtime dependencies were added. Known graph/ML/transitive advisories remain; avoiding checkpoint deserialization/tracing does not prove them harmless. Plain JSON/HTML parsing still handles untrusted public content under bounds. CI tests functionality and reports advisory debt separately; it is not evidence of production security or readiness.
+No runtime dependencies/model replacements were added. Local 10,000-record synthetic cold ingestion median was 2.837s versus 76.994s before; selective warm-search p95 0.701s, wildcard 2.430s. Python allocated warm-profile memory fell from 97,989,783 to 79,185,135 bytes; this is not process RSS or a transformer RAM benchmark. Full live sync took 33.074s for 4,245 unique records under different sources/budgets than Phase 2; no paired live speedup is inferred. Strict Germany AI/ML 24-hour results were zero. Dependency advisory debt, market coverage, semantic relevance, work authorization, application acceptance and model quality remain unresolved. See [audit](audits/PHASE2B_COVERAGE_OPTIMIZATION.md), [live evidence](evaluation/PHASE2B_LIVE_VALIDATION.md), [performance](evaluation/PHASE2B_PERFORMANCE_BENCHMARK.md) and [unchanged scoring limitations](SCORING.md).

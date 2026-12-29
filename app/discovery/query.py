@@ -2,11 +2,12 @@
 from __future__ import annotations
 import re
 import shlex
+from functools import lru_cache
 from datetime import timedelta
 from app.discovery.models import DiscoveryOptions
 from app.models.schemas import JobPosting
 from app.utils import datetime_utils as dates
-from app.utils.job_filters import matches_location
+from app.discovery.eligibility import location_matches, city_matches
 
 ALIASES = {
     "ai engineer": ["ai engineer", "ki ingenieur", "ki entwickler"],
@@ -18,17 +19,43 @@ ALIASES = {
     "internship": ["internship", "praktikum", "praktikant", "praktikantin"],
     "graduate": ["graduate", "absolvent", "absolventin", "berufseinstieg"],
 }
+ALIASES.update({
+    "machine learning engineer": ["machine learning engineer", "ml engineer", "ingenieur maschinelles lernen"],
+    "applied ai engineer": ["applied ai engineer", "angewandte ki"],
+    "applied scientist": ["applied scientist", "angewandter wissenschaftler"],
+    "research engineer": ["research engineer", "forschungsingenieur", "forschungsingenieurin"],
+    "data scientist": ["data scientist", "datenwissenschaftler", "datenwissenschaftlerin"],
+    "data engineer": ["data engineer", "dateningenieur", "dateningenieurin"],
+    "software engineer": ["software engineer", "softwareentwickler", "softwareentwicklerin"],
+    "robotics engineer": ["robotics engineer", "robotik ingenieur", "robotikingenieur"],
+    "embedded systems engineer": ["embedded systems engineer", "embedded software engineer", "embedded entwickler"],
+    "computer vision engineer": ["computer vision engineer", "ingenieur bildverarbeitung"],
+    "nlp engineer": ["nlp engineer", "natural language processing engineer"],
+    "llm engineer": ["llm engineer", "large language model engineer"],
+    "business analyst": ["business analyst", "geschäftsanalyst"],
+})
 COUNTRIES = {"germany": {"DE", "DEU"}, "deutschland": {"DE", "DEU"}, "austria": {"AT", "AUT"},
              "österreich": {"AT", "AUT"}, "netherlands": {"NL", "NLD"}, "switzerland": {"CH", "CHE"},
              "united kingdom": {"GB", "GBR"}, "france": {"FR", "FRA"}, "spain": {"ES", "ESP"}}
 
 
+def aliases(phrase):
+    key = phrase.casefold()
+    return next((values for canonical, values in ALIASES.items()
+                 if key == canonical or key in values), [phrase])
+
+
+@lru_cache(maxsize=512)
+def phrase_patterns(phrase):
+    return tuple(re.compile(r"(?<![\w+#])" + re.escape(value).replace(r"\ ", r"[\s-]+")
+                            + r"(?![\w+#])", re.I) for value in aliases(phrase))
+
+
 def contains(text, phrase):
-    options = ALIASES.get(phrase.casefold(), [phrase])
-    return any(re.search(r"(?<![\w+#])" + re.escape(value).replace(r"\ ", r"[\s-]+") + r"(?![\w+#])",
-                         text, re.I) for value in options)
+    return any(pattern.search(text) for pattern in phrase_patterns(phrase))
 
 
+@lru_cache(maxsize=256)
 def parse_query(query):
     if query.strip() == "*":
         return []
@@ -66,6 +93,21 @@ def parse_query(query):
     return groups
 
 
+def remote_region(job):
+    if job.workplace_type == "hybrid":
+        return "hybrid"
+    if not (job.workplace_type == "remote" or job.remote):
+        return "not_remote"
+    evidence = " ".join([job.location, job.remote_eligibility or ""]).casefold()
+    if re.search(r"\b(worldwide|anywhere|global)\b", evidence):
+        return "worldwide"
+    if re.search(r"\b(europe|european union|eu|eea)\b", evidence):
+        return "europe"
+    if re.search(r"\b(germany|deutschland)\b", evidence):
+        return "germany"
+    return "restricted_other" if evidence.strip() and evidence.strip() != "remote" else "unknown"
+
+
 def matches(job: JobPosting, query: str, locations: list[str], hours: int, options: DiscoveryOptions):
     if job.listing_status == "closed":
         return False
@@ -77,11 +119,23 @@ def matches(job: JobPosting, query: str, locations: list[str], hours: int, optio
         return False
     if not all(contains(text, skill) for skill in options.required_skills):
         return False
-    if locations:
-        explicit_country = any({code.upper() for code in job.country_codes} & COUNTRIES.get(loc.casefold(), set())
-                               for loc in locations)
-        location_match = matches_location(locations, job.location, job.country, job.workplace_type == "remote" or job.remote)
-        if not (explicit_country or location_match):
+    category_text = text+" "+" ".join(category for evidence in job.source_evidence
+        for category in evidence.get("categories",[]) if isinstance(category,str))
+    if options.categories and not any(contains(category_text, category) for category in options.categories):
+        return False
+    if options.remote_scope != "any":
+        allowed = {"worldwide":{"worldwide"}, "europe":{"worldwide","europe"},
+                   "germany":{"worldwide","europe","germany"}, "unknown":{"unknown"}}
+        if remote_region(job) not in allowed[options.remote_scope]:
+            return False
+    selected_locations = options.countries or locations
+    if selected_locations and not location_matches(job,selected_locations):
+        return False
+    if options.cities and not any(city_matches(job.location,city) for city in options.cities):
+        return False
+    for evidence in job.source_evidence:
+        expiry = dates.parse_datetime(evidence.get("explicit_expiry"))
+        if expiry and expiry <= dates.utc_now():
             return False
     if options.workplace_types and job.workplace_type not in options.workplace_types:
         return False

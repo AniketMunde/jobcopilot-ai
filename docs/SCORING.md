@@ -1,6 +1,6 @@
 # Scoring baseline and limitations
 
-Phase 2 preserves this Phase 1 scoring baseline without changing calibration. Phase 1 changes explanations, deterministic fallback behavior and tests. It does **not** retune the weights, thresholds, title bonuses, category floors or score cap in scoring.py.
+Phase 2 and Phase 2B preserve this Phase 1 scoring baseline without changing calibration. Phase 2B adds a separate lightweight catalog candidate selector (title phrase evidence and employer round-robin) and separates candidates scored from results displayed. That selector has no validated relevance gain. Phase 1 changes explanations, deterministic fallback behavior and tests. None of these phases retunes the weights, thresholds, title bonuses, category floors or score cap in scoring.py.
 
 ## Actual formula
 
